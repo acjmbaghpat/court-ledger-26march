@@ -365,7 +365,7 @@ td input:focus{background:#fff;border-color:var(--blue)}
 #scan-close{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:600}
 
 /* ═══════════════ BUNDLE STYLES ═══════════════ */
-.bnav{display:flex;background:var(--sur);border-bottom:1px solid var(--bdr);overflow-x:auto;scrollbar-width:none}
+.bnav{display:flex;background:var(--sur);border-bottom:1px solid var(--bdr);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:22px}
 .bnav::-webkit-scrollbar{display:none}
 .bnb{background:none;color:var(--mu);font-size:13px;padding:13px 14px;border-bottom:2.5px solid transparent;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
 .bnb.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
@@ -374,6 +374,8 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:4px}
 .db{background:#f0f3f9;color:var(--mu);border:1.5px solid var(--bdr);border-radius:8px;padding:7px 2px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
 .db.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),0 3px 10px rgba(37,99,235,.4);transform:scale(1.08);font-weight:800}
+.db.dbx{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.db.dbx.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .db:active{transform:scale(.92)}
 .crow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .cb{background:#f0f3f9;color:var(--mu);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}
@@ -1591,6 +1593,7 @@ input:focus,select:focus,textarea:focus{
   <button class="bnb"    data-bv="grid"   onclick="swBV('grid')">🗂 Grid View</button>
   <button class="bnb"    data-bv="check"  onclick="swBV('check')">⚠️ Check</button>
   <button class="bnb"    data-bv="audit"  onclick="swBV('audit')">📋 Audit</button>
+  <button class="bnb"    data-bv="readd"  onclick="swBV('readd')">🔁 Re-Add</button>
 </div>
 <div class="cnt" style="padding-top:14px">
 
@@ -1781,6 +1784,24 @@ input:focus,select:focus,textarea:focus{
         <button class="btn success" onclick="audCisRun()" style="font-size:13px">🔍 Milaan Karo</button>
         <div id="audCisRes" style="margin-top:10px"></div>
       </details>
+    </div>
+  </div>
+
+  <!-- RE-ADD VIEW (v16.13) — ek khaana dobara scan karke naya record -->
+  <div class="bview" id="bview-readd">
+    <div id="ra-pick"></div>
+    <div id="ra-sess" style="display:none">
+      <div id="ra-hd"></div>
+      <div style="display:flex;gap:8px;margin:0 0 8px">
+        <input type="text" id="raInput" placeholder="File number… (Enter)" onkeydown="if(event.key==='Enter'){event.preventDefault();raSubmit();}" style="flex:1;margin:0" autocomplete="off">
+        <button class="btn primary" onclick="raSubmit()" style="margin-top:0;width:90px;flex:0 0 90px">✓ Daalo</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px">
+        <button class="btn neutral" onclick="openScan('readd','🔁 Khaane ki files scan karo...',true)" style="margin-top:0;font-size:12px">📷 Scan</button>
+        <button class="btn neutral" onclick="raUndo()" style="margin-top:0;font-size:12px">↩️ Undo</button>
+        <button class="btn neutral" onclick="raCancel()" style="margin-top:0;font-size:12px">✕ Cancel</button>
+      </div>
+      <div id="ra-dyn"></div>
     </div>
   </div>
 
@@ -2214,7 +2235,7 @@ input:focus,select:focus,textarea:focus{
    45. BUNDLE STATE + COLUMNS
    46. COLUMN KA UCHCHARAN — bolne ke liye
    47. BUNDLE AUDIT (v16.9) — almari ka asli milaan, kai din tak, phone mein save
-   48. CIS ALL PENDENCY (audit) · FILE TAG · AUDIT SUGGESTION
+   48. CIS ALL PENDENCY (audit) · FILE TAG · AUDIT SUGGESTION · RE-ADD (khaana dobara banao)
    49. SUB-DATE VIEW (point 1)
    50. Slot-confirm gate (manual add)
    51. APP VERSION + KYA NAYA HAI
@@ -2602,7 +2623,7 @@ async function switchTab(t){
   document.getElementById('bundle-tab').classList.toggle('on',t==='bundle');
   document.getElementById('cfmFlt').style.display=t==='cfm'?'flex':'none';
   // Audit view mein 'Bundle Scan' (file RAKHNE wala) na dikhe — galti se audit ki jagah add na ho
-  document.getElementById('bundleFlt').style.display=(t==='bundle'&&!document.getElementById('bview-audit').classList.contains('on'))?'flex':'none';
+  document.getElementById('bundleFlt').style.display=(t==='bundle'&&!document.getElementById('bview-audit').classList.contains('on')&&!document.getElementById('bview-readd').classList.contains('on'))?'flex':'none';
   if(t==='bundle'){
     // IDB se fresh bundle load karo (pull/sync ke baad latest data dikhe)
     // CRITICAL GUARD: agar IDB khali/fail ho PAR memory mein files hain, to memory
@@ -6323,7 +6344,7 @@ async function importBackup(event){if(secondaryBlock()){try{event.target.value="
     if(bk.metadataStore)for(const[k,v]of Object.entries(bk.metadataStore))await idbSM(k,v);
     // Audit + tags bhi backup se aaye — memory ko phone se dobara padhwao (warna agla
     // audit-save restore kiya hua audit purani memory se mita deta)
-    try{_audLoaded=false;_aud=null;_audSlot=null;_audUndo=[];await ftagLoad();}catch(e){}
+    try{_audLoaded=false;_aud=null;_audSlot=null;_audUndo=[];await ftagLoad();_raLoaded=false;_ra=null;_raLog=null;_raUndo=[];_raResult=null;}catch(e){}
     // Archive store restore (90+ din purana data)
     if(bk.archiveStore)for(const[k,v]of Object.entries(bk.archiveStore))await idbSAR(k,v);
     invalidateAllDatesCache();
@@ -6438,6 +6459,7 @@ async function handleScanResult(dec){
   if(scanCtx==='cfm_sent')      await handleCFMScan(dec,'SENT');
   else if(scanCtx==='cfm_rcv')  await handleCFMScan(dec,'RECEIVED');
   else if(scanCtx==='audit'){ audScan(dec); }
+  else if(scanCtx==='readd'){ raScan(dec); }
   else if(scanCtx==='bfind'){
     // Find: scan → search box mein number, turant natija (bundle mein kuch nahi badalta)
     closeScan();
@@ -6780,17 +6802,25 @@ async function bInit(){
 }
 function swBV(v){
   if(v==='audit'){try{audRenderAll();}catch(e){}}
+  if(v==='readd'){try{raRender();}catch(e){}}
   document.querySelectorAll('.bnb').forEach(b=>b.classList.toggle('on',b.dataset.bv===v));
-  try{const fl=document.getElementById('bundleFlt');if(fl&&typeof activeTab!=='undefined'&&activeTab==='bundle')fl.style.display=(v==='audit')?'none':'flex';}catch(e){}
+  try{const fl=document.getElementById('bundleFlt');if(fl&&typeof activeTab!=='undefined'&&activeTab==='bundle')fl.style.display=(v==='audit'||v==='readd')?'none':'flex';}catch(e){}
   document.querySelectorAll('.bview').forEach(el=>el.classList.remove('on'));
   const id=v==='date'?'bview-date':v==='slot'?'bview-slot':'bview-'+v;
   document.getElementById(id).classList.add('on');
   if(v==='grid')bRenderGrid();
   if(v==='search')setTimeout(()=>document.getElementById('b-si').focus(),80);
 }
+// Date buttons. Pehle callback ko TEXT bana ke onclick mein likhte the — function ke
+// andar ke variable (jaise galat-date popup ka cfmDay) global mein milte hi nahi the:
+// overflow date dabane par error, preview/highlight/chetavni kuch nahi dikhta tha.
+// Ab asli function yaad rakhte hain (grid ki id se) aur wahi bulate hain.
+const _bdgCbs={};
+function _bdgCall(id,d){const cb=_bdgCbs[id];if(typeof cb==='function')cb(d);}
 function bBDG(id,sel,cb){
   const el=document.getElementById(id);if(!el)return;
-  el.innerHTML=DATES.map(d=>`<button class="db${sel===d?' on':''}" onclick="(${cb})(${d})">${d}</button>`).join('');
+  _bdgCbs[id]=cb;
+  el.innerHTML=DATES.map(d=>`<button class="db${sel===d?' on':''}" onclick="_bdgCall('${id}',${d})">${d}</button>`).join('');
 }
 function bRenderColButtons(){
   const wrap=document.getElementById('b-cr-wrap');
@@ -6822,7 +6852,8 @@ function bRenderColButtons(){
   const _pdv=bPhysDate(bAMD,bASD);
   if(!getColsForDate(_pdv).includes(bAC)){bAC=getColsForDate(_pdv)[0];bRenderColButtons();}
 }
-function bSetCol(c){bAC=c;_lastColForDate[bColKey()]=c;saveLastCols();bResetSlotConfirm();bRenderColButtons();bUpdateSP();bUpdateST();}
+function bSetCol(c){try{setTimeout(()=>{if(bASD!==null)bMarkMixDates('b-sdg',bAMD,bAC);},0);}catch(e){}
+bAC=c;_lastColForDate[bColKey()]=c;saveLastCols();bResetSlotConfirm();bRenderColButtons();bUpdateSP();bUpdateST();}
 function bBuildMoveCR(){
   const _mpd=bPhysDate(bMMD,bMSD);       // move ke liye bhi physical jagah
   const cols=getColsForDate(_mpd);const isSpecial=SPECIAL_DATES.includes(_mpd);
@@ -7437,7 +7468,7 @@ async function audBuildReport(endAt){
   return {at:Date.now(),startAt:_aud.startAt,endAt:endAt||null,T,files,extras,slots:sl,cis};
 }
 const AUD_XST={ok:'VERIFIED',miss:'NAHI MILI',new:'NAYI (audit ke baad rakhi) — verify baaki',pend:'BAAKI — check nahi hui'};
-const AUD_XBY={scan:'Scan',type:'Type',tap:'Tap'};
+const AUD_XBY={scan:'Scan',type:'Type',tap:'Tap',readd:'Re-Add'};
 function _audDT(ms){if(!ms)return '';const d=new Date(ms);return fmtD(_localISO(d))+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 async function audDownload(){
   if(typeof XLSX==='undefined'){showToast('❌ Excel library load nahi hui — net on karke page reload karo','d');return;}
@@ -7803,6 +7834,342 @@ function audSuggest(q,limit){
 
 
 // ═══════════════════════════════════════════════════════════════
+// RE-ADD (v16.13) — ek khaana dobara scan karke uska record NAYA banao
+//
+// Khaana = date (+ sub-date) + column, jaise "1-A" ya "26 / sub 1 — A".
+// 1) Khaana chuno → 2) almari mein jo files ASAL mein padi hain, scan/type karo →
+// 3) Save: us khaane ka PURANA record hat jaata hai, sirf scan ki hui files rehti hain.
+//   • Har scan CFM se jaancha jaata hai: file ki CFM date chuni date se alag → ❌ GALAT
+//     (Save mein shamil nahi — uski sahi jagah batata hai; zaroorat ho to "Fir bhi rakho").
+//   • Tracker mein kahin aur likhi file → is khaane mein shift (pehle kahan thi, dikhata hai).
+//   • Tracker mein thi par scan nahi hui → Save par us khaane se HAT jaati hai
+//     (har Re-Add ka log rehta hai — "↩ Wapas" se purani jagah laut sakti hai).
+//   • Save ek hi baar mein (ya to poora, ya kuch nahi) — beech mein fail = kuch nahi badla.
+//   • Audit chal raha ho → Re-Add ki files apne aap VERIFIED (ye khud physical jaanch hai).
+// Scan ka kaam phone mein save rehta hai (app band ho jaye to bhi). Secondary par Save nahi.
+// ═══════════════════════════════════════════════════════════════
+const RA_SESS_KEY='reAddSess',RA_LOG_KEY='reAddLog';
+let raMD=1,raSD=null,raCol='A',raSubOn=false;
+let _ra=null;            // {md,sd,col,startAt,items:[{id,ck,st,cfmDay,nocfm,notRcv,from,incl,at}]}
+let _raLoaded=false,_raUndo=[],_raLast=null,_raLog=null,_raResult=null;
+
+function raLbl(md,sd,col){return 'Date '+md+(sd!=null?' / sub '+sd:'')+' — Col '+dispCol(col);}
+function raKhaana(P,col){return Object.values(bFiles).filter(f=>f&&!f.hidden&&!f.cat&&f.col===col&&+bPhysDate(f.md,f.sd)===+P);}
+function _raHiddenRec(ck){for(const id in bFiles){const f=bFiles[id];if(f&&f.hidden&&_unpKey(id)===ck)return f;}return null;}
+function _raIsHere(f,s){return f&&!f.hidden&&!f.cat&&f.col===s.col&&+f.md===+s.md&&((f.sd==null?null:+f.sd)===(s.sd==null?null:+s.sd));}
+
+async function raLoad(){
+  if(_raLoaded)return;
+  try{const v=await idbGM(RA_SESS_KEY);if(v&&Array.isArray(v.items)&&v.col)_ra=v;}catch(e){console.warn('raLoad',e);}
+  try{const l=await idbGM(RA_LOG_KEY);_raLog=Array.isArray(l)?l:[];}catch(e){_raLog=[];}
+  _raLoaded=true;
+}
+async function _raSaveSess(){
+  try{if(_ra)await idbSM(RA_SESS_KEY,_ra);else await idbDM(RA_SESS_KEY);return true;}
+  catch(e){console.error('raSaveSess',e);showToast(/READONLY/.test(e&&e.message||'')?'🔒 App doosre tab mein khula hai — yahan Re-Add nahi':'❌ Scan phone mein save nahi hua — dobara karo','d');return false;}
+}
+
+// ── Khaana chunna ──
+function raPickDate(d){raMD=d;if(raSD===d)raSD=null;raFixCol();raRender();}
+function raPickSub(d){raSD=(raSD===d?null:d);if(raSD===raMD)raSD=null;raFixCol();raRender();}
+function raToggleSub(){raSubOn=!raSubOn;if(!raSubOn)raSD=null;raFixCol();raRender();}
+function raPickCol(c){raCol=c;raRender();}
+// Khaane mein jis date ki files hain, us date ka khaana maano (sub-date apne aap)
+function raAsDate(md){const P=bPhysDate(raMD,raSD);raMD=+md;if(+md===+P){raSD=null;}else{raSubOn=true;raSD=P;}raRender();}
+function raFixCol(){const cols=getColsForDate(bPhysDate(raMD,raSD));if(!cols.includes(raCol))raCol=cols[0]||'A';}
+
+async function raStart(){
+  if(secondaryBlock())return;
+  if(_tabReadOnly){showToast('🔒 App doosre tab mein khula hai — yahan Re-Add nahi','d');return;}
+  if(!_bundleLoaded){showToast('⚠️ Bundle abhi load nahi hua','w');return;}
+  await raLoad();
+  if(_ra){showToast('⚠️ Ek Re-Add pehle se chal raha hai — use Save ya Cancel karo','w');raRender();return;}
+  _ra={md:raMD,sd:raSD,col:raCol,startAt:Date.now(),items:[]};_raUndo=[];_raLast=null;_raResult=null;
+  if(!(await _raSaveSess())){_ra=null;return;}
+  try{actLog('bundleReAdd');}catch(e){}
+  raRender();
+  setTimeout(()=>{const el=document.getElementById('raInput');if(el)el.focus();},150);
+}
+async function raCancel(){
+  if(!_ra)return;
+  if(_ra.items.length&&!confirm('Re-Add cancel karein?\n\n'+_ra.items.length+' scan ki hui files ki list mit jayegi. Bundle mein KUCH nahi badlega.'))return;
+  const prev=_ra;_ra=null;
+  if(!(await _raSaveSess())){_ra=prev;return;}
+  _raUndo=[];_raLast=null;raRender();
+}
+
+// ── Scan / type ──
+function raSubmit(){
+  const el=document.getElementById('raInput');const v=(el&&el.value||'').trim();if(!v)return;
+  if(el){el.value='';try{el.focus();}catch(e){}}
+  (async()=>{for(const p of v.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean))await raCheckId(p,'type');})();
+}
+function raScan(dec){raCheckId(dec,'scan');}
+async function raCheckId(raw,by){
+  if(!_ra){showToast('⚠️ Pehle khaana chun ke "Re-Add Shuru" karo','w');return;}
+  const id=String(raw==null?'':raw).trim().toUpperCase();if(!id)return;
+  const ck=_unpKey(id);
+  if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');try{haptic('error');}catch(e){}return;}
+  if(_ra.items.some(x=>x.ck===ck)){_raLast={id,st:'dup'};raRender();try{haptic('tap');}catch(e){}return;}
+  let rec=null;
+  try{if(!by||by==='type'||!_bAddCacheFreshAt||(Date.now()-_bAddCacheFreshAt)>3000){invalidateAllDatesCache();_bAddCacheFreshAt=Date.now();}rec=await getCFMRecordAllDates(id);}catch(e){rec=null;}
+  let cfmDay=null;
+  if(rec&&rec.nextdate){const p=String(rec.nextdate).split('-');if(p.length>=3){const d=parseInt(p[2],10);if(!isNaN(d))cfmDay=d;}}
+  const f=bFindVisible(ck)||_raHiddenRec(ck);
+  const fid=f?f.id:id;
+  const it={id:fid,ck,cfmDay,nocfm:!rec,notRcv:!!(rec&&rec.received!=='Received'),at:Date.now(),by:by||'type',
+    st:'',from:'',incl:true,nd:rec&&rec.nextdate||''};
+  if(cfmDay!==null&&cfmDay!==+_ra.md){it.st='wrong';it.incl=false;}
+  else if(f&&_raIsHere(f,_ra))it.st='here';
+  else if(f&&!f.hidden){it.st='move';it.from=bLoc(f);}
+  else if(f){it.st='back';it.from='(Sent wali)';}
+  else it.st='new';
+  _ra.items.unshift(it);
+  if(!(await _raSaveSess())){_ra.items.shift();return;}
+  _raUndo.push({k:'add',ck});if(_raUndo.length>300)_raUndo.shift();
+  _raLast={id:fid,st:it.st,it};
+  try{
+    if(it.st==='wrong'){speak('Galat date. Sahi date '+cfmDay,'hi-IN');haptic('mismatch');redFlash();}
+    else haptic('ok');
+  }catch(e){}
+  raRender();
+}
+async function raToggleIncl(ck){
+  if(!_ra)return;const it=_ra.items.find(x=>x.ck===ck);if(!it)return;
+  if(it.st==='wrong'&&!it.incl&&!confirm('"'+it.id+'" ki CFM date '+it.cfmDay+' hai, aap Date '+_ra.md+' ka khaana bana rahe ho.\n\nFir bhi ise isi khaane mein Date '+_ra.md+' par rakhein?'))return;
+  it.incl=!it.incl;
+  if(!(await _raSaveSess())){it.incl=!it.incl;return;}
+  _raUndo.push({k:'incl',ck});raRender();
+}
+async function raRemoveItem(ck){
+  if(!_ra)return;const i=_ra.items.findIndex(x=>x.ck===ck);if(i<0)return;
+  const [it]=_ra.items.splice(i,1);
+  if(!(await _raSaveSess())){_ra.items.splice(i,0,it);return;}
+  _raUndo.push({k:'del',it,i});raRender();
+}
+async function raUndo(){
+  if(!_ra||!_raUndo.length){showToast('⚠️ Undo karne ko kuch nahi','w');return;}
+  const u=_raUndo.pop();
+  if(u.k==='add'){const i=_ra.items.findIndex(x=>x.ck===u.ck);if(i>=0)_ra.items.splice(i,1);}
+  else if(u.k==='incl'){const it=_ra.items.find(x=>x.ck===u.ck);if(it)it.incl=!it.incl;}
+  else if(u.k==='del'){_ra.items.splice(Math.min(u.i,_ra.items.length),0,u.it);}
+  await _raSaveSess();_raLast=null;raRender();
+}
+
+// ── Save: khaana naya ──
+function _raPlan(){
+  const s=_ra,P=bPhysDate(s.md,s.sd);
+  const incl=s.items.filter(x=>x.incl);
+  const inclCk=new Set(incl.map(x=>x.ck));
+  const old=raKhaana(P,s.col);
+  const remove=old.filter(f=>!inclCk.has(_unpKey(f.id)));
+  const kept=[],moved=[],back=[],added=[];
+  incl.forEach(x=>{
+    const f=bFindVisible(x.ck)||_raHiddenRec(x.ck);
+    if(f&&_raIsHere(f,s))kept.push(x);
+    else if(f&&!f.hidden)moved.push({x,from:bLoc(f)});
+    else if(f)back.push({x});
+    else added.push({x});
+  });
+  return {P,incl,remove,kept,moved,back,added,old};
+}
+async function raCommit(){
+  if(!_ra)return;
+  if(secondaryBlock())return;
+  if(_tabReadOnly){showToast('🔒 App doosre tab mein khula hai — yahan Save nahi','d');return;}
+  const s=_ra,pl=_raPlan();
+  if(!pl.incl.length&&!confirm('⚠️ Ek bhi file shamil nahi hai!\n\nSave karne par "'+raLbl(s.md,s.sd,s.col)+'" ka khaana KHAALI ho jayega — '+pl.remove.length+' file(s) hat jayengi.\n\nKya ye khaana sach mein khaali hai?'))return;
+  const wrong=s.items.filter(x=>!x.incl);
+  const rmList=pl.remove.slice(0,15).map(f=>'  • '+f.id+(+f.md!==+s.md?' (Date '+f.md+')':'')).join('\n')+(pl.remove.length>15?'\n  …aur '+(pl.remove.length-15):'');
+  const msg='✅ "'+raLbl(s.md,s.sd,s.col)+'" ka khaana NAYA banayein?\n\n'
+    +'Is khaane mein ab rahengi: '+pl.incl.length+' file(s)\n'
+    +'  • pehle se yahin thi: '+pl.kept.length+'\n'
+    +(pl.moved.length?'  • doosri jagah se yahan shift: '+pl.moved.length+'\n':'')
+    +(pl.back.length?'  • Sent wali, wapas yahan: '+pl.back.length+'\n':'')
+    +(pl.added.length?'  • tracker mein nahi thi, nayi: '+pl.added.length+'\n':'')
+    +(pl.remove.length?'\nTracker mein yahan thi par scan NAHI hui — HAT jayengi ('+pl.remove.length+'):\n'+rmList+'\n':'\nKoi file nahi hategi.\n')
+    +(wrong.length?'\n❌ Galat date wali '+wrong.length+' file(s) shamil NAHI — unhe sahi jagah rakhna.\n':'')
+    +'\n(Hati files ka record "Pichle Re-Add" mein rahega — wahan se wapas la sakte ho.)';
+  if(!confirm(msg))return;
+  // ── lagao (memory) — fail hua to poora wapas ──
+  const prev={};for(const id in bFiles)prev[id]={...bFiles[id]};
+  const now=Date.now();
+  const log={at:now,md:s.md,sd:s.sd,col:s.col,label:raLbl(s.md,s.sd,s.col),kept:[],moved:[],back:[],added:[],removed:[],wrong:wrong.map(x=>({id:x.id,cfmDay:x.cfmDay}))};
+  pl.incl.forEach(x=>{
+    let f=bFindVisible(x.ck)||_raHiddenRec(x.ck);
+    if(f&&_raIsHere(f,s)){if(f.st==='missing')f.st='placed';log.kept.push(f.id);return;}
+    if(f){
+      (f.hidden?log.back:log.moved).push({id:f.id,from:f.hidden?'Sent':bLoc(f)});
+      f.md=+s.md;f.sd=(s.sd==null?null:+s.sd);f.col=s.col;f.cat=null;f.hidden=false;f.st='placed';f.at=now;delete f._autoCat;
+    }else{
+      const o={id:x.id,md:+s.md,sd:(s.sd==null?null:+s.sd),col:s.col,cat:null,at:now,st:'placed',hidden:false};
+      if(x.nocfm)o._freeAdd=true;
+      bFiles[x.id]=o;log.added.push(x.id);
+    }
+  });
+  pl.remove.forEach(f=>{log.removed.push({id:f.id,rec:{...f}});delete bFiles[f.id];});
+  invalidateBundleIdx();
+  let ok=false;
+  try{ok=await idbBulkPutBundle(bFiles,true);}catch(e){ok=false;}
+  if(!ok){
+    for(const id in bFiles)delete bFiles[id];
+    for(const id in prev)bFiles[id]=prev[id];
+    invalidateBundleIdx();
+    showToast('❌ SAVE FAIL — bundle mein KUCH nahi badla. Scan ki list waisi hi hai, dobara Save karo.','d');
+    raRender();return;
+  }
+  try{scheduleBundlePush();}catch(e){}
+  try{bRenderGrid();}catch(e){}
+  // Audit chal raha ho → ye files abhi physically jaanchi gayi hain
+  try{
+    if(typeof audRunning==='function'&&audRunning()){
+      const t=Date.now()+1;
+      pl.incl.forEach(x=>{const f=bFindVisible(x.ck);if(f)_aud.ver[_unpKey(f.id)]={id:f.id,sk:audSK(f),at:t,by:'readd'};});
+      await audSave();
+    }
+  }catch(e){console.warn('raCommit audit',e);}
+  // Log (pichle 40)
+  try{_raLog=Array.isArray(_raLog)?_raLog:[];_raLog.unshift(log);if(_raLog.length>40)_raLog.length=40;await idbSM(RA_LOG_KEY,_raLog);}
+  catch(e){showToast('⚠️ Khaana save ho gaya, par Re-Add ka log save nahi hua','w');}
+  _ra=null;await _raSaveSess();_raUndo=[];_raLast=null;
+  _raResult=log;
+  showToast('✅ '+log.label+' — khaana naya: '+pl.incl.length+' file(s)'+(log.removed.length?' · '+log.removed.length+' hati':''));
+  raRender();
+}
+// Pichle Re-Add se hati file wapas purani jagah
+async function raRestore(li,id){
+  if(secondaryBlock())return;
+  const L=_raLog&&_raLog[li];if(!L)return;
+  const r=L.removed.find(x=>x.id===id);if(!r||r.restored)return;
+  const ck=_unpKey(id);const cur=bFindVisible(ck);
+  if(cur){showToast('ℹ️ '+id+' ab bundle mein hai: '+bLoc(cur),'w');r.restored=1;try{await idbSM(RA_LOG_KEY,_raLog);}catch(e){}raRender();return;}
+  const rec={...r.rec};
+  if(!rec.cat){const mx=bSlotMix(rec.md,rec.sd,rec.col,new Set([rec.id]));if(mx){showToast(bMixMsg(rec.md,mx)+' — Add/Move se doosri jagah rakho.','d');return;}}
+  if(!confirm('"'+id+'" ko wapas '+bLoc(rec)+' par likh dein?'))return;
+  bFiles[rec.id]=rec;invalidateBundleIdx();
+  if(!(await bSave(rec))){return;}
+  r.restored=1;try{await idbSM(RA_LOG_KEY,_raLog);}catch(e){}
+  try{scheduleBundlePush();bRenderGrid();}catch(e){}
+  showToast('↩️ '+id+' wapas: '+bLoc(rec));raRender();
+}
+
+// ── Suggestion: is khaane ki files sabse upar ──
+function raSuggest(q,limit){
+  if(!_ra)return audSuggest(q,limit||15);
+  // Khaane ko "is slot" bana ke poochho — wahi files score mein upar aati hain (kaatne se pehle)
+  const sk='D|'+bPhysDate(_ra.md,_ra.sd)+'|'+_ra.col;
+  const keepSlot=_audSlot;let out;
+  try{_audSlot=sk;out=audSuggest(q,limit||15);}finally{_audSlot=keepSlot;}
+  return out.map(r=>r.sk===sk?{...r,lbl:'📍 Yahin likhi'}:r);
+}
+
+// ── Render ──
+const RA_ST={here:['✅','Yahin likhi thi','#15803d','#f0fdf4','#86efac'],move:['↪️','Doosri jagah likhi — yahan shift hogi','#0e7490','#ecfeff','#a5f3fc'],
+  back:['📥','Sent wali — wapas yahan','#1d4ed8','#eff6ff','#93c5fd'],new:['➕','Tracker mein nahi — nayi judegi','#7e22ce','#faf5ff','#e9d5ff'],
+  wrong:['❌','GALAT DATE','#b91c1c','#fef2f2','#fca5a5']};
+async function raRender(){
+  const el=document.getElementById('ra-pick'),ss=document.getElementById('ra-sess');if(!el||!ss)return;
+  await raLoad();
+  let h='';
+  if(!_ra){
+    ss.style.display='none';el.style.display='';
+    if(_raResult){
+      const L=_raResult;
+      h+='<div class="aud-card" style="border-color:#86efac;background:#f0fdf4;margin-bottom:12px"><div style="font-size:14px;font-weight:800;color:#15803d">✅ '+esc(L.label)+' — khaana naya ban gaya</div>'
+        +'<div style="font-size:12px;color:var(--navy);margin-top:5px;line-height:1.6">Ab is khaane mein: <b>'+(L.kept.length+L.moved.length+L.back.length+L.added.length)+'</b> · yahin thi '+L.kept.length+(L.moved.length?' · shift hui '+L.moved.length:'')+(L.back.length?' · sent wali wapas '+L.back.length:'')+(L.added.length?' · nayi '+L.added.length:'')+(L.removed.length?' · <b style="color:var(--red)">hati '+L.removed.length+'</b>':'')+'</div>'
+        +(L.wrong.length?'<div style="font-size:11.5px;color:#b91c1c;margin-top:4px">❌ Galat date wali (sahi jagah rakho): '+L.wrong.map(w=>esc(w.id)+(w.cfmDay?' → Date '+w.cfmDay:'')).join(', ')+'</div>':'')
+        +'<button class="btn neutral" onclick="_raResult=null;raRender()" style="font-size:12px">Theek hai</button></div>';
+    }
+    // khaana chuno
+    const P=bPhysDate(raMD,raSD);
+    const old=raKhaana(P,raCol);
+    const byMd={};old.forEach(f=>{byMd[f.md]=(byMd[f.md]||0)+1;});
+    const occ=bPhysOcc();
+    h+='<div class="sec"><div class="sec-hd"><div class="sec-ico">🔁</div><div><span class="lbl">Re-Add — khaana dobara banao</span>'
+      +'<div style="font-size:11px;color:var(--mu);margin-top:2px">Khaane ki files dobara scan karo · Save par purana record hat ke naya banega</div></div></div>'
+      +'<span class="blbl">Date</span><div class="dgrid" id="ra-dg"></div>'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px"><span class="blbl" style="margin:0">Sub-date (jab file doosri date ki almari mein rakhi ho)</span>'
+      +'<button class="clrbtn" onclick="raToggleSub()">'+(raSubOn?'✕ Sub-date hatao':'+ Sub-date')+'</button></div>'
+      +(raSubOn?'<div class="dgrid" id="ra-sdg"></div>':'')
+      +'<span class="blbl" style="margin-top:10px;display:block">Column</span><div style="display:flex;flex-wrap:wrap;gap:6px" id="ra-cols">'
+      +getColsForDate(P).map(c=>{const t=bColMixTag(occ,P,raMD,c);const n=Object.values(occ.get(P+'|'+c)||{}).reduce((a,b)=>a+b,0);
+        return '<button class="cb'+(raCol===c?' on':'')+(t?' cbx':'')+'" onclick="raPickCol(\''+c+'\')">'+esc(dispCol(c))+(n?'<span class="cbxd">'+n+'</span>':'')+'</button>';}).join('')+'</div>'
+      +'<div class="sprev" style="margin-top:12px">Khaana → <strong>'+esc(raLbl(raMD,raSD,raCol))+'</strong></div>'
+      +'<div style="font-size:12px;color:var(--navy);margin-top:6px;line-height:1.55">Tracker mein abhi yahan: <b>'+old.length+'</b> file(s)'
+      +(Object.keys(byMd).length?' — '+Object.keys(byMd).sort((a,b)=>a-b).map(d=>'Date '+d+': '+byMd[d]).join(' · '):'')
+      +(Object.keys(byMd).length>1?' <b style="color:var(--red)">⛔ mix</b>':'')+'</div>'
+      +(Object.keys(byMd).some(d=>+d!==+raMD)?'<div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:9px;padding:8px 10px;margin-top:8px;font-size:11.5px;color:#92400e;line-height:1.5">Is khaane mein Date '+raMD+' ke alawa doosri date ki files likhi hain. Khaana jis date ka hai wahi chuno — baaki date wali scan par ❌ dikhengi.<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'
+        +Object.keys(byMd).filter(d=>+d!==+raMD).sort((a,b)=>byMd[b]-byMd[a]).map(d=>'<button class="smb" onclick="raAsDate('+(+d)+')" style="background:#fff;color:var(--navy);border:1px solid var(--bdr)">↪ Date '+d+(+d!==+P?' / sub '+P:'')+' ka khaana maano ('+byMd[d]+')</button>').join('')+'</div></div>':'')
+      +'<button class="btn primary" onclick="raStart()" style="font-size:14px">▶ Re-Add Shuru</button></div>';
+    // pichle Re-Add
+    if(_raLog&&_raLog.length){
+      h+='<details class="aud-det" style="margin-top:12px"><summary>🕘 Pichle Re-Add ('+_raLog.length+')</summary>';
+      _raLog.forEach((L,li)=>{
+        const d=new Date(L.at);
+        h+='<div style="border-top:1px solid var(--bdr);padding:8px 0;margin-top:6px"><div style="font-size:13px;font-weight:800;color:var(--navy)">'+esc(L.label)+' <span style="font-size:10.5px;color:var(--mu);font-weight:600">'+esc(fmtD(_localISO(d)))+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span></div>'
+          +'<div style="font-size:11.5px;color:var(--mu)">rahi '+(L.kept.length+L.moved.length+L.back.length+L.added.length)+' · hati '+L.removed.length+(L.wrong.length?' · galat date '+L.wrong.length:'')+'</div>';
+        L.removed.forEach(r=>{
+          h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0">'
+            +'<div style="min-width:0"><div style="font-size:12.5px;font-weight:700;color:'+(r.restored?'var(--mu)':'var(--red)')+'">'+esc(r.id)+(r.restored?' ✓ wapas':'')+'</div><div style="font-size:10.5px;color:var(--mu)">pehle: '+esc(bLoc(r.rec))+(bName(r.id)?' · '+esc(bName(r.id)):'')+'</div></div>'
+            +(r.restored?'':'<button class="smb" data-id="'+esc(r.id)+'" data-li="'+li+'" onclick="raRestore(+this.dataset.li,_decId(this.dataset.id))" style="flex:0 0 auto;background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr)">↩ Wapas</button>')+'</div>';
+        });
+        h+='</div>';
+      });
+      h+='</details>';
+    }
+    el.innerHTML=h;
+    bBDG('ra-dg',raMD,d=>{raPickDate(d);});
+    if(raSubOn)bBDG('ra-sdg',raSD,d=>{raPickSub(d);});
+    return;
+  }
+  // ── chalta Re-Add ── (input/buttons static HTML mein — focus aur suggestion na toote)
+  el.style.display='none';el.innerHTML='';ss.style.display='';
+  const s=_ra,pl=_raPlan();
+  const scanned=new Set(s.items.map(x=>x.ck));
+  const pendOld=pl.old.filter(f=>!scanned.has(_unpKey(f.id)));
+  h+='<div class="aud-ph a-part" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div>'
+    +'<div style="font-size:15px;font-weight:800">🔁 '+esc(raLbl(s.md,s.sd,s.col))+'</div>'
+    +'<div style="font-size:11.5px;margin-top:2px">Scan: <b>'+s.items.length+'</b> · rahengi '+pl.incl.length+' · tracker mein the '+pl.old.length+' · abhi scan nahi '+pendOld.length+'</div></div></div></div>';
+  document.getElementById('ra-hd').innerHTML=h;h='';
+  if(_raLast){
+    const L=_raLast;
+    if(L.st==='dup')h+='<div class="aud-last a-dup">↩️ <b>'+esc(L.id)+'</b> pehle hi list mein hai</div>';
+    else{const m=RA_ST[L.st];const it=L.it||{};
+      h+='<div class="aud-last" style="background:'+m[3]+';border-color:'+m[4]+';color:'+m[2]+'">'+m[0]+' '+esc(m[1])+' — <b>'+esc(L.id)+'</b>'
+        +(bName(L.id)?'<div style="font-size:12px;color:var(--mu);margin-top:2px">👤 '+esc(bName(L.id))+'</div>':'')
+        +(L.st==='wrong'?'<div style="font-size:12px;font-weight:700;margin-top:3px">CFM date: '+it.cfmDay+(it.nd?' ('+esc(fmtD(it.nd))+')':'')+' — ye Date '+s.md+' ki nahi. Sahi jagah rakho.</div>':'')
+        +(L.st==='move'?'<div style="font-size:11.5px;margin-top:2px">Tracker mein pehle: '+esc(it.from)+'</div>':'')
+        +(it.nocfm?'<div style="font-size:11px;color:#92400e;margin-top:2px">⚠ CFM mein record nahi</div>':'')
+        +(it.notRcv?'<div style="font-size:11px;color:#92400e;margin-top:2px">⚠ CFM mein abhi Received nahi — CFM bhi theek kar lena</div>':'')+'</div>';}
+  }
+  if(s.items.length){
+    h+='<div style="font-size:11.5px;font-weight:800;color:var(--navy);margin:6px 0">SCAN KI HUI ('+s.items.length+')</div><div class="aud-files">';
+    s.items.forEach(x=>{
+      const m=RA_ST[x.st];
+      h+='<div class="audf" style="background:'+(x.incl?m[3]:'#f8fafc')+';border-color:'+(x.incl?m[4]:'#cbd5e1')+';cursor:default'+(x.incl?'':';opacity:.75')+'">'
+        +'<div class="audf-i">'+(x.incl?m[0]:'⛔')+'</div><div style="min-width:0;flex:1"><div class="audf-id" style="color:'+m[2]+'">'+esc(x.id)+'</div>'
+        +'<div class="audf-nm">'+esc(x.st==='wrong'?('CFM date '+x.cfmDay+(x.incl?' — fir bhi yahan rakh rahe':' — shamil nahi')):m[1])+(x.st==='move'?' · pehle '+esc(x.from):'')+(x.nocfm?' · CFM mein nahi':'')+(x.notRcv?' · CFM: received nahi':'')+'</div>'
+        +(bName(x.id)?'<div class="audf-nm">👤 '+esc(bName(x.id))+'</div>':'')+'</div>'
+        +(x.st==='wrong'?'<button class="smb" data-ck="'+esc(x.ck)+'" onclick="raToggleIncl(this.dataset.ck)" style="flex:0 0 auto;background:#fff;color:var(--navy);border:1px solid var(--bdr)">'+(x.incl?'Mat rakho':'Fir bhi rakho')+'</button>':'')
+        +'<button class="smb" data-ck="'+esc(x.ck)+'" onclick="raRemoveItem(this.dataset.ck)" style="flex:0 0 auto;background:#fff;color:var(--mu);border:1px solid var(--bdr)">✕</button></div>';
+    });
+    h+='</div>';
+  }
+  if(pendOld.length){
+    h+='<div style="font-size:11.5px;font-weight:800;color:#b45309;margin:14px 0 6px">⏳ TRACKER MEIN YAHAN LIKHI — ABHI SCAN NAHI ('+pendOld.length+')</div>'
+      +'<div style="font-size:10.5px;color:var(--mu);margin-bottom:6px">Ye khaane mein mili to scan karo. Save tak scan nahi hui to is khaane se HAT jayengi.</div><div class="aud-files">';
+    pendOld.slice(0,200).forEach(f=>{
+      h+='<div class="audf" style="cursor:default"><div class="audf-i">⬜</div><div style="min-width:0;flex:1"><div class="audf-id">'+esc(f.id)+(+f.md!==+s.md?' <span class="aud-sub">Date '+f.md+'</span>':'')+'</div>'+(bName(f.id)?'<div class="audf-nm">'+esc(bName(f.id))+'</div>':'')+'</div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<button class="btn success" onclick="raCommit()" style="font-size:14px;margin-top:14px">✅ Save — khaana naya banao</button>'
+    +'<div style="font-size:10.5px;color:var(--mu);margin-top:6px;line-height:1.5">Save par: scan ki hui (✅↪️📥➕) files is khaane mein; ❌ galat date wali nahi; jo scan nahi hui wo is khaane se hategi. Scan list phone mein save hai — app band ho jaye to bhi yahin milegi.</div>';
+  document.getElementById('ra-dyn').innerHTML=h;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
 // KAAM KA HISAAB — 30 din ki activity
 // Har action ka sirf ek COUNTER badhta hai (date-wise), koi case-detail
 // nahi rakhi jaati — isliye ye halka hai aur privacy-safe bhi.
@@ -8096,22 +8463,27 @@ function bRenderGrid(){
   const byDate={}; // date → [files]
   const byDateCol={}; // date_col → {cnt, miss}
   const byDateColSub={}; // date_col → {sd -> {cnt, miss}}  (sub-date breakdown for pill detail)
+  // v16.14: Grid ab ALMARI ke hisaab se — row P = P ki almari (jo files wahan PHYSICALLY hain,
+  // chahe kisi bhi date ki). byDateColSub ab "is khaane mein doosri date (md) ki files" hai.
+  const byOwn={};   // date → us date ki kul files (kahin bhi rakhi hon)
   visible.forEach(f=>{
     if(f.cat){
       if(!byCat[f.cat])byCat[f.cat]=[];
       byCat[f.cat].push(f);
     }else{
-      if(!byDate[f.md])byDate[f.md]=[];
-      byDate[f.md].push(f);
-      const dck=f.md+'_'+f.col;
+      const P=bPhysDate(f.md,f.sd);
+      byOwn[f.md]=(byOwn[f.md]||0)+1;
+      if(!byDate[P])byDate[P]=[];
+      byDate[P].push(f);
+      const dck=P+'_'+f.col;
       if(!byDateCol[dck])byDateCol[dck]={cnt:0,miss:0};
       byDateCol[dck].cnt++;
       if(f.st==='missing')byDateCol[dck].miss++;
-      if(f.sd!=null){
+      if(+f.md!==+P){
         if(!byDateColSub[dck])byDateColSub[dck]={};
-        if(!byDateColSub[dck][f.sd])byDateColSub[dck][f.sd]={cnt:0,miss:0};
-        byDateColSub[dck][f.sd].cnt++;
-        if(f.st==='missing')byDateColSub[dck][f.sd].miss++;
+        if(!byDateColSub[dck][f.md])byDateColSub[dck][f.md]={cnt:0,miss:0};
+        byDateColSub[dck][f.md].cnt++;
+        if(f.st==='missing')byDateColSub[dck][f.md].miss++;
       }
     }
   });
@@ -8187,7 +8559,7 @@ function bRenderGrid(){
         const s=sdMap[sd];
         const sbg=s.miss>0?'#fee2e2':'#f3e8ff';
         const stc=s.miss>0?'#b91c1c':'#7c3aed';
-        return`<span style="background:${sbg};color:${stc};border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;cursor:pointer;border:1px dashed ${stc}66" onclick="event.stopPropagation();bOpenDate(${date})" title="Date ${date} ke ${dispCol(col)} column mein, sub-date ${sd}">${dispCol(col)}·${sd}:${s.cnt}${s.miss>0?'⚠':''}</span>`;
+        return`<span style="background:${sbg};color:${stc};border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;cursor:pointer;border:1px dashed ${stc}66" onclick="event.stopPropagation();bOSlotPhys(${date},'${esc(col)}',${date})" title="Almari ${date} ke ${dispCol(col)} khaane mein Date ${sd} ki ${s.cnt} file(s)">·${sd}×${s.cnt}${s.miss?'⚠':''}</span>`;
       }).join('');
       return mainPill+sdPills;
     }).join('');
@@ -8197,7 +8569,7 @@ function bRenderGrid(){
       +`<div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="bOpenDate(${date})">`
       +`<div style="display:flex;align-items:center;gap:14px">`
       +`<span style="font-size:28px;font-weight:800;color:${dateColor};min-width:30px;letter-spacing:-1px;line-height:1">${date}</span>`
-      +`<div><div style="font-size:13px;font-weight:700;color:${tot===0?'var(--mu)':'var(--txt)'}">${tot===0?'Koi file nahi':tot+' files'}${missCount>0?`<span style="color:var(--red);font-size:11px;margin-left:6px">⚠ ${missCount} missing</span>`:''}${todayBadge}</div>`
+      +`<div><div style="font-size:13px;font-weight:700;color:${tot===0?'var(--mu)':'var(--txt)'}">${tot===0?'Koi file nahi':tot+' files'}${(byOwn[date]||0)!==tot?`<span style="font-size:10.5px;font-weight:600;color:#7c3aed;margin-left:5px">(Date ${date} ki ${byOwn[date]||0})</span>`:''}${missCount>0?`<span style="color:var(--red);font-size:11px;margin-left:6px">⚠ ${missCount} missing</span>`:''}${todayBadge}</div>`
       +`${isSpecial?'<div style="font-size:10px;color:var(--teal);font-weight:600">🗄 A–I + Safe S1/S2</div>':''}</div></div>`
       +`<span style="color:var(--mu);font-size:18px">›</span></div>`
       +`<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${pillsHTML}</div>`
@@ -8205,6 +8577,20 @@ function bRenderGrid(){
       +`</div>`;
   });
   gc.innerHTML=h;
+}
+// Date-grid (sub-date chunna / galat-date popup) par: jin dates ka ye column doosri
+// date ki files se bhara hai, wo LAAL — pehle hi pata chale kahan nahi rakh sakte.
+function bMarkMixDates(gridId,md,col,skip){
+  try{
+    const el=document.getElementById(gridId);if(!el||md==null||!col)return;
+    const occ=bPhysOcc(skip);
+    el.querySelectorAll('.db').forEach(b=>{
+      const P=parseInt(b.textContent,10);if(!P)return;
+      const t=bColMixTag(occ,P,md,col);
+      b.classList.toggle('dbx',!!t);
+      b.title=t?(P+'-'+dispCol(col)+' mein Date '+t+' ki files — yahan Date '+md+' nahi'):'';
+    });
+  }catch(e){}
 }
 function bOSlotCat(cat){
   bSlot={md:0,sd:null,col:'A',cat:cat};
@@ -8260,43 +8646,76 @@ function bRenderSubdateView(){
   });
   gc.innerHTML=h;
 }
+// ═══ ALMARI VIEW (v16.14) — date kholo to us date ki ALMARI ke saare khaane ═══
+// Pehle date kholne par sirf us date ki files (file ki date ke hisaab se) dikhti thi —
+// 21 ki almari (21-D) mein rakhi 19 ki files 21 mein nahi, 19 mein dikhti thi.
+// Ab: Date P = P ki almari. Har column (kram se, khaali bhi) + usme kis date ki kitni.
+function bPhysFiles(P,col){
+  return Object.values(bFiles).filter(f=>f&&!f.hidden&&!f.cat&&+bPhysDate(f.md,f.sd)===+P&&(col==null||f.col===col))
+    .sort((a,b)=>((+a.md===+P?0:1)-(+b.md===+P?0:1))||(a.md-b.md)||String(a.id).localeCompare(String(b.id)));
+}
+function _bColOrder(P,present){
+  const isSp=SPECIAL_DATES.includes(+P);
+  const base=isSp?COLS.slice():getColsForDate(+P).slice();
+  const all=getColsForDate(31);
+  [...present].forEach(c=>{if(!base.includes(c))base.push(c);});
+  return base.sort((a,b)=>{const x=all.indexOf(a),y=all.indexOf(b);return (x<0?999:x)-(y<0?999:y)||a.localeCompare(b);});
+}
+function bMdBreak(arr,P){
+  const m={};arr.forEach(f=>{m[f.md]=(m[f.md]||0)+1;});
+  const ks=Object.keys(m).map(Number).sort((a,b)=>(a===+P?-1:b===+P?1:a-b));
+  return {m,ks,mix:ks.length>1,other:ks.some(k=>k!==+P)};
+}
 function bOpenDate(date){
-  bActiveDate=date;const m=bSM();const isSpecial=SPECIAL_DATES.includes(date);
-  const slotsForDate=Object.entries(m).filter(([k])=>+k.split('|')[0]===date).map(([k,arr])=>({...bPK(k),arr}));
-  document.getElementById('bdd-title').textContent=`📅 Date ${date}`;
-  const tot=slotsForDate.reduce((s,x)=>s+x.arr.length,0);
-  document.getElementById('bdd-sub').textContent=`${tot} files — Slot tap karo`;
-  let h='';
-  if(isSpecial){
-    // 29/30/31 ab A-I (normal) columns bhi offer karte hain add-time pe, S1/S2 ke saath.
-    // Dono section dikhao — A-I pehle (jaisa baaki dates mein), phir Safe S1/S2.
-    const normalSlots=slotsForDate.filter(s=>!s.col.startsWith('S1')&&!s.col.startsWith('S2'));
-    if(normalSlots.length){
-      h+=`<div style="color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase">📋 Normal Column</div>`;
-      h+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">`;
-      normalSlots.forEach(({md,sd,col,arr})=>{const cls=bCC(arr),ic=cls==='sc-e'?'⚪':cls==='sc-h'?'🟡':'🔴';const ms=arr.filter(f=>f.st==='missing').length;h+=`<button class="sc ${cls}" onclick="bOSlot(${md},${sd==null?'null':sd},'${esc(col)}','date')" ondragover="onSlotDragOver(event,this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event,${md},${sd==null?'null':sd},'${esc(col)}',this)"><div style="display:flex;align-items:center;gap:4px"><div class="scol">${col}</div><span>${ic}</span></div>${sd!=null?`<div class="ssub">sub:${sd}</div>`:''}<div class="scnt">${arr.length} files</div>${ms>0?`<div class="smiss">⚠ ${ms} missing</div>`:''}</button>`;});
-      h+=`</div>`;
-    }
-    ['S1','S2'].forEach(safe=>{
-      const safeSlots=slotsForDate.filter(s=>s.col.startsWith(safe));if(!safeSlots.length)return;
-      h+=`<div style="background:#f0f3f9;border-radius:9px;padding:9px 12px;margin-bottom:9px;font-size:12px;font-weight:700;color:var(--navy)">🗄 Safe ${safe.slice(1)}</div>`;
-      h+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px">`;
-      safeSlots.forEach(({md,sd,col,arr})=>{const cls=bCC(arr),ic=cls==='sc-e'?'⚪':cls==='sc-h'?'🟡':'🔴';const ms=arr.filter(f=>f.st==='missing').length;h+=`<button class="sc ${cls}" onclick="bOSlot(${md},${sd==null?'null':sd},'${esc(col)}','date')" style="padding:10px 8px" ondragover="onSlotDragOver(event,this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event,${md},${sd==null?'null':sd},'${esc(col)}',this)"><div style="display:flex;align-items:center;gap:3px"><span class="scol" style="font-size:18px">${dispCol(col)}</span><span style="font-size:12px">${ic}</span></div><div class="scnt">${arr.length}</div>${ms>0?`<div class="smiss">⚠${ms}</div>`:''}</button>`;});
-      h+=`</div>`;
-    });
-  }else{
-    h+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">`;
-    // dispCol() — ab normal dates pe bhi S1/S2 column aa sakta hai (jab file
-    // sub-date 29/30/31 ke through safe-shelf mein rakhi ho), isliye yahan bhi
-    // "S1B" ki jagah padhne-yogya "S1-B" dikhana chahiye.
-    slotsForDate.forEach(({md,sd,col,arr})=>{const cls=bCC(arr),ic=cls==='sc-e'?'⚪':cls==='sc-h'?'🟡':'🔴';const ms=arr.filter(f=>f.st==='missing').length;h+=`<button class="sc ${cls}" onclick="bOSlot(${md},${sd==null?'null':sd},'${esc(col)}','date')" ondragover="onSlotDragOver(event,this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event,${md},${sd==null?'null':sd},'${esc(col)}',this)"><div style="display:flex;align-items:center;gap:4px"><div class="scol">${dispCol(col)}</div><span>${ic}</span></div>${sd!=null?`<div class="ssub">sub:${sd}</div>`:''}<div class="scnt">${arr.length} files</div>${ms>0?`<div class="smiss">⚠ ${ms} missing</div>`:''}</button>`;});
-    h+=`</div>`;
+  bActiveDate=date;
+  const files=bPhysFiles(date,null);
+  const byCol={};files.forEach(f=>{(byCol[f.col]=byCol[f.col]||[]).push(f);});
+  const cols=_bColOrder(date,Object.keys(byCol));
+  const own=files.filter(f=>+f.md===+date).length;
+  document.getElementById('bdd-title').textContent=`📅 Date ${date} ki almari`;
+  document.getElementById('bdd-sub').textContent=`${files.length} files`+(own!==files.length?` (Date ${date} ki ${own} · doosri date ki ${files.length-own})`:'')+' — khaana tap karo';
+  let h='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
+  cols.forEach(col=>{
+    const arr=byCol[col]||[];
+    if(!arr.length&&(col.startsWith('S1')||col.startsWith('S2'))&&col.length===3)return;   // S1/S2 ke khaali shelf mat dikhao
+    const cls=arr.length?bCC(arr):'sc-e',ic=!arr.length?'⚪':cls==='sc-e'?'⚪':cls==='sc-h'?'🟡':'🔴';
+    const ms=arr.filter(f=>f.st==='missing').length;
+    const B=bMdBreak(arr,date);
+    const brk=!arr.length?'<div class="ssub" style="color:var(--mu)">khaali</div>'
+      :(B.other?'<div class="ssub" style="'+(B.mix?'color:#b91c1c;font-weight:800':'color:#7c3aed')+'">'+B.ks.map(k=>(k===+date?'Date '+k:'Date '+k)+': '+B.m[k]).join(' · ')+(B.mix?' ⛔':'')+'</div>':'');
+    h+=`<button class="sc ${cls}" onclick="bOSlotPhys(${date},'${esc(col)}',${date})" ondragover="onSlotDragOver(event,this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event,null,${date},'${esc(col)}',this)"${arr.length?'':' style="opacity:.65"'}>`
+      +`<div style="display:flex;align-items:center;gap:4px"><div class="scol">${dispCol(col)}</div><span>${ic}</span></div>`
+      +`<div class="scnt">${arr.length} files</div>${brk}${ms>0?`<div class="smiss">⚠ ${ms} missing</div>`:''}</button>`;
+  });
+  h+='</div>';
+  // Is date ki files jo DOOSRI almari mein rakhi hain (overflow)
+  const away=Object.values(bFiles).filter(f=>f&&!f.hidden&&!f.cat&&+f.md===+date&&f.sd!=null&&+f.sd!==+date);
+  if(away.length){
+    const g={};away.forEach(f=>{const k=f.sd+'|'+f.col;g[k]=(g[k]||0)+1;});
+    h+=`<div style="margin-top:14px;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px">📦 Date ${date} ki ${away.length} file(s) doosri almari mein</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">`
+      +Object.keys(g).sort((a,b)=>{const[x1,y1]=a.split('|'),[x2,y2]=b.split('|');return (+x1-+x2)||y1.localeCompare(y2);}).map(k=>{const[sd,col]=k.split('|');
+        return `<button class="smb" onclick="bOSlotPhys(${+sd},'${esc(col)}',${date})" style="background:#f3e8ff;color:#7c3aed;border:1px dashed #7c3aed66">${sd}-${esc(dispCol(col))} · ${g[k]}</button>`;}).join('')+'</div>';
   }
-  if(!slotsForDate.length)h='<div class="bempty">Is date mein koi slot nahi.</div>';
+  if(!files.length&&!away.length)h+='<div class="bempty" style="margin-top:10px">Is almari mein abhi koi file nahi.</div>';
   document.getElementById('bdd-cols').innerHTML=h;
   document.querySelectorAll('.bnb').forEach(b=>b.classList.remove('on'));
   document.querySelectorAll('.bview').forEach(el=>el.classList.remove('on'));
   document.getElementById('bview-date').classList.add('on');
+}
+// Ek physical khaana kholo — usme rakhi SAARI files (kisi bhi date ki)
+function bOSlotPhys(P,col,backDate){
+  bSlot={phys:+P,col};
+  document.getElementById('bsd-back').onclick=()=>{bOpenDate(backDate!=null?backDate:+P);};
+  bRenderSlot();
+  document.querySelectorAll('.bview').forEach(el=>el.classList.remove('on'));
+  document.getElementById('bview-slot').classList.add('on');
+}
+// bSlot ki files (category / physical khaana / purana date-slot) — ek hi jagah
+function bSlotFiles(sl){
+  if(!sl)return [];
+  if(sl.cat)return Object.values(bFiles).filter(f=>!f.hidden&&f.cat===sl.cat).sort((a,b)=>((a.md||99)-(b.md||99))||String(a.id).localeCompare(String(b.id)));
+  if(sl.phys!=null)return bPhysFiles(sl.phys,sl.col);
+  return (bSM()[bSK(sl.md,sl.sd,sl.col,null)]||[]);
 }
 function bOSlot(md,sd,col,backView){
   bSlot={md,sd,col};
@@ -8307,23 +8726,27 @@ function bOSlot(md,sd,col,backView){
 }
 function bRenderSlot(){
   if(!bSlot)return;
-  let arr;
   const title_el=document.getElementById('bsd-t');
   const sub_el=document.getElementById('bsd-s');
+  const arr=bSlotFiles(bSlot);
+  let showLoc=!!bSlot.cat,sub=arr.length+' files';
   if(bSlot.cat){
-    // Category slot
-    arr=Object.values(bFiles).filter(f=>!f.hidden&&f.cat===bSlot.cat).sort((a,b)=>((a.md||99)-(b.md||99))||String(a.id).localeCompare(String(b.id)));
     if(title_el)title_el.textContent=(CAT_LABELS[bSlot.cat]||bSlot.cat);
-  } else {
-    arr=(bSM()[bSK(bSlot.md,bSlot.sd,bSlot.col,null)]||[]);
+  }else if(bSlot.phys!=null){
+    // Physical khaana — har date ki files; doosri date ho to har card par uski jagah
+    const B=bMdBreak(arr,bSlot.phys);
+    if(title_el)title_el.textContent=`Almari ${bSlot.phys} — Col ${dispCol(bSlot.col)}`;
+    if(B.other)sub+=' · '+B.ks.map(k=>'Date '+k+': '+B.m[k]).join(' · ')+(B.mix?' ⛔ MIX':'');
+    showLoc=B.other;
+  }else{
     if(title_el)title_el.textContent=`Date ${bSlot.md}${bSlot.sd!=null?'/'+bSlot.sd:''} \u2014 Col ${dispCol(bSlot.col)}`;
   }
-  if(sub_el)sub_el.textContent=arr.length+' files';
-  document.getElementById('bsd-c').innerHTML=arr.length?arr.map(f=>bFCHTML(f,!!bSlot.cat,true)).join(''):'<div class="bempty">Koi file nahi.</div>';
+  if(sub_el)sub_el.textContent=sub;
+  document.getElementById('bsd-c').innerHTML=arr.length?arr.map(f=>bFCHTML(f,showLoc,true)).join(''):'<div class="bempty">Koi file nahi.</div>';
 }
 function bRenderAdd(){
   bBDG('b-mdg',bAMD,d=>{bAMD=d;bClearCat();applyLastColForSlot();bResetSlotConfirm();bRenderColButtons();bRenderAdd();});
-  if(bASD!==null){const el=document.getElementById('b-sdg');if(el)bBDG('b-sdg',bASD,d=>{bASD=d;bResetSlotConfirm();bRenderColButtons();bRenderAdd();});}
+  if(bASD!==null){const el=document.getElementById('b-sdg');if(el){bBDG('b-sdg',bASD,d=>{bASD=d;bResetSlotConfirm();bRenderColButtons();bRenderAdd();});bMarkMixDates('b-sdg',bAMD,bAC);}}
   bUpdateSP();bUpdateST();
 }
 function bEnableSD(){bASD=1;document.getElementById('b-sds').innerHTML='<div class="dgrid" id="b-sdg"></div>';document.getElementById('b-sdc').style.display='inline-block';bBDG('b-sdg',bASD,d=>{bASD=d;bResetSlotConfirm();bRenderColButtons();bRenderAdd();});bResetSlotConfirm();bRenderColButtons();bUpdateSP();bUpdateST();}
@@ -8333,7 +8756,11 @@ function bUpdateSP(){
   const ex=(bSM()[slotKey]||[]);
   const slotLabel=bActiveCat?(CAT_LABELS[bActiveCat]+bCatDateTxt()+' — Col '+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+' — Col '+dispCol(bAC));
   document.getElementById('b-sp-t').textContent=slotLabel;
-  document.getElementById('b-sp-c').textContent=`(${ex.length} files)`;
+  // Sub-date ho to almari ke khaane ki ASLI ginti (pehle sirf isi date+sub ki ginti dikhti thi — "0 files"
+  // jabki khaane mein doosri date ki files padi hoti thi)
+  {let t=`(${ex.length} files)`;
+   if(!bActiveCat&&bASD!=null){const ph=bPhysFiles(bPhysDate(bAMD,bASD),bAC).length;if(ph!==ex.length)t=`(${ex.length} files · almari ${bPhysDate(bAMD,bASD)}-${dispCol(bAC)} mein kul ${ph})`;}
+   document.getElementById('b-sp-c').textContent=t;}
   try{const w=document.getElementById('b-mixw');if(w){const mx=bActiveCat?null:bSlotMix(bAMD,bASD,bAC);w.style.display=mx?'block':'none';w.textContent=mx?(bMixMsg(bAMD,mx)+'\n'+bFreeColsTxt(bAMD,bASD)):'';w.style.whiteSpace='pre-line';}}catch(e){}
   const eb=document.getElementById('b-exbox'),et=document.getElementById('b-extags');
   if(ex.length){eb.style.display='block';et.innerHTML=ex.map(f=>`<span class="etag${f.st==='missing'?' miss':''}">${esc(f.id)}${bName(f.id)?' <span style="opacity:.7;font-weight:500">· '+esc(bName(f.id))+'</span>':''}${f.st==='missing'?' ⚠':''}</span>`).join('');}
@@ -8613,6 +9040,7 @@ function openMismatchModal(id,cfmDay){
   // Overflow date grid — koi select nahi, user choose karega (clear highlight)
   function rebuildMMSDG(){
     bBDG('mm-sdg',mmSD,d=>{mmSD=d;document.getElementById('mm-prev').textContent='Date '+cfmDay+'/'+d+' — '+dispCol(bAC);mmMixShow();rebuildMMSDG();});
+    bMarkMixDates('mm-sdg',cfmDay,bAC,new Set([id]));
   }
   rebuildMMSDG();mmMixShow();
   document.getElementById('mm-prev').textContent='Overflow date choose karo...';
@@ -8743,8 +9171,19 @@ let _bSearchT=null;
 // ═══ APP VERSION + KYA NAYA HAI ═══
 // Har nayi file par upar ek entry jodo — Health mein dikhta hai, taaki pata rahe
 // phone par kaunsa version chal raha hai aur kya badla (purani file wapas lagani ho to).
-const APP_BUILD='v16.12 · 03-12-2026';
+const APP_BUILD='v16.14 · 03-12-2026';
 const APP_CHANGELOG=[
+  {v:'v16.14',d:'03-12-2026',items:[
+    '🗂 Grid ab ALMARI ke hisaab se: date kholo to us almari ke saare column kram se (khaali bhi) — har khaane mein kis date ki kitni files, mix ho to ⛔',
+    'Khaana tap karo → usme rakhi SAARI files (sub-date wali bhi); is date ki jo files doosri almari mein hain wo alag dikhti hain',
+    'Sub-date chunte waqt aur galat-date popup mein: jis date ka wo column doosri date se bhara hai, wo date LAAL',
+    'Almari khaane par drag-drop: file ki apni date bani rehti hai (sub-date apne aap)'
+  ]},
+  {v:'v16.13',d:'03-12-2026',items:[
+    '🔁 Re-Add: koi bhi date / sub-date / column chuno, khaane ki files dobara scan karo — Save par purana record hat ke naya khaana banta hai',
+    'Har scan CFM date se jaancha jaata hai — galat date wali turant pakdi jaati hai (sahi date bolke batata hai)',
+    'Hati hui files ka log — "↩ Wapas" se purani jagah; audit chal raha ho to Re-Add ki files apne aap verified'
+  ]},
   {v:'v16.12',d:'03-12-2026',items:[
     '⚡ Bundle Check (Galat Date) bahut tez — natija wahi, pehle phone par 10-20 sec lagte the',
     '🔒 Secondary phone par drag-drop se file hilana bhi ab roka (pehle sirf Move button par rok thi)',
@@ -8856,7 +9295,7 @@ async function runSelfTest(){
     if(a){const bad=Object.values(a.ver).filter(v=>!v||!v.id||!v.sk).length;add(!bad,'Bundle audit ('+fmtD(_localISO(new Date(a.startAt)))+(a.endAt?', poora':', chal raha')+') — '+Object.keys(a.ver).length+' verify nishaan',bad?bad+' nishaan adhoore':'');}
   }catch(e){add(false,'Bundle audit padh nahi paaye',e&&e.message);}
   // 7. Zaroori functions maujood?
-  const need=['saveLocal','writeDate','flushCmPush','fbPushAll','deepVerify','buildBackupData','importBackup','tgSendBackup','bAddFile','doBundleMove','getAllOverdueFiles','disposeCaseEverywhere','openTimeline','cisRun','audStart','audCheckId','audCisAnalyze','audDownload','ftagSave'];
+  const need=['saveLocal','writeDate','flushCmPush','fbPushAll','deepVerify','buildBackupData','importBackup','tgSendBackup','bAddFile','doBundleMove','getAllOverdueFiles','disposeCaseEverywhere','openTimeline','cisRun','audStart','audCheckId','audCisAnalyze','audDownload','ftagSave','raCommit'];
   const miss=need.filter(n=>{try{return typeof window[n]!=='function';}catch(e){return true;}});
   add(!miss.length,'App ke '+need.length+' zaroori hisse maujood',miss.length?'Gayab: '+miss.join(', '):'');
   add(!_tabReadOnly,_tabReadOnly?'Ye tab sirf-dekhne wala hai (app doosre tab mein khula)':'Sirf yahi tab data likh raha hai');
@@ -9607,6 +10046,7 @@ function initCaseSuggest(){
   attachCaseSuggest('urg-cn',{});
   attachCaseSuggest('audInput',{source:audSuggest,onPick:()=>audSubmit()});
   attachCaseSuggest('auAnyInput',{source:audSuggest,onPick:()=>auAnySubmit()});
+  attachCaseSuggest('raInput',{source:raSuggest,onPick:()=>raSubmit()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCaseSuggest);else setTimeout(initCaseSuggest,0);
 
@@ -9760,9 +10200,7 @@ function toggleFileSel(checkbox){const rawId=_decId(checkbox.dataset.fileid||'')
 function updateBulkBar(){const bar=document.getElementById('bsd-bulk-bar'),cnt=document.getElementById('bsd-sel-count');if(bar)bar.style.display=(_ddSelMode||_ddSel.size>0)?'flex':'none';if(cnt)cnt.textContent=_ddSel.size+' file(s) selected';}
 function selectAllInSlot(){
   if(!bSlot)return;
-  let arr;
-  if(bSlot.cat){arr=Object.values(bFiles).filter(f=>!f.hidden&&f.cat===bSlot.cat);}
-  else{arr=(bSM()[bSK(bSlot.md,bSlot.sd,bSlot.col,null)]||[]);}
+  const arr=bSlotFiles(bSlot);
   const ids=arr.map(f=>f.id);
   const allSel=ids.length>0&&ids.every(id=>_ddSel.has(id));
   if(allSel){ids.forEach(id=>_ddSel.delete(id));} // sab pehle se selected → toggle off (deselect all)
@@ -9782,6 +10220,20 @@ async function onSlotDrop(e,md,sd,col,btn){
   let ids=[];
   try{ids=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(err){return;}
   if(!ids.length)return;let moved=0;
+  if(md==null){
+    // ALMARI khaane par drop (md=null, sd=almari date): har file ki APNI date rahe —
+    // apni almari ho to sub-date nahi, warna sub-date = ye almari.
+    const P=+sd;const fl=ids.map(id=>bFiles[id]).filter(Boolean);
+    if(fl.some(f=>f.cat)){showToast('⚠️ Category ki file drag se date-khaane mein nahi — ⇄ Move use karo','w');return;}
+    const mds=[...new Set(fl.map(f=>+f.md))];
+    if(mds.length>1){showToast('⛔ Alag-alag date ('+mds.join(', ')+') ki files ek khaane mein nahi — MIX ho jayengi','d');try{haptic('error');}catch(e){}return;}
+    if(!mds.length)return;
+    const m0=mds[0],s0=(m0===P?null:P);
+    {const mx=bSlotMix(m0,s0,col,new Set(ids));if(mx){showToast(bMixMsg(m0,mx),'d');try{haptic('error');}catch(e){}return;}}
+    for(const f of fl){f.md=m0;f.sd=s0;f.col=col;invalidateBundleIdx();if(!(await bSave(f)))return;moved++;}
+    if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Almari ${P}-${dispCol(col)} (Date ${m0}${s0!=null?' / sub '+s0:''})`);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(P);bRenderSearch();}
+    return;
+  }
   {const mx=bSlotMix(md,sd,col,new Set(ids));if(mx){showToast(bMixMsg(md,mx),'d');try{haptic('error');}catch(e){}return;}}
   for(const rawId of ids){if(!bFiles[rawId])continue;bFiles[rawId].md=md;bFiles[rawId].sd=sd;bFiles[rawId].col=col;if(!(await bSave(bFiles[rawId])))return;moved++;}
   if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Date ${md}${sd!=null?'/'+sd:''}-${dispCol(col)}`);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(md);bRenderSearch();}
