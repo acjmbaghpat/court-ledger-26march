@@ -147,7 +147,7 @@ button{cursor:pointer}
 .search-box input{flex:1;border:none;background:transparent;font-size:15px;color:var(--txt);font-weight:500;outline:none}
 .search-box input::placeholder{color:var(--mu)}
 .search-ico{font-size:16px;color:var(--mu)}
-.filter-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.filter-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
 .filter-chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--bdr);background:var(--bg);color:var(--mu);cursor:pointer;transition:all .15s var(--ease)}
 .chip.active-all{background:#e8f0fe;border-color:rgba(26,86,219,.3);color:var(--blue)}
@@ -181,7 +181,7 @@ input[type=text],input[type=date],input[type=password],select,textarea{
   appearance:none;
 }
 input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
-input[type=file]{padding:10px;font-size:13px;background:var(--sur)}
+input[type=file]{padding:10px;font-size:13px;background:var(--sur);max-width:100%;box-sizing:border-box}
 textarea{resize:vertical}
 
 /* ═══════════════ BUTTONS ═══════════════ */
@@ -836,6 +836,8 @@ input:focus,select:focus,textarea:focus{
 }
 .cb{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center}
 .smb{min-height:36px!important;font-size:12px!important;padding:8px 14px!important}
+/* File card ke buttons ek line mein (pehle 'Hatao' akela neeche jaata tha — card lamba) */
+.bact .smb{flex:1 1 auto;padding:8px 7px!important;white-space:nowrap}
 .ropt{min-height:38px!important;font-size:12.5px!important;padding:9px 15px!important}
 .clrbtn{min-height:30px!important;font-size:11px!important;padding:5px 11px!important}
 .drawer-close{width:40px!important;height:40px!important;font-size:18px!important}
@@ -2798,6 +2800,32 @@ function caseMatch(a,b){
   return false;
 }
 
+// ═══ TEZ MILAAN (v16.12) — bahut saari files ko ek list se milana ho tab ═══
+// Pehle har bundle file (4,700+) ke liye poori list par caseMatch chalta tha → ~10 lakh
+// milaan, phone par Bundle Check 10-20 sec atakta tha. Ab pehle sasti chhanni: sirf wo
+// records jinke ANKDE (saare 0 hata ke) file se milte hain — caseMatch ka koi bhi raasta
+// ankde nahi badalta (sirf leading-zero / space / dot / slash). Aakhri faisla WAHI caseMatch.
+// Surakshit raste: file ya record mein ankda hi na ho, ya kisi abbreviation ke poore naam
+// mein ankda ho → purana poora tareeka.
+function _cmDigKey(s){return String(s==null?'':s).replace(/[^0-9]/g,'').replace(/0/g,'');}
+function caseMatcherFor(rows){
+  rows=Array.isArray(rows)?rows:[];
+  const slow=cn=>rows.find(r=>caseMatch(r.caseno,cn));
+  // Jin abbreviation ke poore naam mein ankde hain (jaise "ABAUS4C" → "...U/S 438 CRPC"),
+  // unse SHURU hone wala number expand hokar ankde badal sakta hai → us number ke liye purana tareeka
+  const dAb=Object.entries(ABBR_MAP).filter(([,v])=>/\d/.test(String(v))).map(([k2])=>String(k2).toUpperCase().replace(/[^A-Z0-9]/g,'')).filter(Boolean);
+  const risky=x=>{if(!dAb.length)return false;const n=normCase(x);return dAb.some(p=>n.startsWith(p));};
+  const idx=new Map(),nod=[];
+  rows.forEach((r,i)=>{const c=r&&r.caseno;const k=_cmDigKey(c);if(!k||risky(c)){nod.push(i);return;}let a=idx.get(k);if(!a){a=[];idx.set(k,a);}a.push(i);});
+  return cn=>{
+    const k=_cmDigKey(cn);
+    if(!k||risky(cn))return slow(cn);
+    const a=idx.get(k);
+    const cand=nod.length?(a||[]).concat(nod).sort((x,y)=>x-y):(a||[]);
+    for(const i of cand)if(caseMatch(rows[i].caseno,cn))return rows[i];
+    return undefined;
+  };
+}
 function findCaseIdx(query){
   const q=String(query||'').trim();
   if(!q)return -1;
@@ -6623,6 +6651,15 @@ function bMixSlotsHTML(){
     return h+'<div style="height:6px"></div>';
   }catch(e){console.warn('bMixSlotsHTML',e);return '';}
 }
+// Is date (aur sub-date) ke liye kaunse column me rakh sakte hain — khaali, ya wahan isi date ki files
+function bFreeColsTxt(md,sd,skip){
+  try{
+    const P=bPhysDate(md,sd),occ=bPhysOcc(skip);
+    const ok=getColsForDate(P).filter(c=>!bColMixTag(occ,P,md,c));
+    if(!ok.length)return '⚠️ Date '+P+' ke kisi column mein jagah nahi — doosri sub-date chuno.';
+    return '✅ Yahan rakh sakte ho: '+ok.slice(0,12).map(dispCol).join(', ')+(ok.length>12?' …':'');
+  }catch(e){return '';}
+}
 // Ek baar mein: physical khaana → {md: ginti}  (column buttons par nishaan ke liye)
 function bPhysOcc(skip){
   const m=new Map();
@@ -8297,7 +8334,7 @@ function bUpdateSP(){
   const slotLabel=bActiveCat?(CAT_LABELS[bActiveCat]+bCatDateTxt()+' — Col '+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+' — Col '+dispCol(bAC));
   document.getElementById('b-sp-t').textContent=slotLabel;
   document.getElementById('b-sp-c').textContent=`(${ex.length} files)`;
-  try{const w=document.getElementById('b-mixw');if(w){const mx=bActiveCat?null:bSlotMix(bAMD,bASD,bAC);w.style.display=mx?'block':'none';w.textContent=mx?bMixMsg(bAMD,mx):'';}}catch(e){}
+  try{const w=document.getElementById('b-mixw');if(w){const mx=bActiveCat?null:bSlotMix(bAMD,bASD,bAC);w.style.display=mx?'block':'none';w.textContent=mx?(bMixMsg(bAMD,mx)+'\n'+bFreeColsTxt(bAMD,bASD)):'';w.style.whiteSpace='pre-line';}}catch(e){}
   const eb=document.getElementById('b-exbox'),et=document.getElementById('b-extags');
   if(ex.length){eb.style.display='block';et.innerHTML=ex.map(f=>`<span class="etag${f.st==='missing'?' miss':''}">${esc(f.id)}${bName(f.id)?' <span style="opacity:.7;font-weight:500">· '+esc(bName(f.id))+'</span>':''}${f.st==='missing'?' ⚠':''}</span>`).join('');}
   else eb.style.display='none';
@@ -8604,7 +8641,11 @@ async function confirmMismatch(){
 function cancelMismatch(){document.getElementById('mmModal').classList.remove('on');mmPending={id:'',cfmDay:0};showSC('❌ Scan reject: date mismatch','#dc2626');}
 async function bSetStatus(id,st){if(!bFiles[id])return;bFiles[id].st=st;if(!(await bSave(bFiles[id])))return;scheduleBundlePush();showToast(st==='missing'?'⚠ Missing: '+id:'✅ Restored: '+id,st==='missing'?'w':'');bRenderGrid();if(bSlot)bRenderSlot();bRenderSearch();}
 async function bUnhide(id){if(secondaryBlock()){return;}if(!bFiles[id])return;bFiles[id].hidden=false;invalidateBundleIdx();if(!(await bSave(bFiles[id])))return;scheduleBundlePush();showToast('✅ '+id+' wapas dikhaya');bRenderGrid();bRenderSearch();}
-async function bDelFile(id){if(secondaryBlock()){return;}delete bFiles[id];invalidateBundleIdx();if(!(await bDel(id)))return;scheduleBundlePush();showToast('Hata diya: '+id,'d');bRenderGrid();if(bSlot)bRenderSlot();bRenderSearch();}
+async function bDelFile(id){if(secondaryBlock()){return;}
+  // Pehle ek tap mein bina pooche mit jaati thi (Firebase par bhi) — galti se tap = record gaya
+  const _f=bFiles[id];if(!_f)return;
+  if(!confirm('🗑 "'+id+'" ko Bundle Tracker se HATAYEIN?\n\nJagah: '+bLoc(_f)+'\n\nIs file ki jagah ka record mit jayega (Firebase par bhi).\nFile court bheji hai to Hatao mat karo — CFM mein SENT karo.'))return;
+  delete bFiles[id];invalidateBundleIdx();if(!(await bDel(id)))return;scheduleBundlePush();showToast('Hata diya: '+id,'d');bRenderGrid();if(bSlot)bRenderSlot();bRenderSearch();}
 function bOpenMove(id){bMoveId=id;const f=bFiles[id];
   // NULL GUARD: agar file beech mein hat gayi (Firebase sync, doosre device se
   // remove) aur user purana button daba de, to f undefined hota tha aur
@@ -8666,7 +8707,7 @@ function bRenderMoveForm(){
 }
 function bmEnableSD(){bMSD=1;document.getElementById('bm-sds').innerHTML='<div class="dgrid" id="bm-sdg"></div>';document.getElementById('bm-sdc').style.display='inline-block';bBDG('bm-sdg',bMSD,d=>{bMSD=d;bRenderMoveForm();});bUpdateMP();}
 function bmClearSD(){bMSD=null;document.getElementById('bm-sds').innerHTML='<button class="sdadd" onclick="bmEnableSD()">+ Sub-Date add karo</button>';document.getElementById('bm-sdc').style.display='none';bUpdateMP();}
-function bUpdateMP(){try{const w=document.getElementById('bm-mixw');if(w){const mx=bMCat?null:bSlotMix(bMMD,bMSD,bMC,bMoveSkip());w.style.display=mx?'block':'none';w.textContent=mx?bMixMsg(bMMD,mx):'';}}catch(e){}document.getElementById('bm-prev').textContent=bMCat?`${CAT_LABELS[bMCat]||bMCat}${bMCatDate?' · Date '+bMCatDate:''} — ${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''} — ${dispCol(bMC)}`;}
+function bUpdateMP(){try{const w=document.getElementById('bm-mixw');if(w){const mx=bMCat?null:bSlotMix(bMMD,bMSD,bMC,bMoveSkip());w.style.display=mx?'block':'none';w.textContent=mx?(bMixMsg(bMMD,mx)+'\n'+bFreeColsTxt(bMMD,bMSD,bMoveSkip())):'';w.style.whiteSpace='pre-line';}}catch(e){}document.getElementById('bm-prev').textContent=bMCat?`${CAT_LABELS[bMCat]||bMCat}${bMCatDate?' · Date '+bMCatDate:''} — ${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''} — ${dispCol(bMC)}`;}
 async function doBundleMove(){if(secondaryBlock()){return;}
   try{actLog("bundleMove");}catch(e){}
   // Category mode: md=0, sd=null, cat set. Date mode: cat=null.
@@ -8702,8 +8743,15 @@ let _bSearchT=null;
 // ═══ APP VERSION + KYA NAYA HAI ═══
 // Har nayi file par upar ek entry jodo — Health mein dikhta hai, taaki pata rahe
 // phone par kaunsa version chal raha hai aur kya badla (purani file wapas lagani ho to).
-const APP_BUILD='v16.10 · 02-12-2026';
+const APP_BUILD='v16.12 · 03-12-2026';
 const APP_CHANGELOG=[
+  {v:'v16.12',d:'03-12-2026',items:[
+    '⚡ Bundle Check (Galat Date) bahut tez — natija wahi, pehle phone par 10-20 sec lagte the',
+    '🔒 Secondary phone par drag-drop se file hilana bhi ab roka (pehle sirf Move button par rok thi)',
+    'Mix chetavni mein turant batata hai kaunse column mein rakh sakte ho',
+    'File card ke button ek line mein — ek screen par zyada files; filter chips par scroll ka ishara; chhoti screen par file-chunne ka dabba bahar nahi nikalta'
+  ]},
+  {v:'v16.11',d:'03-12-2026',items:['⚡ Bundle Find tez: ek baar mein 60 sabse milte natije (poora match sabse upar) + "aur dikhao" — pehle chhote number par hazaaron cards bante the']},
   {v:'v16.10',d:'02-12-2026',items:[
     '⛔ Sub-date mix rok: jis khaane (jaise 1-A) mein doosri date ki files padi hain wahan file nahi rakhi jaati — khaali ho to rakh sakte ho (Add, Move, galat-date popup, drag-drop sab mein)',
     'Column button par laal nishaan + us date ka number, jahan rakhne se mix hoti',
@@ -9635,6 +9683,8 @@ function bSearchTagHTML(q,r){
     return '<div style="font-size:11.5px;font-weight:800;color:#7e22ce;margin:12px 0 6px">🏷 Tag wali — bundle mein nahi ('+tm.length+')</div>'+tm.slice(0,60).map(t=>'<div class="bfc" style="border-left:3px solid #9333ea"><div class="bfch"><span class="bfid">'+esc(t.id)+'</span><span class="ftag">🏷 '+esc(ftagLabel(t))+'</span></div>'+(bName(t.id)?'<div class="bfname-row">👤 '+esc(bName(t.id))+'</div>':'')+'<div class="bact"><button class="smb" style="background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff" data-id="'+esc(t.id)+'" onclick="ftagOpen(_decId(this.dataset.id))">🏷 Tag badlo</button><button class="smb" style="background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr)" data-id="'+esc(t.id)+'" onclick="openTimeline(_decId(this.dataset.id))">🕘 Kahani</button></div></div>').join('');
   }catch(e){return '';}
 }
+let _bSearchLim=60,_bSearchLastQ='';
+function bSearchMore(){_bSearchLim+=100;bRenderSearch();}
 function bRenderSearch(){
   const siEl=document.getElementById('b-si');
   const q=siEl?siEl.value.trim().toLowerCase():'';
@@ -9645,7 +9695,29 @@ function bRenderSearch(){
   // advance-sent file, jo A/B/C/D har column mein alag copy ki tarah dikhti thi jab tak
   // ki wo sach mein alag-alag columns mein add hi na hui ho. Ab sent files search mein
   // nahi aatin, chahe unka caseno match kare.
-  if(q){const r=allV.filter(f=>!f.hidden&&(f.id.toLowerCase().includes(q)||(q.length>=2&&bName(f.id).toLowerCase().includes(q))||(q.length>=2&&ftagFor(f.id)&&ftagLabel(ftagFor(f.id)).toLowerCase().includes(q))));const _tgh=bSearchTagHTML(q,r);res.innerHTML=((r.length||!_tgh)?r.length?r.map(f=>bFCHTML(f,true)).join(''):'<div class="nores">❌ "'+esc(q)+'" nahi mili (agar SENT ho chuki hai to yahan nahi dikhegi)</div>':'')+_tgh;return;}
+  if(q){
+    // Milaan wahi purana (number / naam / tag) — bas ek baar mein sirf _bSearchLim cards banao.
+    // Pehle 1-2 akshar par 4,700+ cards ek saath bante the → phone par 6-9 sec atakta tha.
+    if(q!==_bSearchLastQ){_bSearchLastQ=q;_bSearchLim=60;}
+    const r=[];
+    for(const f of allV){
+      if(f.hidden)continue;
+      const idl=f.id.toLowerCase();let sc=-1;
+      if(idl===q)sc=0;else if(idl.startsWith(q))sc=1;else if(idl.includes(q))sc=2;
+      else if(q.length>=2){const nm=bName(f.id);if(nm&&nm.toLowerCase().includes(q))sc=3;else{const t=ftagFor(f.id);if(t&&ftagLabel(t).toLowerCase().includes(q))sc=4;}}
+      if(sc>=0)r.push([sc,r.length,f]);
+    }
+    r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);   // poora match pehle, phir shuru se, phir beech, phir naam/tag
+    const rf=r.map(x=>x[2]);
+    const _tgh=bSearchTagHTML(q,rf);
+    let h='';
+    if(rf.length){
+      if(rf.length>_bSearchLim)h+='<div style="font-size:11.5px;color:var(--mu);margin:0 2px 8px">'+rf.length.toLocaleString()+' files mili — pehli '+_bSearchLim+' dikh rahi hain (number aur likho to kam ho jayengi)</div>';
+      h+=rf.slice(0,_bSearchLim).map(f=>bFCHTML(f,true)).join('');
+      if(rf.length>_bSearchLim)h+='<button class="btn neutral" onclick="bSearchMore()" style="font-size:12.5px">…aur '+Math.min(100,rf.length-_bSearchLim)+' dikhao ('+(rf.length-_bSearchLim).toLocaleString()+' baaki)</button>';
+    }else if(!_tgh)h='<div class="nores">❌ "'+esc(q)+'" nahi mili (agar SENT ho chuki hai to yahan nahi dikhegi)</div>';
+    res.innerHTML=h+_tgh;return;
+  }
   if(miss.length){res.innerHTML='<div style="color:var(--red);font-weight:700;margin-bottom:10px">⚠ Missing Files ('+miss.length+')</div>'+miss.map(f=>bFCHTML(f,true)).join('');return;}
   res.innerHTML=tot?'<div style="color:var(--green);font-size:13px;text-align:center;margin-top:30px;font-weight:600">✅ Koi missing nahi</div>':'<div class="bempty">Koi file add nahi ki abhi.</div>';
 }
@@ -9703,7 +9775,11 @@ function onFileDragEnd(e){document.querySelectorAll('.bfc.dragging').forEach(el=
 function onSlotDragOver(e,btn){e.preventDefault();e.dataTransfer.dropEffect='move';btn.classList.add('drop-over');}
 function onSlotDragLeave(btn){btn.classList.remove('drop-over');}
 async function onSlotDrop(e,md,sd,col,btn){
-  e.preventDefault();btn.classList.remove('drop-over');let ids=[];
+  e.preventDefault();btn.classList.remove('drop-over');
+  // Secondary / doosre tab mein drag se move bhi NAHI (pehle sirf Move button par rok thi —
+  // drag karne par file us phone mein hil jaati aur agle sync par chupchaap wapas ho jaati)
+  if(secondaryBlock())return;
+  let ids=[];
   try{ids=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(err){return;}
   if(!ids.length)return;let moved=0;
   {const mx=bSlotMix(md,sd,col,new Set(ids));if(mx){showToast(bMixMsg(md,mx),'d');try{haptic('error');}catch(e){}return;}}
@@ -12588,10 +12664,11 @@ async function runBundleCheck(){
   const todayMon=String(today.getMonth()+1).padStart(2,'0');
 
   const wrongDate=[];
+  const _find=caseMatcherFor(cData);   // tez — natija wahi jo cData.find(caseMatch) deta
   Object.values(bFiles).forEach(f=>{
     if(f.hidden||f.cat||!f.md)return;
     // CFM se next date nikalo
-    const cfmRec=cData.find(r=>caseMatch(r.caseno,f.id));
+    const cfmRec=_find(f.id);
     if(!cfmRec||!cfmRec.nextdate)return;
     const cfmDay=parseInt(cfmRec.nextdate.split('-')[2],10);
     if(cfmDay!==f.md){
