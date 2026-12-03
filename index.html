@@ -378,6 +378,10 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .crow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .cb{background:#f0f3f9;color:var(--mu);border:1.5px solid var(--bdr);border-radius:10px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}
 .cb.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 2px 8px rgba(13,27,62,.25)}
+.cb.cbx{background:#fef2f2;border-color:#fca5a5;color:#b91c1c;position:relative}
+.cb.cbx.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.cb .cbxd{font-size:9px;font-weight:800;margin-left:3px;opacity:.9}
+.mixw{display:none;margin-top:8px;background:#fef2f2;border:1.5px solid #fca5a5;color:#b91c1c;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700;line-height:1.45}
 .cb:active{transform:scale(.92)}
 .sprev{background:#eef2ff;border:1.5px solid rgba(26,86,219,.25);border-radius:10px;padding:11px 14px;margin-top:12px;font-size:13px;color:var(--mu);font-weight:500}
 .sprev strong{color:var(--blue);font-weight:700}
@@ -391,6 +395,58 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .bfid{color:var(--navy);font-weight:700;font-size:15px}
 .bfname-row{font-size:12.5px;color:var(--txt);font-weight:600;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mbadge{color:var(--red);font-size:11px;background:rgba(220,38,38,.1);padding:2px 8px;border-radius:20px;font-weight:700}
+/* ═══ BUNDLE AUDIT v16.9 ═══ */
+.aud-card{background:var(--sur);border:1.5px solid var(--bdr);border-radius:12px;padding:12px 13px}
+.aud-fb{flex:1;padding:7px 4px;border-radius:8px;border:1.5px solid var(--bdr);background:#fff;font-size:11.5px;font-weight:700;color:var(--txt)}
+.aud-fb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.aud-legend{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:10px;color:var(--mu)}
+.aud-legend .audc{pointer-events:none;padding:2px 7px;min-height:0;font-size:10px}
+.aud-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--bdr)}
+.aud-rl{flex:0 0 34px;font-size:17px;font-weight:800;line-height:30px;text-align:center}
+.aud-rc{flex:1;display:flex;flex-wrap:wrap;gap:5px}
+.audc{border-radius:8px;padding:5px 9px;font-size:12px;border:1.5px solid;min-height:32px;line-height:1.2;cursor:pointer}
+.audc small{font-size:10px;font-weight:700;opacity:.85}
+.audc.a-todo{background:#f8fafc;border-color:#cbd5e1;color:#334155}
+.audc.a-part{background:#fffbeb;border-color:#f59e0b;color:#92400e}
+.audc.a-done{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.audc.a-miss{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.aud-new{font-size:10px;font-weight:800;color:#1d4ed8}
+.aud-mc{font-size:10px;font-weight:800;color:#b91c1c}
+.aud-ph{border-radius:12px;padding:11px 12px;border:1.5px solid var(--bdr);background:var(--sur);color:var(--navy)}
+.aud-ph.a-done{background:#f0fdf4;border-color:#86efac;color:#14532d}
+.aud-ph.a-part{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.aud-ph.a-miss{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+.aud-last{border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:13px;font-weight:600;border:1.5px solid}
+.aud-last.a-ok{background:#f0fdf4;border-color:#86efac;color:#15803d}
+.aud-last.a-dup{background:#f8fafc;border-color:#cbd5e1;color:#334155}
+.aud-last.a-bad{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.aud-last.a-unt{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.aud-files{display:flex;flex-direction:column;gap:5px}
+.audf{display:flex;gap:9px;align-items:center;border-radius:9px;padding:8px 11px;border:1.5px solid var(--bdr);background:#fff;cursor:pointer;min-height:44px}
+.audf-i{font-size:15px;flex:0 0 auto}
+.audf-id{font-size:13px;font-weight:700;color:var(--navy);word-break:break-word}
+.audf-nm{font-size:11.5px;color:var(--mu);margin-top:1px}
+.audf.s-ok{background:#f0fdf4;border-color:#86efac}
+.audf.s-ok .audf-id{color:#15803d}
+.audf.s-miss{background:#fef2f2;border-color:#fca5a5}
+.audf.s-new{background:#eff6ff;border-color:#93c5fd}
+.aud-sub{font-size:9.5px;font-weight:700;background:#ede9fe;color:#5b21b6;padding:1px 6px;border-radius:7px}
+.aud-ex{border-radius:9px;padding:8px 11px;margin-bottom:6px;border:1.5px solid}
+.aud-ex.x-w{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.aud-ex.x-u{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.aud-det{border:1.5px solid var(--bdr);border-radius:12px;padding:9px 12px;background:var(--sur)}
+.aud-det>summary{font-size:13px;font-weight:800;color:var(--navy);cursor:pointer;min-height:28px;line-height:28px}
+.aud-cfg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.aud-cf{border:1.5px solid var(--bdr);background:#fff;border-radius:9px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:46px}
+.aud-cf b{font-size:15px;color:var(--c)}
+.aud-cf span{font-size:8.5px;font-weight:700;color:var(--mu);line-height:1.15;text-align:center}
+.aud-cf.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent);background:#fafafa}
+.aud-cr{background:#fff;border:1px solid var(--bdr);border-left:4px solid #94a3b8;border-radius:9px;padding:8px 11px;margin-bottom:6px}
+.ftag{display:inline-block;background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:7px;vertical-align:middle;letter-spacing:.2px}
+.ftg-o{padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:#fff;font-size:12.5px;font-weight:700;color:var(--txt);min-height:38px}
+.ftg-o.on{background:#7e22ce;border-color:#7e22ce;color:#fff}
+.bcatd{display:none;margin:6px 0 4px;padding:9px 10px;border:1.5px dashed #a78bfa;border-radius:10px;background:#faf5ff}
+.bcatd.on{display:block}
 .bloc{color:var(--mu);font-size:12px;margin-top:4px;font-weight:500}
 .bact{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
 .smb{border-radius:8px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all .12s}
@@ -1561,7 +1617,12 @@ input:focus,select:focus,textarea:focus{
         <button class="cb" id="bcat-WARRANT"   onclick="bSetCat('WARRANT')"   style="font-size:12px;padding:7px 11px">📜 Warrant</button>
         <button class="cb" id="bcat-OTHER"     onclick="bSetCat('OTHER')"     style="font-size:12px;padding:7px 11px">📦 Other</button>
       </div>
-      <p style="font-size:11px;color:var(--mu);font-weight:500;margin-bottom:10px">Date ya Category — ek baar mein ek select karo</p>
+      <div class="bcatd" id="b-catdbox">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span class="blbl" style="margin:0">📅 Date bhi (zaroorat ho to)</span><button class="clrbtn" id="b-catdclr" onclick="bSetCatDate(null)" style="display:none">✕ Date hatao</button></div>
+        <div style="font-size:11px;color:var(--mu);margin:2px 0 6px">Category ki file par date bhi likhni ho to chuno — warna chhod do</div>
+        <div class="dgrid" id="b-catdg"></div>
+      </div>
+      <p style="font-size:11px;color:var(--mu);font-weight:500;margin-bottom:10px">Date ya Category chuno — Category ke saath date bhi de sakte ho</p>
       <div style="display:flex;align-items:center;margin-top:12px">
         <span class="blbl" style="margin:0">Sub-Date <span style="font-weight:400;text-transform:none">(optional) — jahan rakhi (overflow)</span></span>
         <button class="clrbtn" id="b-sdc" onclick="bClearSD()" style="display:none">✕ Clear</button>
@@ -1571,6 +1632,7 @@ input:focus,select:focus,textarea:focus{
       <span class="blbl">Column</span>
       <div id="b-cr-wrap"></div>
       <div class="sprev">Slot → <strong id="b-sp-t">—</strong> <span id="b-sp-c" style="font-size:12px;color:var(--mu)"></span></div>
+      <div class="mixw" id="b-mixw"></div>
     </div>
     <div class="sec">
       <div class="sec-hd">
@@ -1608,8 +1670,11 @@ input:focus,select:focus,textarea:focus{
         <div class="ico teal">🔍</div>
         <div><div class="lbl">File Dhundo</div><div class="sub">Number ya naam type karo — location show hogi</div></div>
       </div>
-      <div class="bswrap"><span class="bsico">🔎</span>
-        <input type="text" id="b-si" placeholder="File number ya party naam type karo..." oninput="bSearchDebounced()">
+      <div style="display:flex;gap:8px;align-items:stretch">
+        <div class="bswrap" style="flex:1;margin:0"><span class="bsico">🔎</span>
+          <input type="text" id="b-si" placeholder="File number ya party naam type karo..." oninput="bSearchDebounced()">
+        </div>
+        <button class="btn neutral" onclick="openScan('bfind','🔍 File scan karo — kahan rakhi hai dekho',false)" style="margin-top:0;width:64px;flex:0 0 64px;font-size:18px" title="Scan karke dhundo">📷</button>
       </div>
       <div style="margin-top:14px" id="b-sr"></div>
     </div>
@@ -1663,51 +1728,61 @@ input:focus,select:focus,textarea:focus{
     </div>
   </div>
 
-  <!-- CHECK VIEW -->
+  <!-- AUDIT VIEW (v16.9 — save hone wala, kai din ka audit) -->
   <div class="bview" id="bview-audit">
     <div class="sec">
       <div class="sec-hd"><div class="sec-ico">📋</div><div><span class="lbl">Bundle Audit — Almari Milao</span>
-        <div style="font-size:11px;color:var(--mu);margin-top:2px">Kisi bhi file ka number daalo — ya slot chunkar poora milaan karo</div></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px">Slot-slot files verify karo · kaam phone mein save rehta hai · bundle/CFM data nahi badalta</div></div></div>
 
-      <!-- ══ UNIVERSAL CHECK — kisi bhi slot ki file, bina slot chune ══ -->
-      <span class="blbl">🔎 KOI BHI FILE CHECK KARO</span>
-      <div style="display:flex;gap:8px;margin-bottom:6px">
-        <input type="text" id="auAnyInput" placeholder="File number daalo… (Enter)"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();auAnySubmit();}"
-          style="flex:1;margin:0" autocomplete="off">
-        <button class="btn primary" onclick="auAnySubmit()" style="margin-top:0;width:104px;flex:0 0 104px">✓ Check</button>
+      <div id="aud-head" style="margin-bottom:12px"></div>
+
+      <div id="aud-slotwrap" style="display:none">
+        <div id="aud-grid"></div>
+        <div id="aud-panel" style="display:none">
+          <div id="aud-ph" class="aud-ph"></div>
+          <div style="display:flex;gap:8px;margin:10px 0 8px">
+            <input type="text" id="audInput" placeholder="File number… (Enter)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();audSubmit();}"
+              style="flex:1;margin:0" autocomplete="off">
+            <button class="btn primary" onclick="audSubmit()" style="margin-top:0;width:96px;flex:0 0 96px">✓ Check</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <button class="btn neutral" onclick="openScan('audit','📋 Slot ki files scan karo...',true)" style="margin-top:0;font-size:12px">📷 Scan</button>
+            <button class="btn neutral" onclick="audUndo()" style="margin-top:0;font-size:12px">↩️ Undo</button>
+          </div>
+          <div id="aud-last" class="aud-last" style="display:none"></div>
+          <div id="aud-pbody"></div>
+        </div>
       </div>
-      <div id="au-any-result" style="margin-bottom:14px"></div>
 
-      <!-- ══ OVERALL TALLY — saare slots ka jama ══ -->
-      <div id="au-overall" style="margin-bottom:14px"></div>
-
-      <span class="blbl">🗂 SLOT-WISE MILAAN — ek slot chunkar poora check</span>
-      <div id="au-slotpick" style="margin-bottom:12px"></div>
-
-      <div id="au-active" style="display:none">
-        <div id="au-slotbar" class="sprev" style="margin-bottom:10px"></div>
-        <span class="blbl">IS SLOT KI FILES</span>
-        <div style="display:flex;gap:8px;margin-bottom:8px">
-          <input type="text" id="auInput" placeholder="File number… (Enter)"
-            onkeydown="if(event.key==='Enter'){event.preventDefault();auSubmit();}"
+      <details class="aud-det" style="margin-top:14px">
+        <summary>🔎 Koi bhi file check karo (bina slot chune)</summary>
+        <div style="display:flex;gap:8px;margin:8px 0 6px">
+          <input type="text" id="auAnyInput" placeholder="File number daalo… (Enter)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();auAnySubmit();}"
             style="flex:1;margin:0" autocomplete="off">
-          <button class="btn primary" onclick="auSubmit()" style="margin-top:0;width:104px;flex:0 0 104px">✓ Check</button>
+          <button class="btn primary" onclick="auAnySubmit()" style="margin-top:0;width:96px;flex:0 0 96px">✓ Check</button>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
-          <button class="btn neutral" onclick="openScan('audit','📋 Slot ki files scan karo...',true)" style="margin-top:0;font-size:12px">📷 Scan</button>
-          <button class="btn neutral" onclick="auUndo()" style="margin-top:0;font-size:12px">↩️ Undo</button>
-          <button class="btn neutral" onclick="auCloseSlot()" style="margin-top:0;font-size:12px">✕ Band</button>
+        <div id="au-any-result"></div>
+      </details>
+
+      <details class="aud-det" id="audCisBox" style="margin-top:10px">
+        <summary>📋 CIS All Pendency se milaan</summary>
+        <div style="font-size:11.5px;color:var(--mu);line-height:1.5;margin:8px 0">CIS ki list (Sr · Case No · Party · Section) daalo. Batayega kaunse case abhi <b>verify nahi</b> hue aur kahan ho sakte hain — unpar Remark/Tag laga sakte ho. List <b>sirf is phone par</b> rahegi — na Firebase, na backup.</div>
+        <div id="audCisInfo" style="font-size:12px;margin-bottom:8px"></div>
+        <input type="file" id="audCisFile" accept=".xlsx,.xls,.csv" style="margin-bottom:6px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <button class="btn primary" onclick="audCisUpload()" style="margin-top:0;font-size:12px">⬆️ List Upload</button>
+          <button class="btn neutral" onclick="audCisFromFir()" style="margin-top:0;font-size:12px">↪️ FIR Khojo wali list lo</button>
         </div>
-        <div id="au-result"></div>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="btn success" onclick="auDownload()" style="flex:1;margin-top:0;font-size:12px">📊 Excel</button>
-          <button class="btn" onclick="auMarkMissing()" style="flex:1;margin-top:0;font-size:12px;background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff">🔴 Missing Mark</button>
-        </div>
-      </div>
+        <div id="audCisStatus" class="smsg"></div>
+        <button class="btn success" onclick="audCisRun()" style="font-size:13px">🔍 Milaan Karo</button>
+        <div id="audCisRes" style="margin-top:10px"></div>
+      </details>
     </div>
   </div>
 
+  <!-- CHECK VIEW -->
   <div class="bview" id="bview-check">
     <div class="sec" style="border-color:rgba(217,119,6,.3)">
       <div class="sec-hd">
@@ -1833,14 +1908,48 @@ input:focus,select:focus,textarea:focus{
     <div id="bm-cat-section" style="display:none">
       <span class="blbl mt0" style="display:block">Special Category chuno</span>
       <div id="bm-cat-btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><span class="blbl" style="margin:0">📅 Date bhi (zaroorat ho to)</span><button class="clrbtn" id="bm-catdclr" onclick="bMCatDate=null;bmRenderCatDate();bUpdateMP()" style="display:none">✕ Date hatao</button></div>
+      <div id="bm-catdnote" style="font-size:10.5px;color:var(--mu);margin:2px 0 4px"></div>
+      <div class="dgrid" id="bm-catdg"></div>
     </div>
     <span class="blbl" style="display:block">Naya Column</span>
     <div class="crow" id="bm-cr"></div>
     <div class="nloc">New → <strong id="bm-prev">—</strong></div>
+    <div class="mixw" id="bm-mixw"></div>
     <div class="g2">
       <button class="btn primary" onclick="doBundleMove()" style="margin-top:0">✓ Move Karo</button>
       <button class="btn neutral" onclick="closeBMModal()" style="margin-top:0">Cancel</button>
     </div>
+  </div>
+</div>
+
+<!-- APP PASSWORD (audit reset jaise kaam ke liye) -->
+<div class="modal center" id="apwModal">
+  <div class="msh">
+    <div class="mt" id="apwT">🔐 Password</div>
+    <div class="msub" id="apwM" style="line-height:1.5"></div>
+    <input type="password" id="apwI" placeholder="App ka password…" onkeydown="if(event.key==='Enter'){event.preventDefault();apwOk();}" style="margin-top:10px">
+    <div id="apwE" style="color:var(--red);font-size:12px;font-weight:600;margin-top:7px;display:none">❌ Galat password!</div>
+    <div class="g2" style="margin-top:12px">
+      <button class="btn primary" onclick="apwOk()" style="margin-top:0">✓ Aage</button>
+      <button class="btn neutral" onclick="apwCancel()" style="margin-top:0">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILE TAG / REMARK -->
+<div class="modal center" id="ftagModal">
+  <div class="msh">
+    <div class="mt">🏷 Remark / Tag</div>
+    <div class="msub" id="ftgId"></div>
+    <div id="ftgOpts" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div>
+    <input type="text" id="ftgNote" maxlength="80" placeholder="Note (optional)">
+    <div style="font-size:10.5px;color:var(--mu);margin-top:6px">Tag is file par lag jayega — Bundle, Find, CFM list aur FIR Khojo mein dikhega. (Sirf is phone par + backup mein.)</div>
+    <div class="g2" style="margin-top:12px">
+      <button class="btn primary" onclick="ftagSave()" style="margin-top:0">✓ Save</button>
+      <button class="btn neutral" onclick="ftagClose()" style="margin-top:0">Cancel</button>
+    </div>
+    <button class="btn" id="ftgDel" onclick="ftagRemove()" style="display:none;background:#fff;color:var(--red);border:1.5px solid #fecaca;font-size:12px">🗑 Tag hatao</button>
   </div>
 </div>
 
@@ -1862,6 +1971,7 @@ input:focus,select:focus,textarea:focus{
     <span class="blbl mt0" style="display:block;margin-bottom:6px">Overflow Date choose karo (highlight hoga):</span>
     <div class="dgrid" id="mm-sdg"></div>
     <div class="nloc" style="margin-top:10px">Yahan rakhenge → <strong id="mm-prev" style="color:var(--blue)">—</strong></div>
+    <div class="mixw" id="mm-mixw"></div>
     <div class="g2">
       <button class="btn primary" onclick="confirmMismatch()" style="margin-top:0">✓ Add Karo</button>
       <button class="btn danger" onclick="cancelMismatch()" style="margin-top:0">❌ Cancel</button>
@@ -2101,8 +2211,8 @@ input:focus,select:focus,textarea:focus{
    44. BUNDLE AUTO-HIDE
    45. BUNDLE STATE + COLUMNS
    46. COLUMN KA UCHCHARAN — bolne ke liye
-   47. UNIVERSAL CHECK — bina slot chune, kisi bhi file ka milaan
-   48. OVERALL TALLY — saare slots ka jama hisaab
+   47. BUNDLE AUDIT (v16.9) — almari ka asli milaan, kai din tak, phone mein save
+   48. CIS ALL PENDENCY (audit) · FILE TAG · AUDIT SUGGESTION
    49. SUB-DATE VIEW (point 1)
    50. Slot-confirm gate (manual add)
    51. APP VERSION + KYA NAYA HAI
@@ -2489,7 +2599,8 @@ async function switchTab(t){
   document.getElementById('cfm-tab').classList.toggle('on',t==='cfm');
   document.getElementById('bundle-tab').classList.toggle('on',t==='bundle');
   document.getElementById('cfmFlt').style.display=t==='cfm'?'flex':'none';
-  document.getElementById('bundleFlt').style.display=t==='bundle'?'flex':'none';
+  // Audit view mein 'Bundle Scan' (file RAKHNE wala) na dikhe — galti se audit ki jagah add na ho
+  document.getElementById('bundleFlt').style.display=(t==='bundle'&&!document.getElementById('bview-audit').classList.contains('on'))?'flex':'none';
   if(t==='bundle'){
     // IDB se fresh bundle load karo (pull/sync ke baad latest data dikhe)
     // CRITICAL GUARD: agar IDB khali/fail ho PAR memory mein files hain, to memory
@@ -2859,6 +2970,7 @@ window.onload=async()=>{
     await loadLastCols(); // bundle ke last-used columns load karo
     await loadPushedHashes(); // pushed-date hashes load karo (changed-only push ke liye)
     await unplacedLoadRemarks(); // Bundle Check ke remarks load karo
+    await ftagLoad(); // file tags (FR/SF/Committal...) — bundle/CFM/search badges ke liye
     cleanupLegacyKeys().catch(()=>{}); // purane version ki bekaar keys hatao (ek baar)
     loadPendingQueue(); // offline mein jo pending tha woh load karo (app band hone pe bhi yaad)
     await autoArchiveOldData(true).catch(()=>{}); // 90+ din data archive (Firebase push SE PEHLE complete ho)
@@ -5390,7 +5502,7 @@ function bundleLocBadge(r){
     if(!f||f.hidden)f=bFindVisible(ck);      // O(1) index lookup (pehle full scan tha)
     if(!f||f.hidden)return '';
     const label=f.cat
-      ? (CAT_LABELS[f.cat]||f.cat)
+      ? ((CAT_LABELS[f.cat]||f.cat)+(f.md>0?'·'+f.md:''))
       : (f.md+'-'+dispCol(f.col)+(f.sd!=null?'·'+f.sd:''));
     const title=f.cat
       ? ('Almari mein — '+(CAT_LABELS[f.cat]||f.cat))
@@ -5417,7 +5529,7 @@ function drawTable(data){
           ?'<span style="display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px" title="Pichli date ('+fmtD(pp.workDate)+') se Peshgar ko sent, '+pp.daysDiff+' din se CFM mein wapis received nahi — OVERDUE">❌ NOT RECEIVED · '+pp.daysDiff+'d</span>'
           :'<span style="display:inline-block;background:#ea580c;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px" title="Pichli date ('+fmtD(pp.workDate)+') se Peshgar ko sent, abhi CFM mein wapis received nahi">❌ NOT RECEIVED</span>'):'';
         const upBadge=r._fromUpcoming?'<span style="display:inline-block;background:#0891b2;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px" title="Ye file Excel mein nahi thi — pehle RECEIVE ho chuki thi aur is date ki next-date fix ki gayi thi, isliye yahan auto-milaayi gayi">🔗 AUTO-ADDED</span>':'';
-        row+=`<td><span class="td-caseno" onclick="openCaseDetail('${cj}')">${esc(r.caseno)}</span>${ppBadge}${upBadge}${renderRemarkTags(r.remark)}${bundleLocBadge(r)}</td>`;
+        row+=`<td><span class="td-caseno" onclick="openCaseDetail('${cj}')">${esc(r.caseno)}</span>${ppBadge}${upBadge}${renderRemarkTags(r.remark)}${bundleLocBadge(r)}${ftagBadge(r.caseno)}</td>`;
       }else if(k==="partyname"){
         row+=`<td><span class="td-party">${esc(r[k]||"")}</span></td>`;
       }else if(k==="section"||k==="ps"){
@@ -5957,8 +6069,8 @@ async function deleteOldData(){
 // Backup data builder — JSON object banata hai (auto-download + telegram dono use karte hain)
 async function buildBackupData(){
   const avk=await idbAVK(),vd={};for(const d of avk){const r=await idbTx(SV,'readonly',s=>s.get(d));if(r)vd[d]=r.versions;}
-  // CIS pendency list (FIR Khojo) backup mein NAHI — sirf phone par (CISP_KEY)
-  const amk=(await idbAMK()).filter(k=>k!==CISP_KEY),md={};for(const k of amk){const v=await idbGM(k);if(v!==null)md[k]=v;}
+  // CIS pendency list (FIR Khojo + Audit wali) backup mein NAHI — sirf phone par
+  const amk=(await idbAMK()).filter(k=>k!==CISP_KEY&&k!==AUD_CIS_KEY),md={};for(const k of amk){const v=await idbGM(k);if(v!==null)md[k]=v;}
   const allB=await idbAB();
   // Archive store bhi backup mein (90+ din purana data — taaki export mein na chhute)
   const ark=await idbAARK(),ad={};for(const k of ark){const v=await idbGAR(k);if(v!==null)ad[k]=v;}
@@ -6181,6 +6293,9 @@ async function importBackup(event){if(secondaryBlock()){try{event.target.value="
     }
     if(bk.versionsStore)for(const[d,v]of Object.entries(bk.versionsStore))await idbSV(d,v);
     if(bk.metadataStore)for(const[k,v]of Object.entries(bk.metadataStore))await idbSM(k,v);
+    // Audit + tags bhi backup se aaye — memory ko phone se dobara padhwao (warna agla
+    // audit-save restore kiya hua audit purani memory se mita deta)
+    try{_audLoaded=false;_aud=null;_audSlot=null;_audUndo=[];await ftagLoad();}catch(e){}
     // Archive store restore (90+ din purana data)
     if(bk.archiveStore)for(const[k,v]of Object.entries(bk.archiveStore))await idbSAR(k,v);
     invalidateAllDatesCache();
@@ -6294,7 +6409,14 @@ function toggleCont(){contMode=!contMode;scanLast='';scanCool=false;const b=docu
 async function handleScanResult(dec){
   if(scanCtx==='cfm_sent')      await handleCFMScan(dec,'SENT');
   else if(scanCtx==='cfm_rcv')  await handleCFMScan(dec,'RECEIVED');
-  else if(scanCtx==='audit'){ auAddId(dec); }
+  else if(scanCtx==='audit'){ audScan(dec); }
+  else if(scanCtx==='bfind'){
+    // Find: scan → search box mein number, turant natija (bundle mein kuch nahi badalta)
+    closeScan();
+    const el=document.getElementById('b-si');if(el)el.value=String(dec||'').trim().toUpperCase();
+    try{bRenderSearch();}catch(e){}
+    try{const f=bFindVisible(_unpKey(String(dec||'').trim()));if(f){speak((f.cat?spellCat(f.cat):(f.md+(f.sd!=null?', सब '+f.sd:'')))+', '+spellCol(f.col),'hi-IN');haptic('ok');}else{speak('Bundle mein nahi','hi-IN');haptic('error');}}catch(e){}
+  }
   else if(scanCtx==='bundle')   await handleBundleScan(dec);
   else if(scanCtx==='bundlefree')handleBundleFreeScan(dec);
   else if(scanCtx==='urgent_scan'){
@@ -6395,26 +6517,41 @@ const CAT_LABELS={'OLD':'📂 Old','COMMITTAL':'⛓ Committal','JAIL':'🔒 Jail
 // Bundle category → CFM remark word (jab file is category mein add ho, ye word remark mein auto-add)
 const CAT_REMARK_WORD={'OLD':'old','COMMITTAL':'committal','JAIL':'jail','NAKAL':'nakal','STAY':'stay','SPLDIR':'special','FR':'verification','VERIFICATION':'verification','STOOL':'stool','COMPUTER':'computer','WARRANT':'warrant','OTHER':'other'};
 let bActiveCat=null; // null = date mode, 'OLD'/'COMMITTAL'/'JAIL'/'NAKAL' = category mode
+// Category file ki OPTIONAL date (1-31) — file ke 'md' mein jaati hai. Category file ka md
+// pehle hamesha 0 hota tha; saare check (galat-date, aaj-ki-files, shift) category file
+// ka md dekhte hi nahi, isliye date dena kisi logic ko nahi chhedta — sirf dikhti hai.
+let bACatDate=null;
+function bCatDateTxt(){return (bActiveCat&&bACatDate)?(' · Date '+bACatDate):'';}
+function bSetCatDate(d){bACatDate=(d==null?null:d);bRenderCatDate();bResetSlotConfirm();bUpdateSP();bUpdateST();}
+function bRenderCatDate(){
+  const box=document.getElementById('b-catdbox');if(!box)return;
+  box.classList.toggle('on',!!bActiveCat);
+  if(!bActiveCat)return;
+  bBDG('b-catdg',bACatDate,d=>{bSetCatDate(bACatDate===d?null:d);});
+  const c=document.getElementById('b-catdclr');if(c)c.style.display=bACatDate?'inline-block':'none';
+}
+function bTagSfx(id){try{const t=ftagFor(id);return t?(' · 🏷 '+ftagLabel(t)):'';}catch(e){return '';}}
 
 function bSetCat(cat){
   if(bActiveCat===cat){
     // Toggle off
-    bActiveCat=null;
+    bActiveCat=null;bACatDate=null;
     BUNDLE_CATS.forEach(c=>{const el=document.getElementById('bcat-'+c);if(el)el.classList.remove('on');});
     applyLastColForSlot(); // date mode wapas — date ka last col
   } else {
-    bActiveCat=cat;
+    bActiveCat=cat;bACatDate=null;   // nayi category → date phir se chuno (galti se purani na lage)
     BUNDLE_CATS.forEach(c=>{const el=document.getElementById('bcat-'+c);if(el)el.classList.toggle('on',c===cat);});
     // Clear date grid selection
     document.querySelectorAll('#b-mdg .db').forEach(b=>b.classList.remove('on'));
     applyLastColForSlot(); // is category ka last col
   }
-  bResetSlotConfirm();
+  bResetSlotConfirm();bRenderCatDate();
   bRenderColButtons();bUpdateSP();bUpdateST();
 }
 function bClearCat(){
-  bActiveCat=null;
+  bActiveCat=null;bACatDate=null;
   BUNDLE_CATS.forEach(c=>{const el=document.getElementById('bcat-'+c);if(el)el.classList.remove('on');});
+  try{bRenderCatDate();}catch(e){}
 }
 
 // Override bSK to support category
@@ -6436,6 +6573,71 @@ function bPK(k){
 // sub-date 30 ke through safe-shelf mein rakhte the, to S1/S2 dikhte hi
 // nahi the — sirf A-I aate the.
 function bPhysDate(md,sd){return (sd!==null&&sd!==undefined)?sd:md;}
+// ═══ SLOT MIX GUARD (v16.10) — ek almari-khaana = ek hi date ki files ═══
+// Khaana = PHYSICAL jagah (date P ka column C). Usme sirf EK date (md) ki files.
+//  • 1-A mein Date 1 ki files hain → wahan Date 26 ki file (26 / sub 1 / A) NAHI — mix ho jaati.
+//  • 1-A khaali hai → 26 ki rakh sakte ho; uske baad wahan aur 26 ki bhi chalengi.
+//  • Ulta bhi: 1-A mein 26 ki rakhi hain → Date 1 ki nayi file 1-A mein nahi (doosra column).
+// Category files (Old/Stay…) alag almari hain — ye niyam unpar nahi.
+// skip = jo files hil rahi hain (Move/drag) — unhe "pehle se padi" mat gino.
+function bSlotMix(md,sd,col,skip){
+  if(md==null||!col)return null;
+  const P=bPhysDate(md,sd),other={},ids=[];let n=0;
+  for(const id in bFiles){
+    const f=bFiles[id];if(!f||f.hidden||f.cat)continue;
+    if(skip&&skip.has(id))continue;
+    if(f.col!==col||+bPhysDate(f.md,f.sd)!==+P)continue;
+    if(+f.md!==+md){other[f.md]=(other[f.md]||0)+1;n++;if(ids.length<3)ids.push(f.id);}
+  }
+  if(!n)return null;
+  const dates=Object.keys(other).map(Number).sort((a,b)=>a-b);
+  return {P,col,dates,n,ids,txt:dates.map(d=>'Date '+d+' ki '+other[d]).join(', ')};
+}
+function bMixMsg(md,mx){
+  return '⛔ '+mx.P+'-'+dispCol(mx.col)+' mein pehle se '+mx.txt+' file(s) rakhi hain ('+mx.ids.join(', ')+(mx.n>mx.ids.length?' …':'')+') — Date '+md+' ki file yahan rakhi to MIX ho jayengi. Koi khaali column chuno'+(mx.n<=3?', ya pehle wo file(s) sahi jagah Move karo':'')+'.';
+}
+// Bundle Check: jo khaane PEHLE SE mix hain (niyam aane se pehle ke) — saaf karne ke liye
+function bMixSlotsHTML(){
+  try{
+    const m=new Map();
+    for(const id in bFiles){const f=bFiles[id];if(!f||f.hidden||f.cat)continue;const k=bPhysDate(f.md,f.sd)+'|'+f.col;let o=m.get(k);if(!o){o={};m.set(k,o);}(o[f.md]=o[f.md]||[]).push(f);}
+    const mixed=[...m.entries()].filter(([,o])=>Object.keys(o).length>1).sort((a,b)=>_audSKCmp('D|'+a[0],'D|'+b[0]));
+    if(!mixed.length)return '<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;font-weight:700;color:#15803d">✅ Koi khaana mix nahi — har khaane mein ek hi date ki files</div>';
+    let h='<div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:9px 13px;margin-bottom:8px"><div style="font-weight:700;font-size:13px;color:var(--red)">⛔ '+mixed.length+' khaane mein do (ya zyada) dates ki files MIX hain</div><div style="font-size:11px;color:var(--mu);margin-top:2px">Kam wali date ki files neeche hain — unhe Move karke khaana saaf karo. Jab tak mix hai, us khaane mein nayi file nahi rakhi jaayegi.</div></div>';
+    mixed.forEach(([k,o])=>{
+      const [P,col]=k.split('|');
+      const ds=Object.keys(o).sort((a,b)=>o[b].length-o[a].length);
+      const main=ds[0];
+      h+='<div style="background:#fff;border:1.5px solid #fca5a5;border-radius:10px;padding:9px 12px;margin-bottom:7px">'
+        +'<div style="font-weight:800;font-size:14px;color:var(--navy)">📍 '+esc(P)+'-'+esc(dispCol(col))+' <span style="font-size:11px;font-weight:600;color:var(--mu)">'+ds.map(d=>'Date '+d+(+d===+P?' (apni)':'')+': '+o[d].length).join(' · ')+'</span></div>';
+      ds.slice(1).forEach(d=>{
+        o[d].slice(0,12).forEach(f=>{
+          h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--bdr);padding:6px 0 2px;margin-top:5px">'
+            +'<div style="min-width:0"><div style="font-size:13px;font-weight:700;color:var(--red)">'+esc(f.id)+' <span style="font-size:10px;color:var(--mu);font-weight:600">Date '+f.md+(f.sd!=null?'/'+f.sd:'')+'</span></div>'+(bName(f.id)?'<div style="font-size:11px;color:var(--mu)">👤 '+esc(bName(f.id))+'</div>':'')+'</div>'
+            +'<button class="smb" data-id="'+esc(f.id)+'" onclick="bOpenMove(_decId(this.dataset.id))" style="flex:0 0 auto;background:rgba(8,145,178,.1);color:var(--teal);border:1px solid rgba(8,145,178,.25)">⇄ Move</button></div>';
+        });
+        if(o[d].length>12)h+='<div style="font-size:11px;color:var(--mu)">…aur '+(o[d].length-12)+' (Date '+d+')</div>';
+      });
+      h+='</div>';
+    });
+    return h+'<div style="height:6px"></div>';
+  }catch(e){console.warn('bMixSlotsHTML',e);return '';}
+}
+// Ek baar mein: physical khaana → {md: ginti}  (column buttons par nishaan ke liye)
+function bPhysOcc(skip){
+  const m=new Map();
+  for(const id in bFiles){
+    const f=bFiles[id];if(!f||f.hidden||f.cat)continue;if(skip&&skip.has(id))continue;
+    const k=bPhysDate(f.md,f.sd)+'|'+f.col;let o=m.get(k);if(!o){o={};m.set(k,o);}o[f.md]=(o[f.md]||0)+1;
+  }
+  return m;
+}
+// Column button ke liye: is khaane mein kis doosri date ki files hain ('' = theek)
+function bColMixTag(occ,P,md,col){
+  const o=occ.get(P+'|'+col);if(!o)return '';
+  const d=Object.keys(o).filter(x=>+x!==+md);
+  return d.length?d.join(','):'';
+}
 function getColsForDate(md){if(SPECIAL_DATES.includes(md))return[...COLS,...SHELF_LETTERS.map(l=>'S1'+l),...SHELF_LETTERS.map(l=>'S2'+l)];return COLS;}
 
 // ═══ COLUMN KA UCHCHARAN — bolne ke liye ═══
@@ -6464,6 +6666,12 @@ function spellCol(col){
 }
 
 function dispCol(col){if(col&&col.length===3&&(col.startsWith('S1')||col.startsWith('S2')))return col.slice(0,2)+'-'+col.slice(2);return col;}
+// File ki jagah ek line mein — category file par date (agar di ho) bhi
+function bLoc(f){
+  if(!f)return '';
+  if(f.cat)return (CAT_LABELS[f.cat]||f.cat)+(f.md>0?' · Date '+f.md:'')+' — Col '+dispCol(f.col);
+  return 'Date '+f.md+(f.sd!=null?'/'+f.sd:'')+' — Col '+dispCol(f.col);
+}
 const SHELF_LETTERS=['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'];
 const SPECIAL_DATES=[29,30,31];
 let bFiles={},bRM=false,bMoveId=null,bSlot=null,bActiveDate=null;
@@ -6497,6 +6705,14 @@ function applyLastColForSlot(){
   }
 }
 let bMMD=1,bMSD=null,bMC='A',bMCat=null;
+// Move mein jo files hil rahi hain (unhe 'pehle se padi' mat gino)
+function bMoveSkip(){return (_bulkMoveMode&&_ddSel.size)?new Set(_ddSel):new Set(bMoveId?[bMoveId]:[]);}
+let bMCatDate=null; // Move: category file ki optional date
+function bmRenderCatDate(){
+  bBDG('bm-catdg',bMCatDate,d=>{bMCatDate=(bMCatDate===d?null:d);bmRenderCatDate();bUpdateMP();});
+  const c=document.getElementById('bm-catdclr');if(c)c.style.display=bMCatDate?'inline-block':'none';
+  const n=document.getElementById('bm-catdnote');if(n)n.textContent=(_bulkMoveMode&&!bMCatDate)?'Date na chuno to har file ki apni date (agar thi) waisi rahegi':'';
+}
 let mmPending={id:'',cfmDay:0},mmSD=1;
 function bSM(){
   const m={};
@@ -6526,8 +6742,9 @@ async function bInit(){
   rebuildMoveMDG();bBuildMoveCR();bUpdateSP();bUpdateMP();bUpdateST();
 }
 function swBV(v){
-  if(v==='audit'){try{auRenderSlotPick();auAnyRender();auRenderOverall();}catch(e){}}
+  if(v==='audit'){try{audRenderAll();}catch(e){}}
   document.querySelectorAll('.bnb').forEach(b=>b.classList.toggle('on',b.dataset.bv===v));
+  try{const fl=document.getElementById('bundleFlt');if(fl&&typeof activeTab!=='undefined'&&activeTab==='bundle')fl.style.display=(v==='audit')?'none':'flex';}catch(e){}
   document.querySelectorAll('.bview').forEach(el=>el.classList.remove('on'));
   const id=v==='date'?'bview-date':v==='slot'?'bview-slot':'bview-'+v;
   document.getElementById(id).classList.add('on');
@@ -6543,19 +6760,22 @@ function bRenderColButtons(){
   const _pd=bPhysDate(bAMD,bASD);          // jahan file PHYSICALLY rakhi hai
   const cols=getColsForDate(_pd);
   const isSpecial=SPECIAL_DATES.includes(_pd);
+  // Mix nishaan: date-mode mein, jis column mein DOOSRI date ki files hain wo laal + date
+  const _occ=bActiveCat?null:bPhysOcc();
+  const _mx=c=>{if(!_occ)return {k:'',t:''};const t=bColMixTag(_occ,_pd,bAMD,c);return t?{k:' cbx',t:'<span class="cbxd">·'+t+'</span>'}:{k:'',t:''};};
   if(!isSpecial){
-    wrap.innerHTML=`<div class="crow" id="b-cr">`+cols.map(c=>`<button class="cb${bAC===c?' on':''}" onclick="bSetCol('${c}')">${c}</button>`).join('')+`</div>`;
+    wrap.innerHTML=`<div class="crow" id="b-cr">`+cols.map(c=>{const x=_mx(c);return `<button class="cb${bAC===c?' on':''}${x.k}" onclick="bSetCol('${c}')">${c}${x.t}</button>`;}).join('')+`</div>`;
   }else{
     // 29/30/31 pe AB dono milte hain — normal A-I columns (jaisa 1-28 dates mein) AUR
     // S1/S2 safe-shelf slots. Pehle sirf S1/S2 offer hota tha, jisse ye dates baaki
     // dates se alag/inconsistent lagti thi — ab date ke hisaab se A-I bhi available hain.
     let h=`<div style="color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase">📋 Normal Column</div>`;
-    h+=`<div class="crow" style="margin-bottom:10px">`+COLS.map(c=>`<button class="cb${bAC===c?' on':''}" onclick="bSetCol('${c}')">${c}</button>`).join('')+`</div>`;
+    h+=`<div class="crow" style="margin-bottom:10px">`+COLS.map(c=>{const x=_mx(c);return `<button class="cb${bAC===c?' on':''}${x.k}" onclick="bSetCol('${c}')">${c}${x.t}</button>`;}).join('')+`</div>`;
     ['S1','S2'].forEach(safe=>{
       h+=`<div style="margin-bottom:10px"><div style="color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase">🗄 Safe ${safe.slice(1)}</div>`;
       for(let shelf=0;shelf<5;shelf++){
         h+=`<div class="crow" style="margin-bottom:5px">`;
-        for(let ci=0;ci<3;ci++){const letter=SHELF_LETTERS[shelf*3+ci];const col=safe+letter;h+=`<button class="cb${bAC===col?' on':''}" onclick="bSetCol('${col}')" style="min-width:52px">${safe.slice(1)}-${letter}</button>`;}
+        for(let ci=0;ci<3;ci++){const letter=SHELF_LETTERS[shelf*3+ci];const col=safe+letter;const x=_mx(col);h+=`<button class="cb${bAC===col?' on':''}${x.k}" onclick="bSetCol('${col}')" style="min-width:52px">${safe.slice(1)}-${letter}${x.t}</button>`;}
         h+=`</div>`;
       }
       h+=`</div>`;
@@ -6570,7 +6790,9 @@ function bBuildMoveCR(){
   const _mpd=bPhysDate(bMMD,bMSD);       // move ke liye bhi physical jagah
   const cols=getColsForDate(_mpd);const isSpecial=SPECIAL_DATES.includes(_mpd);
   const wrap=document.getElementById('bm-cr');if(!wrap)return;
-  if(!isSpecial){wrap.innerHTML=cols.map(c=>`<button class="cb${bMC===c?' on':''}" onclick="bMSetCol('${c}')">${c}</button>`).join('');wrap.className='crow';}
+  const _occ=bMCat?null:bPhysOcc(bMoveSkip());
+  const _mx=c=>{if(!_occ)return {k:'',t:''};const t=bColMixTag(_occ,_mpd,bMMD,c);return t?{k:' cbx',t:'<span class="cbxd">·'+t+'</span>'}:{k:'',t:''};};
+  if(!isSpecial){wrap.innerHTML=cols.map(c=>{const x=_mx(c);return `<button class="cb${bMC===c?' on':''}${x.k}" onclick="bMSetCol('${c}')">${c}${x.t}</button>`;}).join('');wrap.className='crow';}
   else{
     // 29/30/31 pe ab Add-form ki tarah yahan bhi DONO milte hain — normal A-I columns
     // AUR S1/S2 safe-shelf. Pehle sirf S1/S2 the, isliye purani files jo galti se
@@ -6578,10 +6800,10 @@ function bBuildMoveCR(){
     // mein MIGRATE karne ka koi tarika hi nahi tha.
     wrap.className='';let h='';
     h+=`<div style="margin-bottom:8px"><div style="color:var(--mu);font-size:11px;font-weight:600;margin-bottom:5px">📋 Normal Column</div>`;
-    h+=`<div class="crow">`+COLS.map(c=>`<button class="cb${bMC===c?' on':''}" onclick="bMSetCol('${c}')">${c}</button>`).join('')+`</div></div>`;
+    h+=`<div class="crow">`+COLS.map(c=>{const x=_mx(c);return `<button class="cb${bMC===c?' on':''}${x.k}" onclick="bMSetCol('${c}')">${c}${x.t}</button>`;}).join('')+`</div></div>`;
     ['S1','S2'].forEach(safe=>{
       h+=`<div style="margin-bottom:8px"><div style="color:var(--mu);font-size:11px;font-weight:600;margin-bottom:5px">🗄 Safe ${safe.slice(1)}</div>`;
-      for(let sh=0;sh<5;sh++){h+=`<div class="crow" style="margin-bottom:4px">`;for(let ci=0;ci<3;ci++){const l=SHELF_LETTERS[sh*3+ci],col=safe+l;h+=`<button class="cb${bMC===col?' on':''}" onclick="bMSetCol('${col}')" style="min-width:52px">${safe.slice(1)}-${l}</button>`;}h+=`</div>`;}
+      for(let sh=0;sh<5;sh++){h+=`<div class="crow" style="margin-bottom:4px">`;for(let ci=0;ci<3;ci++){const l=SHELF_LETTERS[sh*3+ci],col=safe+l;const x=_mx(col);h+=`<button class="cb${bMC===col?' on':''}${x.k}" onclick="bMSetCol('${col}')" style="min-width:52px">${safe.slice(1)}-${l}${x.t}</button>`;}h+=`</div>`;}
       h+=`</div>`;
     });
     wrap.innerHTML=h;
@@ -6597,286 +6819,373 @@ function bToggleCats(){
 
 
 // ═══════════════════════════════════════════════════════════════
-// SLOT AUDIT — ek slot chuno, phir usi slot ki files milao
+// BUNDLE AUDIT (v16.9) — almari ka asli milaan, kai din tak, phone mein save
 //
-// Kaam kaise karta hai: aap ek slot chunte ho (jaise "1 — A"), phir
-// almari se usi khaane ki files uthakar scan/type karte ho.
-//  • File isi slot ki hai        → ✅ MIL GAYI
-//  • File kisi DOOSRE slot ki hai → 🔴 TURANT ERROR + batata hai kahan
-//                                    honi chahiye thi (galat jagah rakhi hai)
-//  • File tracker mein hai hi nahi → 🟡 UNTRACKED
-//  • Slot mein honi thi par scan nahi hui → 🔴 NAHI MILI
+// • "Audit Shuru" → us din (audit date) se audit chalta hai. Chalte audit ka
+//   RESET / naya audit = app ka password (galti se click na ho).
+// • Slot = PHYSICAL jagah: date wali file → (jahan asal mein rakhi: sub-date ho
+//   to wahi date, column); category wali file → poori category.
+// • File scan / type / tap → us slot mein VERIFY (hari). Slot ki saari files
+//   verify → slot hara.
+// • Verify ke BAAD file hili (Move) ya nikal ke dobara rakhi gayi (naya 'at') →
+//   sirf wahi file phir "baaki"; slot apne aap hare se hat jaata hai. Pehle
+//   verify hui files waisi hi rehti hain.
+// • Audit date ke BAAD rakhi file → "🆕 Nayi — verify baaki".
+// • "Slot band" → us waqt tak bina mili files = NAHI MILI.
+// • CIS all pendency (sirf is phone par — na backup, na Firebase) se milaan:
+//   kaunse case abhi verify nahi hue aur kahan ho sakte hain.
+// • Tag (FR, SF, Committal…) — file par lagta hai; bundle / search / CFM
+//   list / FIR Khojo mein dikhta hai.
 //
-// Poori tarah READ-ONLY — jab tak aap khud "Missing Mark" na dabao,
-// kuch nahi badalta.
+// BUNDLE/CFM KA DATA YE NAHI BADALTA. Sirf do kaam bundle chhoote hain, aur
+// dono aapke dabane par: "🔴 Missing Mark" aur "⇄ Move" (wahi purana Move).
 // ═══════════════════════════════════════════════════════════════
-let _auSlot=null;          // {md,sd,col,cat}
-let _auFound=new Map();    // canon -> {id, status, belongsTo}
-let _auLog=[];
+const AUD_KEY='bundleAudit';
+const AUD_CIS_KEY='auditCis';     // backup mein NAHI — badi list, sirf phone par
+const FTAG_KEY='fileTags';
+function appPwdOk(p){return String(p==null?'':p).trim()==='27031994';}
 
-function auSlotLabel(s){
-  if(!s)return '';
-  if(s.cat)return (CAT_LABELS[s.cat]||s.cat);
-  return 'Date '+s.md+(s.sd!=null?' / sub-'+s.sd:'')+' — Col '+dispCol(s.col);
-}
-// Kis slot mein rakhi hai — canonical key se dhoondo
-function auWhereIs(ck){
-  return bFindVisible(ck);   // O(1) — dekho _bIdx()
-}
-function auRenderSlotPick(){
-  const m=bSM();
-  const slots=[];
-  Object.keys(m).forEach(k=>{
-    const arr=m[k];if(!arr||!arr.length)return;
-    const p=bPK(k);
-    slots.push({...p,n:arr.length,key:k});
+// ── Password popup (Promise) ──
+let _apwRes=null;
+function askAppPwd(title,msg){
+  return new Promise(res=>{
+    if(_apwRes){try{_apwRes(false);}catch(e){}}
+    _apwRes=res;
+    document.getElementById('apwT').textContent=title||'🔐 Password';
+    document.getElementById('apwM').textContent=msg||'';
+    const i=document.getElementById('apwI');i.value='';
+    document.getElementById('apwE').style.display='none';
+    document.getElementById('apwModal').classList.add('on');
+    setTimeout(()=>{try{i.focus();}catch(e){}},80);
   });
-  // Category pehle, phir date-wise
-  slots.sort((a,b)=>{
-    if(!!a.cat!==!!b.cat)return a.cat?-1:1;
-    if(a.cat&&b.cat)return String(a.cat).localeCompare(String(b.cat));
-    if(a.md!==b.md)return a.md-b.md;
-    if((a.sd||0)!==(b.sd||0))return (a.sd||0)-(b.sd||0);
-    return String(a.col).localeCompare(String(b.col));
-  });
-  const el=document.getElementById('au-slotpick');
-  if(!el)return;
-  if(!slots.length){el.innerHTML='<div class="bempty">Bundle mein abhi koi file nahi hai.</div>';return;}
-  let h='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px">';
-  slots.forEach(s=>{
-    const lbl=auSlotLabel(s);
-    const arg=s.cat?("null,null,null,'"+esc(s.cat)+"'"):(s.md+","+(s.sd==null?'null':s.sd)+",'"+esc(s.col)+"',null");
-    h+='<button class="sc sc-e" onclick="auPickSlot('+arg+')" style="text-align:left">'
-      +'<div class="scol" style="font-size:13px">'+esc(lbl)+'</div>'
-      +'<div class="scnt">'+s.n+' files</div></button>';
-  });
-  h+='</div>';
-  el.innerHTML=h;
 }
-function auPickSlot(md,sd,col,cat){
-  _auSlot=cat?{cat}:{md,sd,col};
-  _auFound=new Map();_auLog=[];
-  document.getElementById('au-active').style.display='';
-  document.getElementById('au-slotpick').style.display='none';
-  const bar=document.getElementById('au-slotbar');
-  if(bar){bar.style.background='';bar.style.borderColor='';
-    bar.innerHTML='📍 <b>'+esc(auSlotLabel(_auSlot))+'</b> — is slot ki files milao';}
-  auRender();auRenderOverall();
-  setTimeout(()=>{const el=document.getElementById('auInput');if(el)el.focus();},150);
+function apwOk(){
+  const i=document.getElementById('apwI');
+  if(!appPwdOk(i.value)){document.getElementById('apwE').style.display='block';i.value='';try{i.focus();haptic('error');}catch(e){}return;}
+  document.getElementById('apwModal').classList.remove('on');
+  const r=_apwRes;_apwRes=null;if(r)r(true);
 }
-function auCloseSlot(){
-  _auSlot=null;_auFound=new Map();_auLog=[];
-  document.getElementById('au-active').style.display='none';
-  document.getElementById('au-slotpick').style.display='';
-  auRenderSlotPick();
+function apwCancel(){
+  document.getElementById('apwModal').classList.remove('on');
+  const r=_apwRes;_apwRes=null;if(r)r(false);
 }
-// Is slot mein tracker ke hisaab se jo files honi chahiye
-function auExpected(){
-  const out=[];
-  if(!_auSlot)return out;
-  Object.values(bFiles||{}).forEach(f=>{
-    if(f.hidden)return;
-    if(_auSlot.cat){ if(f.cat===_auSlot.cat)out.push(f); return; }
-    if(f.cat)return;
-    if(f.md===_auSlot.md && (f.sd==null?null:f.sd)===(_auSlot.sd==null?null:_auSlot.sd) && f.col===_auSlot.col)out.push(f);
-  });
-  return out;
-}
-function auAddId(raw){
-  try{actLog("audit");}catch(e){}
-  if(!_auSlot){showToast('⚠️ Pehle slot chuno','w');return;}
-  const id=String(raw==null?'':raw).trim().toUpperCase();
-  if(!id)return;
-  const ck=_unpKey(id);
-  if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');haptic&&haptic('error');return;}
-  if(_auFound.has(ck)){showToast('↩️ Ye file pehle hi check ho chuki','w');haptic&&haptic('tap');return;}
 
-  const f=auWhereIs(ck);
-  let status,belongsTo=null;
-  if(!f){
-    status='untracked';
-    showToast('🟡 '+id+' — tracker mein hai hi nahi','w');
-    haptic&&haptic('error');
-  }else{
-    const inThis=_auSlot.cat ? (f.cat===_auSlot.cat)
-      : (!f.cat && f.md===_auSlot.md && (f.sd==null?null:f.sd)===(_auSlot.sd==null?null:_auSlot.sd) && f.col===_auSlot.col);
-    if(inThis){
-      status='ok';
-      haptic&&haptic('ok');
-    }else{
-      status='wrong';
-      belongsTo=auSlotLabel(f.cat?{cat:f.cat}:{md:f.md,sd:f.sd,col:f.col});
-      // TURANT ERROR — galat slot ki file
-      showToast('🔴 GALAT SLOT! '+id+' → ye "'+belongsTo+'" ki file hai','d');
-      speak&&speak("Galat slot");
-      haptic&&haptic('error');
-      redFlash&&redFlash();
-    }
-  }
-  _auFound.set(ck,{id:(f?f.id:id),status,belongsTo});
-  _auLog.push(ck);
-  // Screen par bada, saaf error-banner (toast chala jata hai, ye ruka rehta hai)
-  auShowLastResult({id:(f?f.id:id),status,belongsTo,slot:auSlotLabel(_auSlot)});
-  auRender();
-  auUpdateTally();
-}
-// Aakhri scan/type ka natija — bada aur saaf, taaki galat slot turant pakda jaye
-function auShowLastResult(r){
-  const el=document.getElementById('au-slotbar');
-  if(!el)return;
-  const base='📍 <b>'+esc(r.slot)+'</b>';
-  if(r.status==='ok'){
-    el.style.background='#f0fdf4';el.style.borderColor='#bbf7d0';
-    el.innerHTML=base+'<div style="font-size:13px;font-weight:800;color:#15803d;margin-top:6px">✅ SAHI JAGAH — '+esc(r.id)+'</div>';
-  }else if(r.status==='wrong'){
-    el.style.background='#fef2f2';el.style.borderColor='#fecaca';
-    el.innerHTML=base+'<div style="font-size:14px;font-weight:800;color:#b91c1c;margin-top:6px">🔴 GALAT SLOT — '+esc(r.id)+'</div>'
-      +'<div style="font-size:12px;font-weight:700;color:#b91c1c;margin-top:3px">Ye file yahan honi chahiye: '+esc(r.belongsTo)+'</div>'
-      +'<div style="font-size:11px;color:var(--mu);margin-top:3px">File uthakar sahi jagah rakh do</div>';
-  }else{
-    el.style.background='#fffbeb';el.style.borderColor='#fde68a';
-    el.innerHTML=base+'<div style="font-size:13px;font-weight:800;color:#92400e;margin-top:6px">🟡 TRACKER MEIN NAHI — '+esc(r.id)+'</div>'
-      +'<div style="font-size:11px;color:var(--mu);margin-top:3px">Ise Bundle Tracker mein add karna hoga</div>';
-  }
-}
-function auSubmit(){
-  const el=document.getElementById('auInput');
-  const v=(el&&el.value||'').trim();
-  if(!v)return;
-  v.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean).forEach(auAddId);
-  if(el){el.value='';el.focus();}
-}
-function auUndo(){
-  if(!_auLog.length){showToast('⚠️ Undo karne ko kuch nahi','w');return;}
-  const ck=_auLog.pop();
-  const e=_auFound.get(ck);
-  _auFound.delete(ck);
-  showToast('↩️ Hataya: '+(e?e.id:ck));
-  auRender();auUpdateTally();
-}
-function auCompute(){
-  const exp=auExpected();
-  const okList=[],wrong=[],untracked=[];
-  _auFound.forEach(v=>{
-    if(v.status==='ok')okList.push(v);
-    else if(v.status==='wrong')wrong.push(v);
-    else untracked.push(v);
-  });
-  const foundOk=new Set(okList.map(v=>_unpKey(v.id)));
-  const missing=exp.filter(f=>!foundOk.has(_unpKey(f.id)));
-  return {exp,okList,wrong,untracked,missing};
-}
-function auRender(){
-  const {exp,okList,wrong,untracked,missing}=auCompute();
-  const pct=exp.length?Math.round(100*okList.length/exp.length):0;
-  let h='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">'
-   +'<div style="background:#e8f5e9;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#166534">'+okList.length+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">SAHI</div></div>'
-   +'<div style="background:#fee2e2;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#b91c1c">'+wrong.length+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">GALAT SLOT</div></div>'
-   +'<div style="background:#fef3c7;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#92400e">'+untracked.length+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">UNTRACKED</div></div>'
-   +'<div style="background:#f3e8ff;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#7c3aed">'+missing.length+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">NAHI MILI</div></div>'
-   +'</div>'
-   +'<div style="height:6px;background:#eef2f9;border-radius:4px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#16a34a,#22c55e)"></div></div>'
-   +'<div style="font-size:11px;color:var(--mu);margin-bottom:10px">Is slot mein hone chahiye: <b>'+exp.length+'</b> · aapne check ki: <b>'+_auFound.size+'</b></div>';
+// ── State ──
+let _aud=null;          // {v,startAt,endAt,ver:{ck:{id,sk,at,by}},closed:{sk:at},extra:{ck:{id,sk,at,type,belongs}},snap}
+let _audLoaded=false;
+let _audLoadErr='';
+let _audSlot=null;      // khula hua slot (sk)
+let _audUndo=[];
+let _audFilter='all';   // grid filter: all | left | done
+let _audShowN=300;      // slot mein kitni files dikhani
+let _audSaveChain=Promise.resolve();
 
-  if(wrong.length){
-    h+='<div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin:12px 0 6px">🔴 GALAT SLOT MEIN RAKHI HAIN ('+wrong.length+')</div>';
-    wrong.forEach(v=>{
-      h+='<div style="background:#fef2f2;border:1px solid #fecaca;border-left:3px solid var(--red);border-radius:8px;padding:8px 11px;margin-bottom:5px">'
-        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(v.id)+'</div>'
-        +'<div style="font-size:11px;color:#b91c1c;font-weight:600;margin-top:2px">📍 Isko yahan hona chahiye: '+esc(v.belongsTo)+'</div></div>';
-    });
-  }
-  if(untracked.length){
-    h+='<div style="font-size:11.5px;font-weight:800;color:#92400e;margin:12px 0 6px">🟡 TRACKER MEIN HAI HI NAHI ('+untracked.length+')</div>';
-    untracked.forEach(v=>{
-      h+='<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 11px;margin-bottom:5px;font-size:13px;font-weight:700;color:var(--navy)">'+esc(v.id)+(bName(v.id)?' <span style="font-weight:500;color:var(--mu);font-size:12px">· '+esc(bName(v.id))+'</span>':'')+'</div>';
-    });
-  }
-  if(missing.length){
-    h+='<div style="font-size:11.5px;font-weight:800;color:#7c3aed;margin:12px 0 6px">🟣 IS SLOT MEIN HONI THI, PAR MILI NAHI ('+missing.length+')</div>';
-    missing.slice(0,60).forEach(f=>{
-      h+='<div style="background:var(--sur);border:1px solid var(--bdr);border-left:3px solid #7c3aed;border-radius:8px;padding:8px 11px;margin-bottom:5px;font-size:13px;font-weight:700;color:var(--navy)">'+esc(f.id)+(bName(f.id)?' <span style="font-weight:500;color:var(--mu);font-size:12px">· '+esc(bName(f.id))+'</span>':'')+'</div>';
-    });
-    if(missing.length>60)h+='<div style="font-size:11px;color:var(--mu);padding:4px">…aur '+(missing.length-60)+'</div>';
-  }
-  if(_auFound.size&&!wrong.length&&!untracked.length&&!missing.length)
-    h+='<div class="bempty">✅ Ye slot poori tarah sahi hai — sab files apni jagah par.</div>';
-  if(!_auFound.size)
-    h+='<div class="bempty">Is slot ki files uthao → scan ya type karo → Enter.<br>Agar koi doosre slot ki file nikli, turant laal error aayega.</div>';
-  const el=document.getElementById('au-result');
-  if(el)el.innerHTML=h;
+function audRunning(){return !!(_aud&&_aud.startAt&&!_aud.endAt);}
+function _audNorm(v){
+  if(!v||typeof v!=='object'||!v.startAt)return null;
+  v.ver=(v.ver&&typeof v.ver==='object')?v.ver:{};
+  v.closed=(v.closed&&typeof v.closed==='object')?v.closed:{};
+  v.extra=(v.extra&&typeof v.extra==='object')?v.extra:{};
+  return v;
 }
-function auDownload(){
-  const {exp,okList,wrong,untracked,missing}=auCompute();
-  if(!_auFound.size&&!missing.length){showToast('⚠️ Pehle kuch files check karo','w');return;}
-  const slot=auSlotLabel(_auSlot);
-  const rows=[['Sr','Slot','Status','File No','Kahan Honi Chahiye','Kya Karna Hai']];
-  let n=0;
-  wrong.forEach(v=>rows.push([++n,slot,'GALAT SLOT',v.id,v.belongsTo,'File uthakar sahi slot mein rakho']));
-  untracked.forEach(v=>rows.push([++n,slot,'UNTRACKED',v.id,'-','Bundle Tracker mein add karo']));
-  missing.forEach(f=>rows.push([++n,slot,'NAHI MILI',f.id,slot,'Dobara dhoondo; na mile to gum-shuda maano']));
-  okList.forEach(v=>rows.push([++n,slot,'SAHI',v.id,slot,'-']));
+async function audLoad(force){
+  if(_audLoaded&&!force)return _aud;
   try{
-    const ws=XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols']=[{wch:5},{wch:22},{wch:13},{wch:22},{wch:24},{wch:44}];
-    const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,ws,'Slot Audit');
-    XLSX.writeFile(wb,'Slot_Audit_'+slot.replace(/[^\w]+/g,'_')+'_'+_localISO(new Date())+'.xlsx');
-    showToast('✅ Report download ho gayi');
-  }catch(e){showToast('❌ Excel banane mein dikkat: '+e.message,'d');}
-}
-async function auMarkMissing(){if(secondaryBlock()){return;}
-  const {missing}=auCompute();
-  if(!missing.length){showToast('⚠️ Koi missing file nahi','w');return;}
-  if(!confirm('🔴 '+missing.length+' file(s) ko MISSING mark karein?\n\nSlot: '+auSlotLabel(_auSlot)+'\n\n'
-    +'Files tracker se HATENGI NAHI — sirf laal nishan lagega taaki grid mein\nsaaf dikhein. Kabhi bhi wapas theek kar sakte ho.\n\nAage badhein?'))return;
-  let n=0;
-  missing.forEach(f=>{ if(bFiles[f.id]){bFiles[f.id].st='missing';n++;} });
-  // IDB write fail ho sakti hai (storage full, browser dikkat). Pehle yahan
-  // await bina try ke tha — fail hote hi UNHANDLED REJECTION ban jaata aur
-  // uske baad ka UI-refresh chalta hi nahi tha. Ab saaf message milta hai.
-  try{
-    await idbBulkPutBundle(bFiles,false);
+    const v=await idbGM(AUD_KEY);
+    _aud=_audNorm(v);_audLoaded=true;_audLoadErr='';
   }catch(e){
-    console.error('auMarkMissing save fail:',e);
-    showToast('⚠️ Missing-mark save nahi hua (phone storage check karo) — screen par dikh raha hai par pakka nahi hua','d');
-    auRender();return;
+    // Padh nahi paaye → "audit nahi hai" MAT maano (warna naya shuru karke purana mit jaata)
+    console.error('audLoad:',e);_audLoadErr=(e&&(e.message||e.name))||'error';
   }
-  scheduleBundlePush&&scheduleBundlePush();
-  bRenderGrid&&bRenderGrid();
-  showToast('🔴 '+n+' file(s) MISSING mark ho gayi');
-  auRender();
+  return _aud;
+}
+// Har badlav ke baad poora audit object save (ek ke baad ek — kabhi do saath nahi)
+function audSave(){
+  const p=_audSaveChain.then(async()=>{
+    try{
+      if(_aud)await idbSM(AUD_KEY,_aud);else await idbDM(AUD_KEY);
+      return true;
+    }catch(e){
+      console.error('audSave:',e);
+      const ro=/READONLY/.test(e&&e.message||'');
+      showToast(ro?'🔒 App doosre tab mein khula hai — audit yahan save nahi hoga':'❌ AUDIT SAVE FAIL — ye nishaan phone mein pakka nahi hua. Dobara karo; baar-baar ho to phone ki jagah khaali karo.','d');
+      // Sach wapas: phone mein jo hai wahi dikhao (jhootha hara nishaan nahi)
+      try{_aud=_audNorm(await idbGM(AUD_KEY));}catch(_){}
+      try{audRenderAll();}catch(_){}
+      return false;
+    }
+  });
+  _audSaveChain=p.catch(()=>false);
+  return p;
 }
 
+// ── Slot / status ──
+function audSK(f){return f.cat?('C|'+f.cat):('D|'+bPhysDate(f.md,f.sd)+'|'+f.col);}
+function audSKLabel(sk){
+  const p=String(sk||'').split('|');
+  if(p[0]==='C')return (CAT_LABELS[p[1]]||p[1]);
+  if(p[0]==='D')return 'Date '+p[1]+' — Col '+dispCol(p[2]);
+  return String(sk||'');
+}
+function audSKShort(sk){
+  const p=String(sk||'').split('|');
+  if(p[0]==='C')return String(CAT_LABELS[p[1]]||p[1]).replace(/[^\w\s.\-]/g,'').trim();
+  if(p[0]==='D')return p[1]+'-'+dispCol(p[2]);
+  return String(sk||'');
+}
+// ok | miss | new | pend
+function audFileSt(f,ck){
+  const a=_aud;if(!a||!f)return 'pend';
+  const sk=audSK(f),at=+f.at||0,v=a.ver[ck];
+  if(v&&v.sk===sk&&(+v.at||0)>=at)return 'ok';
+  const cl=a.closed[sk];
+  if(cl&&at<=cl)return 'miss';
+  if(at>a.startAt)return 'new';
+  return 'pend';
+}
+const AUD_ST_LBL={ok:'✅ Verified',miss:'🔴 Nahi mili',new:'🆕 Nayi — verify baaki',pend:'⬜ Baaki'};
+let _audPass=null;   // ek render ke andar ek hi baar ginti (teen jagah use hoti hai)
+function audCollect(){
+  if(_audPass)return _audPass;
+  const slots=new Map();
+  const get=sk=>{let s=slots.get(sk);if(!s){s={sk,n:0,ok:0,miss:0,neu:0,pend:0,files:[]};slots.set(sk,s);}return s;};
+  const T={n:0,ok:0,miss:0,neu:0,pend:0};
+  for(const id in (bFiles||{})){
+    const f=bFiles[id];if(!f||f.hidden)continue;
+    const ck=_unpKey(id);
+    const st=audFileSt(f,ck);const k=st==='new'?'neu':st;
+    const s=get(audSK(f));
+    s.n++;s[k]++;s.files.push({f,ck,st});
+    T.n++;T[k]++;
+  }
+  if(_aud)for(const sk in _aud.closed)get(sk);
+  return {slots,T};
+}
+function audSlotState(s){
+  if(!s.n)return (_aud&&_aud.closed[s.sk])?'done':'todo';
+  if(s.ok===s.n)return 'done';
+  if(s.miss>0&&!s.pend&&!s.neu)return 'miss';
+  if(s.ok>0||s.miss>0||(_aud&&_aud.closed[s.sk]))return 'part';
+  return 'todo';
+}
+function _audSKOrder(sk){
+  const p=String(sk).split('|');
+  if(p[0]==='C'){const i=BUNDLE_CATS.indexOf(p[1]);return [0,i<0?99:i,0];}
+  const all=getColsForDate(31);const ci=all.indexOf(p[2]);
+  return [1,+p[1]||0,ci<0?999:ci];
+}
+function _audSKCmp(a,b){const x=_audSKOrder(a),y=_audSKOrder(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||String(a).localeCompare(String(b));}
 
-// ═══ UNIVERSAL CHECK — bina slot chune, kisi bhi file ka milaan ═══
-// Slot ke andar wala check sirf USI slot ke liye hota hai. Ye upar wala har
-// file ke liye kaam karta hai: batata hai ki file tracker ke hisaab se KAHAN
-// honi chahiye — ya tracker mein hai hi nahi.
+// ── Audit shuru / reset / poora ──
+async function audStart(){
+  if(_tabReadOnly){showToast('🔒 App doosre tab mein khula hai — yahan audit shuru nahi hoga','d');return;}
+  if(!_bundleLoaded){showToast('⚠️ Bundle abhi load nahi hua — thodi der baad','w');return;}
+  let ex;
+  try{ex=_audNorm(await idbGM(AUD_KEY));}catch(e){showToast('❌ Phone se purana audit padh nahi paaye — dobara try karo','d');return;}
+  if(ex&&!ex.endAt){_aud=ex;_audLoaded=true;audRenderAll();showToast('⚠️ Ek audit pehle se chal raha hai','w');return;}
+  if(ex&&ex.endAt){
+    if(!(await askAppPwd('🔐 Naya Audit','Pichla poora audit ('+fmtD(_localISO(new Date(ex.startAt)))+' wala) mit jayega. Pehle uska Excel le lo. Aage badhne ke liye app ka password daalo:')))return;
+  }else if(!confirm('🟢 Aaj se naya Bundle Audit shuru karein?\n\nAudit date: '+fmtD(_localISO(new Date()))+'\n\nBundle ya CFM ka data kuch nahi badlega — sirf milaan ke nishaan lagenge.\nReset ke liye baad mein password lagega.'))return;
+  const prev=_aud;
+  _aud={v:1,startAt:Date.now(),endAt:null,ver:{},closed:{},extra:{}};
+  _audSlot=null;_audUndo=[];
+  if(!(await audSave())){if(!_aud)_aud=prev;audRenderAll();return;}
+  _audLoaded=true;
+  showToast('🟢 Audit shuru — '+fmtD(_localISO(new Date())));
+  audRenderAll();
+}
+async function audReset(){
+  if(!_aud)return;
+  if(!(await askAppPwd('🔐 Audit Reset','Chal raha audit ('+fmtD(_localISO(new Date(_aud.startAt)))+' se) aur uske SAARE verify nishaan mit jayenge. Bundle / CFM data nahi badlega. Password daalo:')))return;
+  _aud=null;_audSlot=null;_audUndo=[];
+  if(!(await audSave()))return;
+  showToast('↺ Audit reset ho gaya');audRenderAll();
+}
+async function audComplete(){
+  if(!audRunning())return;
+  const {T}=audCollect();
+  if(!confirm('✅ Audit POORA karein?\n\nVerified: '+T.ok+' / '+T.n+'\nNahi mili: '+T.miss+'\nBaaki (check nahi hui): '+(T.pend+T.neu)+'\n\nIs waqt ka poora hisaab record ho jayega (Excel isi se banega).\nGalti ho to "↩️ Wapas Chalu" se dobara khol sakte ho.'))return;
+  let snap;
+  try{snap=await audBuildReport(Date.now());}catch(e){console.error(e);showToast('❌ Report nahi ban payi — audit poora nahi kiya: '+(e&&e.message||e),'d');return;}
+  _aud.endAt=snap.endAt;_aud.snap=snap;_audSlot=null;
+  if(!(await audSave()))return;
+  showToast('✅ Audit poora ho gaya — Excel le lo');
+  audRenderAll();
+}
+async function audResume(){
+  if(!_aud||!_aud.endAt)return;
+  if(!confirm('↩️ Audit wapas chalu karein?\n\nSaare verify nishaan waise hi rahenge, aage verify kar sakte ho.'))return;
+  delete _aud.snap;_aud.endAt=null;
+  if(!(await audSave())){return;}
+  showToast('↩️ Audit phir chalu');audRenderAll();
+}
+
+// ── Undo ──
+function _audSnapCk(ck){return {kind:'ck',ck,ver:_aud.ver[ck]?{..._aud.ver[ck]}:null,extra:_aud.extra[ck]?{..._aud.extra[ck]}:null};}
+async function audUndo(){
+  if(!audRunning()||!_audUndo.length){showToast('⚠️ Undo karne ko kuch nahi','w');return;}
+  const u=_audUndo.pop();
+  if(u.kind==='ck'){
+    if(u.ver)_aud.ver[u.ck]=u.ver;else delete _aud.ver[u.ck];
+    if(u.extra)_aud.extra[u.ck]=u.extra;else delete _aud.extra[u.ck];
+  }else if(u.kind==='closed'){
+    if(u.val)_aud.closed[u.sk]=u.val;else delete _aud.closed[u.sk];
+  }
+  if(!(await audSave()))return;
+  showToast('↩️ Pichla kaam wapas');audRenderAll();
+}
+
+// ── Slot kholna ──
+function audOpenSlot(sk){
+  if(!audRunning())return;
+  _audSlot=sk;_audShowN=300;
+  const b=document.getElementById('aud-last');if(b){b.style.display='none';b.innerHTML='';}
+  audRenderAll();
+  try{document.getElementById('aud-slotwrap').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}
+  setTimeout(()=>{const el=document.getElementById('audInput');if(el)el.focus();},200);
+}
+function audBackToGrid(){_audSlot=null;audRenderAll();}
+
+// ── File check (scan/type/pick) ──
+function audSubmit(){
+  const el=document.getElementById('audInput');
+  const v=(el&&el.value||'').trim();if(!v)return;
+  if(el){el.value='';try{el.focus();}catch(e){}}
+  (async()=>{for(const p of v.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean))await audCheckId(p,'type');})();
+}
+function audScan(dec){audCheckId(dec,'scan');}
+async function audCheckId(raw,by){
+  if(!audRunning()){showToast('⚠️ Pehle audit shuru karo','w');return;}
+  if(!_audSlot){showToast('⚠️ Pehle slot chuno','w');return;}
+  const id=String(raw==null?'':raw).trim().toUpperCase();if(!id)return;
+  const ck=_unpKey(id);
+  if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');try{haptic('error');}catch(e){}return;}
+  try{actLog('audit');}catch(e){}
+  const sk=_audSlot;
+  const f=bFindVisible(ck);
+  const u=_audSnapCk(ck);
+  let res;
+  if(f&&audSK(f)===sk){
+    if(audFileSt(f,ck)==='ok'){audShowLast({st:'dup',id:f.id});try{haptic('tap');}catch(e){}return;}
+    _aud.ver[ck]={id:f.id,sk,at:Date.now(),by:by||'type'};
+    delete _aud.extra[ck];
+    res={st:'ok',id:f.id,sub:(!f.cat&&f.sd!=null)?('Date '+f.md+' ki file (sub-date '+f.sd+')'):''};
+  }else if(f){
+    _aud.extra[ck]={id:f.id,sk,at:Date.now(),type:'wrong',belongs:audSK(f)};
+    res={st:'wrong',id:f.id,belongs:bLoc(f)};
+  }else{
+    _aud.extra[ck]={id,sk,at:Date.now(),type:'untracked'};
+    res={st:'untracked',id};
+  }
+  if(!(await audSave()))return;          // save pakka hua tabhi natija dikhao
+  _audUndo.push(u);if(_audUndo.length>300)_audUndo.shift();
+  audShowLast(res);
+  try{
+    if(res.st==='ok')haptic('ok');
+    else if(res.st==='wrong'){speak('Galat slot','hi-IN');haptic('error');redFlash();}
+    else{speak('Tracker mein nahi','hi-IN');haptic('error');}
+  }catch(e){}
+  audRenderAll();
+}
+function audShowLast(r){
+  const el=document.getElementById('aud-last');if(!el)return;
+  el.style.display='block';
+  const tg=ftagFor(r.id);const tgh=tg?' <span class="ftag">🏷 '+esc(ftagLabel(tg))+'</span>':'';
+  const nm=bName(r.id);const nmh=nm?'<div style="font-size:12px;color:var(--mu);margin-top:2px">👤 '+esc(nm)+'</div>':'';
+  if(r.st==='ok'){el.className='aud-last a-ok';el.innerHTML='✅ VERIFY — <b>'+esc(r.id)+'</b>'+tgh+nmh+(r.sub?'<div style="font-size:11px;color:#15803d">'+esc(r.sub)+'</div>':'');}
+  else if(r.st==='dup'){el.className='aud-last a-dup';el.innerHTML='↩️ <b>'+esc(r.id)+'</b> pehle hi verify ho chuki'+tgh;}
+  else if(r.st==='wrong'){el.className='aud-last a-bad';el.innerHTML='🔴 GALAT SLOT — <b>'+esc(r.id)+'</b>'+tgh+nmh+'<div style="font-size:12px;font-weight:700;margin-top:3px">Tracker ke hisaab se yahan honi chahiye: '+esc(r.belongs)+'</div><div style="font-size:11px;color:var(--mu)">File sahi jagah rakho — ya "⇄ Move" se tracker mein yahi jagah likh do, phir dobara scan.</div>';}
+  else{el.className='aud-last a-unt';el.innerHTML='🟡 TRACKER MEIN NAHI — <b>'+esc(r.id)+'</b>'+tgh+nmh+'<div style="font-size:11px;color:var(--mu);margin-top:3px">Almari mein mili par Bundle Tracker mein nahi — Add Files se rakh do, ya 🏷 Tag lagao.</div>';}
+}
+// Tap: baaki → verify ; verified → verify hatao
+async function audTapFile(id){
+  if(!audRunning()||!_audSlot)return;
+  const f=bFiles[id];if(!f||f.hidden){showToast('⚠️ Ye file ab bundle mein nahi','w');audRenderAll();return;}
+  const ck=_unpKey(id);
+  if(audSK(f)!==_audSlot){audRenderAll();return;}
+  const u=_audSnapCk(ck);
+  if(audFileSt(f,ck)==='ok'){
+    if(!confirm('"'+f.id+'" ka VERIFY hatayein?'))return;
+    delete _aud.ver[ck];
+  }else{
+    _aud.ver[ck]={id:f.id,sk:_audSlot,at:Date.now(),by:'tap'};
+    delete _aud.extra[ck];
+  }
+  if(!(await audSave()))return;
+  _audUndo.push(u);
+  audRenderAll();
+}
+async function audDropExtra(ck){
+  if(!audRunning()||!_aud.extra[ck])return;
+  const u=_audSnapCk(ck);
+  delete _aud.extra[ck];
+  if(!(await audSave()))return;
+  _audUndo.push(u);audRenderAll();
+}
+async function audCloseSlot(){
+  if(!audRunning()||!_audSlot)return;
+  const sk=_audSlot;
+  const s=audCollect().slots.get(sk);const left=s?(s.pend+s.neu):0;
+  if(!confirm('🔒 Slot "'+audSKLabel(sk)+'" band karein?\n\n'+(left?left+' file(s) abhi tak nahi mili — ye "NAHI MILI" mein chali jayengi.':'Saari files verify ho chuki hain.')+'\n\nBaad mein koi file mil jaye to scan kar dena — wo verify ho jayegi.'))return;
+  const u={kind:'closed',sk,val:_aud.closed[sk]||null};
+  _aud.closed[sk]=Date.now();
+  if(!(await audSave()))return;
+  _audUndo.push(u);
+  showToast('🔒 Slot band — '+audSKLabel(sk));
+  audRenderAll();
+}
+async function audReopenSlot(){
+  if(!audRunning()||!_audSlot||!_aud.closed[_audSlot])return;
+  const sk=_audSlot;const u={kind:'closed',sk,val:_aud.closed[sk]};
+  delete _aud.closed[sk];
+  if(!(await audSave()))return;
+  _audUndo.push(u);audRenderAll();
+}
+// Bundle mein laal "MISSING" nishaan — sirf aapke kehne par (purana feature)
+async function audMarkMissing(){
+  if(secondaryBlock())return;
+  if(!audRunning()||!_audSlot)return;
+  const s=audCollect().slots.get(_audSlot);
+  const miss=s?s.files.filter(x=>x.st==='miss'&&x.f.st!=='missing').map(x=>x.f):[];
+  if(!miss.length){showToast('⚠️ Is slot mein "nahi mili" wali koi nayi file nahi','w');return;}
+  if(!confirm('🔴 '+miss.length+' file(s) par Bundle Tracker mein MISSING nishaan lagayein?\n\nSlot: '+audSKLabel(_audSlot)+'\n\nFiles tracker se HATENGI NAHI — sirf laal nishaan. Kabhi bhi "Restore" se hata sakte ho.'))return;
+  const prev=miss.map(f=>[f.id,f.st]);
+  miss.forEach(f=>{if(bFiles[f.id])bFiles[f.id].st='missing';});
+  try{await idbBulkPutBundle(bFiles,false);}
+  catch(e){
+    console.error('audMarkMissing:',e);
+    prev.forEach(([id,st])=>{if(bFiles[id])bFiles[id].st=st;});
+    showToast('❌ Missing nishaan save nahi hua (phone storage check karo) — kuch nahi badla','d');
+    audRenderAll();return;
+  }
+  try{scheduleBundlePush();}catch(e){}
+  try{bRenderGrid();}catch(e){}
+  showToast('🔴 '+miss.length+' file(s) MISSING mark ho gayi');
+  audRenderAll();
+}
+
+// ── Universal check (kisi bhi slot ki file — purana feature, ab audit status ke saath) ──
 let _auAnyLog=[];
 function auAnySubmit(){
   const el=document.getElementById('auAnyInput');
-  const v=(el&&el.value||'').trim();
-  if(!v)return;
+  const v=(el&&el.value||'').trim();if(!v)return;
   v.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean).forEach(auAnyCheck);
-  if(el){el.value='';el.focus();}
+  if(el){el.value='';try{el.focus();}catch(e){}}
 }
 function auAnyCheck(raw){
-  const id=String(raw==null?'':raw).trim().toUpperCase();
-  if(!id)return;
+  const id=String(raw==null?'':raw).trim().toUpperCase();if(!id)return;
   const ck=_unpKey(id);
-  if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');haptic&&haptic('error');return;}
-  const f=auWhereIs(ck);
+  if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');try{haptic('error');}catch(e){}return;}
+  const f=bFindVisible(ck);
   let entry;
   if(!f){
-    entry={id,status:'untracked',where:null};
-    showToast('🟡 '+id+' — Bundle Tracker mein hai hi nahi','w');
-    haptic&&haptic('error');
+    const ex=_aud&&_aud.extra[ck];
+    entry={id,status:'untracked',where:null,note:ex?('Audit mein mili: '+audSKLabel(ex.sk)):''};
+    showToast('🟡 '+id+' — Bundle Tracker mein hai hi nahi','w');try{haptic('error');}catch(e){}
   }else{
-    const where=auSlotLabel(f.cat?{cat:f.cat}:{md:f.md,sd:f.sd,col:f.col});
-    entry={id:f.id,status:'found',where};
-    showToast('✅ '+f.id+' → '+where);
-    haptic&&haptic('ok');
+    const st=_aud?audFileSt(f,ck):'';
+    entry={id:f.id,status:'found',where:bLoc(f),ast:st};
+    showToast('✅ '+f.id+' → '+bLoc(f));try{haptic('ok');}catch(e){}
   }
   _auAnyLog=_auAnyLog.filter(x=>_unpKey(x.id)!==ck);
   _auAnyLog.unshift(entry);
@@ -6884,22 +7193,22 @@ function auAnyCheck(raw){
   auAnyRender();
 }
 function auAnyRender(){
-  const el=document.getElementById('au-any-result');
-  if(!el)return;
+  const el=document.getElementById('au-any-result');if(!el)return;
   if(!_auAnyLog.length){
-    el.innerHTML='<div style="font-size:11.5px;color:var(--mu);line-height:1.5;padding:2px">Kisi bhi file ka number daalo — batayega ki wo almari mein <b>kahan</b> honi chahiye.</div>';
+    el.innerHTML='<div style="font-size:11.5px;color:var(--mu);line-height:1.5;padding:2px">Kisi bhi file ka number daalo — batayega ki wo almari mein <b>kahan</b> honi chahiye'+(_aud?' aur audit mein verify hui ya nahi':'')+'.</div>';
     return;
   }
   let h='';
   _auAnyLog.forEach(x=>{
+    const tg=ftagFor(x.id);const tgh=tg?' <span class="ftag">🏷 '+esc(ftagLabel(tg))+'</span>':'';
     if(x.status==='found'){
       h+='<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:3px solid #16a34a;border-radius:8px;padding:8px 11px;margin-bottom:5px">'
-        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(x.id)+'</div>'
-        +'<div style="font-size:11.5px;color:#15803d;font-weight:600;margin-top:2px">📍 '+esc(x.where)+'</div></div>';
+        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(x.id)+tgh+'</div>'
+        +'<div style="font-size:11.5px;color:#15803d;font-weight:600;margin-top:2px">📍 '+esc(x.where)+(x.ast?' · <span style="color:var(--navy)">'+esc(AUD_ST_LBL[x.ast]||'')+'</span>':'')+'</div></div>';
     }else{
       h+='<div style="background:#fffbeb;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:8px;padding:8px 11px;margin-bottom:5px">'
-        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(x.id)+'</div>'
-        +'<div style="font-size:11.5px;color:#92400e;font-weight:600;margin-top:2px">🟡 Tracker mein hai hi nahi</div></div>';
+        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(x.id)+tgh+'</div>'
+        +'<div style="font-size:11.5px;color:#92400e;font-weight:600;margin-top:2px">🟡 Tracker mein hai hi nahi'+(x.note?' · '+esc(x.note):'')+'</div></div>';
     }
   });
   h+='<button class="btn neutral" onclick="auAnyClear()" style="margin-top:4px;font-size:11.5px;min-height:32px">✕ List saaf karo</button>';
@@ -6907,64 +7216,552 @@ function auAnyRender(){
 }
 function auAnyClear(){_auAnyLog=[];auAnyRender();}
 
-// ═══ OVERALL TALLY — saare slots ka jama hisaab ═══
-// Har slot ka apna result to slot ke andar dikhta hai; ye upar saare slots ka
-// TOTAL dikhata hai taaki poore audit ki tasveer ek nazar mein aa jaye.
-let _auTally={};   // slotKey -> {ok,wrong,untracked,missing,label}
-function auSlotKeyOf(s){return s?(s.cat?('cat:'+s.cat):(s.md+'|'+(s.sd==null?'':s.sd)+'|'+s.col)):'';}
-function auUpdateTally(){
-  if(!_auSlot)return;
-  const {okList,wrong,untracked,missing}=auCompute();
-  _auTally[auSlotKeyOf(_auSlot)]={ok:okList.length,wrong:wrong.length,untracked:untracked.length,missing:missing.length,label:auSlotLabel(_auSlot)};
-  auRenderOverall();
+// ── Render ──
+let _audRefT=null;
+function audRefreshSoon(){
+  clearTimeout(_audRefT);
+  _audRefT=setTimeout(()=>{
+    try{const v=document.getElementById('bview-audit');if(v&&v.classList.contains('on'))audRenderAll();}catch(e){}
+  },400);
 }
-function auRenderOverall(){
-  const el=document.getElementById('au-overall');
-  if(!el)return;
-  const keys=Object.keys(_auTally);
-  if(!keys.length){el.innerHTML='';return;}
-  let ok=0,wrong=0,unt=0,miss=0;
-  keys.forEach(k=>{const t=_auTally[k];ok+=t.ok;wrong+=t.wrong;unt+=t.untracked;miss+=t.missing;});
-  const tot=ok+wrong+unt+miss;
-  let h='<div style="background:var(--sur);border:1.5px solid var(--bdr);border-radius:12px;padding:11px 12px">'
-   +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">'
-   +'<span style="font-size:10.5px;font-weight:800;color:var(--mu);letter-spacing:.5px;text-transform:uppercase">📊 Poore Audit Ka Hisaab</span>'
-   +'<span style="font-size:10.5px;color:var(--mu);font-weight:600">'+keys.length+' slot check kiye</span></div>'
-   +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'
-   +'<div style="background:#e8f5e9;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#166534">'+ok+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">SAHI</div></div>'
-   +'<div style="background:#fee2e2;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#b91c1c">'+wrong+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">GALAT SLOT</div></div>'
-   +'<div style="background:#fef3c7;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#92400e">'+unt+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">UNTRACKED</div></div>'
-   +'<div style="background:#f3e8ff;border-radius:9px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:800;color:#7c3aed">'+miss+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">NAHI MILI</div></div>'
-   +'</div>';
-  if(tot){
-    const pct=Math.round(100*ok/tot);
-    h+='<div style="height:6px;background:#eef2f9;border-radius:4px;overflow:hidden;margin-top:9px"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#16a34a,#22c55e)"></div></div>';
+async function audRenderAll(){
+  if(!_audLoaded)await audLoad();
+  try{_audPass=_aud?audCollect():null;}catch(e){_audPass=null;}
+  try{audRenderHead();}catch(e){console.error('audRenderHead',e);}
+  try{audRenderBody();}catch(e){console.error('audRenderBody',e);}
+  _audPass=null;
+  try{auAnyRender();}catch(e){}
+  try{audCisRenderInfo();}catch(e){}
+}
+function audRenderHead(){
+  const el=document.getElementById('aud-head');if(!el)return;
+  if(!_audLoaded){
+    el.innerHTML='<div class="aud-card" style="border-color:#fecaca;background:#fef2f2"><b style="color:#b91c1c">❌ Phone se audit padh nahi paaye</b><div style="font-size:11.5px;color:var(--mu);margin:4px 0 8px">'+esc(_audLoadErr)+'</div><button class="btn neutral" onclick="audLoad(true).then(audRenderAll)" style="margin-top:0">🔄 Dobara try karo</button></div>';
+    return;
   }
-  h+='<div style="display:flex;gap:7px;margin-top:9px">'
-   +'<button class="btn success" onclick="auTallyDownload()" style="flex:1;margin-top:0;font-size:11.5px;min-height:34px">📊 Poori Report</button>'
-   +'<button class="btn neutral" onclick="auTallyReset()" style="margin-top:0;font-size:11.5px;min-height:34px">↺ Naya Audit</button></div></div>';
+  if(!_aud){
+    el.innerHTML='<div class="aud-card"><div style="font-size:14px;font-weight:800;color:var(--navy)">Audit abhi shuru nahi hua</div>'
+      +'<div style="font-size:11.5px;color:var(--mu);line-height:1.55;margin:5px 0 10px">Shuru karte hi aaj ki date audit date ban jayegi. Phir slot-slot jaakar files scan/type karo — jo mil gayi wo <b style="color:#15803d">hari</b>, jo slot poora ho gaya wo <b style="color:#15803d">hara</b>. Kaam kai din mein bhi kar sakte ho — sab phone mein save rehta hai.</div>'
+      +'<button class="btn success" onclick="audStart()" style="margin-top:0">🟢 Audit Shuru Karo</button></div>';
+    return;
+  }
+  const sd=fmtD(_localISO(new Date(_aud.startAt)));
+  const days=Math.floor((Date.now()-_aud.startAt)/86400000);
+  if(_aud.endAt){
+    const S=_aud.snap||{};const T=S.T||{n:0,ok:0,miss:0,neu:0,pend:0};
+    el.innerHTML='<div class="aud-card" style="border-color:#86efac;background:#f0fdf4">'
+      +'<div style="font-size:14px;font-weight:800;color:#15803d">✅ Audit poora — '+esc(sd)+' se '+esc(fmtD(_localISO(new Date(_aud.endAt))))+'</div>'
+      +_audCounts(T)
+      +(S.cis&&S.cis.sum?'<div style="font-size:11.5px;color:var(--navy);margin-top:6px">📋 CIS: '+S.cis.sum.total+' case · verified '+S.cis.sum.ok+' · trace karne ko '+S.cis.sum.trace+'</div>':'')
+      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px">'
+      +'<button class="btn success" onclick="audDownload()" style="margin-top:0;font-size:12px">📊 Excel</button>'
+      +'<button class="btn neutral" onclick="audResume()" style="margin-top:0;font-size:12px">↩️ Wapas Chalu</button>'
+      +'<button class="btn neutral" onclick="audStart()" style="margin-top:0;font-size:12px">🟢 Naya Audit</button></div></div>';
+    return;
+  }
+  const {slots,T}=audCollect();
+  let sd2=0,stot=0;slots.forEach(s=>{if(!s.n&&!_aud.closed[s.sk])return;stot++;if(audSlotState(s)==='done')sd2++;});
+  const pct=T.n?Math.round(100*T.ok/T.n):0;
+  el.innerHTML='<div class="aud-card" style="border-color:#93c5fd">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:14px;font-weight:800;color:var(--navy)">🟢 Audit chal raha hai</div>'
+    +'<div style="font-size:11px;font-weight:700;color:var(--blue)">📅 '+esc(sd)+(days?' · '+days+' din':' · aaj')+'</div></div>'
+    +'<div style="height:8px;background:#eef2f9;border-radius:5px;overflow:hidden;margin:9px 0 4px"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#16a34a,#22c55e)"></div></div>'
+    +'<div style="font-size:11.5px;color:var(--mu)"><b style="color:#15803d">'+T.ok+'</b> / '+T.n+' files verify ('+pct+'%) · slot poore <b style="color:#15803d">'+sd2+'</b> / '+stot+'</div>'
+    +_audCounts(T)
+    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px">'
+    +'<button class="btn success" onclick="audDownload()" style="margin-top:0;font-size:12px">📊 Excel</button>'
+    +'<button class="btn primary" onclick="audComplete()" style="margin-top:0;font-size:12px">✅ Poora Karo</button>'
+    +'<button class="btn neutral" onclick="audReset()" style="margin-top:0;font-size:12px">🔐 Reset</button></div></div>';
+}
+function _audCounts(T){
+  const c=(n,l,bg,fg)=>'<div style="background:'+bg+';border-radius:9px;padding:7px 4px;text-align:center"><div style="font-size:17px;font-weight:800;color:'+fg+'">'+n+'</div><div style="font-size:8.5px;font-weight:700;color:var(--mu)">'+l+'</div></div>';
+  return '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px">'
+    +c(T.ok,'VERIFIED','#dcfce7','#166534')+c(T.pend,'BAAKI','#f1f5f9','#334155')+c(T.miss,'NAHI MILI','#fee2e2','#b91c1c')+c(T.neu,'NAYI','#dbeafe','#1d4ed8')+'</div>';
+}
+function audRenderBody(){
+  const wrap=document.getElementById('aud-slotwrap'),gridEl=document.getElementById('aud-grid'),panel=document.getElementById('aud-panel');
+  if(!wrap||!gridEl||!panel)return;
+  if(!audRunning()){wrap.style.display='none';return;}
+  wrap.style.display='';
+  if(_audSlot){gridEl.style.display='none';panel.style.display='';audRenderPanel();}
+  else{panel.style.display='none';gridEl.style.display='';audRenderGrid();}
+}
+function audSetFilter(f){_audFilter=f;audRenderGrid();}
+function audRenderGrid(){
+  const el=document.getElementById('aud-grid');if(!el)return;
+  const {slots}=audCollect();
+  const keys=[...slots.keys()].filter(sk=>{const s=slots.get(sk);return s.n||_aud.closed[sk];}).sort(_audSKCmp);
+  const show=sk=>{const st=audSlotState(slots.get(sk));return _audFilter==='all'||(_audFilter==='done'?st==='done':st!=='done');};
+  const fb=(k,l)=>'<button class="aud-fb'+(_audFilter===k?' on':'')+'" onclick="audSetFilter(\''+k+'\')">'+l+'</button>';
+  let h='<div style="display:flex;gap:6px;margin-bottom:8px">'+fb('all','Sab')+fb('left','Baaki slot')+fb('done','Poore')+'</div>'
+    +'<div class="aud-legend"><span class="audc a-todo">Shuru nahi</span><span class="audc a-part">Adhoora</span><span class="audc a-done">Poora</span><span class="audc a-miss">Nahi mili</span><span style="font-size:10px">🆕 = baad mein nayi file</span></div>';
+  if(!keys.length){el.innerHTML=h+'<div class="bempty">Bundle mein abhi koi file nahi.</div>';return;}
+  const chip=(sk,lbl)=>{
+    const s=slots.get(sk),st=audSlotState(s);
+    return '<button class="audc a-'+st+'" onclick="audOpenSlot(this.dataset.sk)" data-sk="'+esc(sk)+'">'
+      +'<b>'+esc(lbl)+'</b> <small>'+s.ok+'/'+s.n+'</small>'+(s.neu?' <span class="aud-new">🆕'+s.neu+'</span>':'')+(s.miss?' <span class="aud-mc">✗'+s.miss+'</span>':'')+'</button>';
+  };
+  const cats=keys.filter(k=>k.startsWith('C|')&&show(k));
+  if(cats.length){
+    h+='<div class="aud-row"><div class="aud-rl">📂</div><div class="aud-rc">'+cats.map(k=>chip(k,audSKShort(k))).join('')+'</div></div>';
+  }
+  const byD={};keys.filter(k=>k.startsWith('D|')).forEach(k=>{const d=k.split('|')[1];(byD[d]=byD[d]||[]).push(k);});
+  let any=cats.length>0;
+  Object.keys(byD).map(Number).sort((a,b)=>a-b).forEach(d=>{
+    const ks=byD[d].filter(show);if(!ks.length)return;any=true;
+    const all=byD[d].map(k=>slots.get(k));const allDone=all.every(s=>audSlotState(s)==='done');
+    h+='<div class="aud-row"><div class="aud-rl" style="color:'+(allDone?'#15803d':'var(--navy)')+'">'+d+(allDone?'✓':'')+'</div><div class="aud-rc">'+ks.map(k=>chip(k,dispCol(k.split('|')[2]))).join('')+'</div></div>';
+  });
+  if(!any)h+='<div class="bempty">'+(_audFilter==='done'?'Abhi koi slot poora nahi hua.':'🎉 Saare slot poore!')+'</div>';
   el.innerHTML=h;
 }
-function auTallyReset(){
-  if(!confirm('Poore audit ka hisaab reset karein?\n\nAbhi tak jo slots check kiye hain unka jama-hisaab mit jayega.\n(Bundle ka data kuch nahi badlega.)'))return;
-  _auTally={};auRenderOverall();showToast('↺ Audit hisaab reset');
+function audRenderPanel(){
+  const sk=_audSlot;
+  const {slots}=audCollect();
+  const s=slots.get(sk)||{sk,n:0,ok:0,miss:0,neu:0,pend:0,files:[]};
+  const st=audSlotState(s);
+  const closed=_aud.closed[sk];
+  const hd=document.getElementById('aud-ph');
+  if(hd){
+    hd.className='aud-ph a-'+st;
+    hd.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+      +'<div><div style="font-size:15px;font-weight:800">📍 '+esc(audSKLabel(sk))+'</div>'
+      +'<div style="font-size:11.5px;margin-top:2px">'+s.ok+' / '+s.n+' verify'+(closed?' · 🔒 band '+esc(fmtD(_localISO(new Date(closed)))):'')+(st==='done'?' · ✅ Slot poora':'')+'</div></div>'
+      +'<button class="btn neutral" onclick="audBackToGrid()" style="margin-top:0;width:auto;padding:0 12px;min-height:34px;font-size:12px;flex:0 0 auto">‹ Saare slot</button></div>'
+      +_audCounts({ok:s.ok,pend:s.pend,miss:s.miss,neu:s.neu});
+  }
+  const body=document.getElementById('aud-pbody');if(!body)return;
+  const order={pend:0,new:1,miss:2,ok:3};
+  const files=s.files.slice().sort((a,b)=>order[a.st]-order[b.st]||String(a.f.id).localeCompare(String(b.f.id)));
+  let h='';
+  if(!files.length)h+='<div class="bempty">Is slot mein tracker ke hisaab se koi file nahi.</div>';
+  else{
+    h+='<div style="font-size:11px;color:var(--mu);margin:2px 0 6px">File par tap = verify / verify hatao</div><div class="aud-files">';
+    files.slice(0,_audShowN).forEach(x=>{
+      const f=x.f,nm=bName(f.id),tg=ftagFor(f.id);
+      const sub=(!f.cat&&f.sd!=null)?'<span class="aud-sub">Date '+f.md+' ki</span>':(f.cat&&f.md>0?'<span class="aud-sub">Date '+f.md+'</span>':'');
+      h+='<div class="audf s-'+x.st+'" data-id="'+esc(f.id)+'" onclick="audTapFile(_decId(this.dataset.id))">'
+        +'<div class="audf-i">'+({ok:'✅',miss:'🔴',new:'🆕',pend:'⬜'}[x.st])+'</div>'
+        +'<div style="min-width:0;flex:1"><div class="audf-id">'+esc(f.id)+' '+sub+(f.st==='missing'?' <span class="mbadge">⚠ MISSING</span>':'')+(tg?' <span class="ftag">🏷 '+esc(ftagLabel(tg))+'</span>':'')+'</div>'
+        +(nm?'<div class="audf-nm">'+esc(nm)+'</div>':'')+'</div></div>';
+    });
+    h+='</div>';
+    if(files.length>_audShowN)h+='<button class="btn neutral" onclick="_audShowN+=300;audRenderPanel()" style="font-size:12px">…aur '+(files.length-_audShowN)+' dikhao</button>';
+  }
+  // Is slot mein mili par yahan ki nahi
+  const ex=Object.entries(_aud.extra).filter(([,e])=>e.sk===sk);
+  if(ex.length){
+    h+='<div style="font-size:11.5px;font-weight:800;color:#b45309;margin:14px 0 6px">⚠️ IS SLOT MEIN MILI — PAR YAHAN KI NAHI ('+ex.length+')</div>';
+    ex.forEach(([ck,e])=>{
+      const cur=bFindVisible(ck);
+      const fixed=e.type==='wrong'&&cur&&audSK(cur)===sk;
+      const tg=ftagFor(e.id);
+      h+='<div class="aud-ex '+(e.type==='wrong'?'x-w':'x-u')+'">'
+        +'<div style="font-size:13px;font-weight:700;color:var(--navy)">'+esc(e.id)+(tg?' <span class="ftag">🏷 '+esc(ftagLabel(tg))+'</span>':'')+'</div>'
+        +(bName(e.id)?'<div style="font-size:11.5px;color:var(--mu)">👤 '+esc(bName(e.id))+'</div>':'')
+        +'<div style="font-size:11.5px;font-weight:600;margin-top:2px">'+(e.type==='wrong'
+            ?(fixed?'✔ Tracker mein ab yahi jagah — dobara scan karke verify karo':cur?'🔴 Galat slot — tracker mein: '+esc(bLoc(cur)):'🔴 Galat slot — ab tracker mein bhi nahi')
+            :'🟡 Tracker mein nahi')+'</div>'
+        +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
+        +(cur&&!fixed?'<button class="smb" data-id="'+esc(cur.id)+'" onclick="bOpenMove(_decId(this.dataset.id))" style="background:rgba(8,145,178,.1);color:var(--teal);border:1px solid rgba(8,145,178,.25)">⇄ Move</button>':'')
+        +'<button class="smb" data-id="'+esc(e.id)+'" onclick="ftagOpen(_decId(this.dataset.id))" style="background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff">🏷 Tag</button>'
+        +'<button class="smb" data-id="'+esc(e.id)+'" onclick="openTimeline(_decId(this.dataset.id))" style="background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr)">🕘 Kahani</button>'
+        +'<button class="smb" data-ck="'+esc(ck)+'" onclick="audDropExtra(this.dataset.ck)" style="background:#fff;color:var(--mu);border:1px solid var(--bdr)">✕ Hatao</button>'
+        +'</div></div>';
+    });
+  }
+  // Neeche ke button
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px">'
+    +(closed?'<button class="btn neutral" onclick="audReopenSlot()" style="margin-top:0;font-size:12px">🔓 Slot wapas kholo</button>'
+            :'<button class="btn primary" onclick="audCloseSlot()" style="margin-top:0;font-size:12px">🔒 Slot Band Karo</button>')
+    +'<button class="btn neutral" onclick="audSlotDownload()" style="margin-top:0;font-size:12px">📊 Slot Excel</button>'
+    +'</div>'
+    +(s.miss?'<button class="btn" onclick="audMarkMissing()" style="font-size:12px;background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff">🔴 Nahi mili par Missing nishaan (bundle mein)</button>':'')
+    +'<div style="font-size:10.5px;color:var(--mu);margin-top:8px;line-height:1.5">"Slot band" = jo ab tak nahi mili wo NAHI MILI. Baad mein mil jaye to scan kar do. Is slot mein nayi file rakhi gayi to slot apne aap phir adhoora ho jayega.</div>';
+  body.innerHTML=h;
 }
-function auTallyDownload(){
-  const keys=Object.keys(_auTally);
-  if(!keys.length){showToast('⚠️ Abhi koi slot check nahi hua','w');return;}
-  const rows=[['Sr','Slot','Sahi','Galat Slot','Untracked','Nahi Mili','Total']];
-  let n=0,a=0,b=0,c2=0,d=0;
-  keys.forEach(k=>{const t=_auTally[k];a+=t.ok;b+=t.wrong;c2+=t.untracked;d+=t.missing;
-    rows.push([++n,t.label,t.ok,t.wrong,t.untracked,t.missing,t.ok+t.wrong+t.untracked+t.missing]);});
-  rows.push(['','TOTAL',a,b,c2,d,a+b+c2+d]);
+
+// ── Report (Excel ke liye — poora karne par isi ka snapshot save hota hai) ──
+async function audBuildReport(endAt){
+  const {slots,T}=audCollect();
+  const files=[];
+  slots.forEach(s=>s.files.forEach(x=>{
+    const v=_aud.ver[x.ck];
+    files.push({id:x.f.id,pn:bName(x.f.id)||'',slot:audSKLabel(s.sk),loc:bLoc(x.f),st:x.st,
+      vat:(x.st==='ok'&&v)?(+v.at||0):0,by:(x.st==='ok'&&v)?(v.by||''):'',placed:+x.f.at||0,
+      tag:ftagLabel(ftagFor(x.f.id)),bmiss:x.f.st==='missing'?1:0});
+  }));
+  const extras=Object.keys(_aud.extra).map(ck=>{const e=_aud.extra[ck];const cur=bFindVisible(ck);
+    return {id:e.id,type:e.type,slot:audSKLabel(e.sk),belongs:cur?bLoc(cur):'',at:+e.at||0,pn:bName(e.id)||'',tag:ftagLabel(ftagFor(e.id))};});
+  const sl=[];[...slots.keys()].sort(_audSKCmp).forEach(sk=>{const s=slots.get(sk);if(!s.n&&!_aud.closed[sk])return;
+    sl.push({slot:audSKLabel(sk),n:s.n,ok:s.ok,miss:s.miss,pend:s.pend,neu:s.neu,state:audSlotState(s),closed:+_aud.closed[sk]||0});});
+  let cis=null;
+  try{const C=await audCisAnalyze();if(C)cis={fname:C.fname,at:C.at,sum:C.sum,rows:C.rows};}catch(e){console.warn('audBuildReport cis:',e);}
+  return {at:Date.now(),startAt:_aud.startAt,endAt:endAt||null,T,files,extras,slots:sl,cis};
+}
+const AUD_XST={ok:'VERIFIED',miss:'NAHI MILI',new:'NAYI (audit ke baad rakhi) — verify baaki',pend:'BAAKI — check nahi hui'};
+const AUD_XBY={scan:'Scan',type:'Type',tap:'Tap'};
+function _audDT(ms){if(!ms)return '';const d=new Date(ms);return fmtD(_localISO(d))+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+async function audDownload(){
+  if(typeof XLSX==='undefined'){showToast('❌ Excel library load nahi hui — net on karke page reload karo','d');return;}
+  if(!_aud){showToast('⚠️ Koi audit nahi','w');return;}
+  let R;
+  try{R=(_aud.endAt&&_aud.snap)?_aud.snap:await audBuildReport(null);}
+  catch(e){showToast('❌ Report nahi ban payi: '+(e&&e.message||e),'d');return;}
   try{
-    const ws=XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols']=[{wch:5},{wch:26},{wch:8},{wch:12},{wch:11},{wch:11},{wch:8}];
     const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,ws,'Audit Summary');
-    XLSX.writeFile(wb,'Bundle_Audit_Summary_'+_localISO(new Date())+'.xlsx');
-    showToast('✅ Poori report download ho gayi');
+    const add=(name,aoa,w)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);if(w)ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name);};
+    const T=R.T||{};const C=R.cis;
+    const sum=[['BUNDLE AUDIT — Court No.15'],[],
+      ['Audit date (shuru)',_audDT(R.startAt)],['Poora',R.endAt?_audDT(R.endAt):'Abhi chal raha hai'],['Report bani',_audDT(R.at)],[],
+      ['Bundle mein files (abhi)',T.n],['Verified',T.ok],['Nahi mili',T.miss],['Baaki — check nahi hui',T.pend],['Nayi (audit ke baad rakhi) — verify baaki',T.neu],
+      ['Galat slot mein mili',(R.extras||[]).filter(e=>e.type==='wrong').length],['Almari mein mili par tracker mein nahi',(R.extras||[]).filter(e=>e.type==='untracked').length],
+      ['Slot kul',(R.slots||[]).length],['Slot poore',(R.slots||[]).filter(s=>s.state==='done').length]];
+    if(C&&C.sum){
+      sum.push([],['CIS ALL PENDENCY',C.fname||''],['CIS list kab ki',_audDT(C.at)],['Kul case',C.sum.total]);
+      AUD_CIS_CATS.forEach(k=>sum.push([AUD_CIS_LBL[k],C.sum[k]||0]));
+      sum.push(['TRACE KARNE KO (verify nahi + tag nahi)',C.sum.trace]);
+    }else sum.push([],['CIS list','Upload nahi hui']);
+    add('Summary',sum,[44,26]);
+    const cisKeys=new Set();if(C&&C.rows)C.rows.forEach(r=>(r.keys||[]).forEach(k=>cisKeys.add(k)));
+    const fh=['Sr','Case No','Party (CFM)','Status','Slot (physical)','Bundle jagah','Verify kab','Kaise','Bundle mein rakhi','Tag','CIS list mein','Bundle Missing nishaan'];
+    const frow=(r,i)=>[i+1,r.id,r.pn,AUD_XST[r.st]||r.st,r.slot,r.loc,_audDT(r.vat),AUD_XBY[r.by]||r.by||'',_audDT(r.placed),r.tag,C?(cisKeys.has(_unpKey(r.id))?'Haan':'Nahi'):'',r.bmiss?'Haan':''];
+    const fw=[5,22,26,30,20,24,17,7,17,14,10,10];
+    // Combined: bundle files + mili par tracker mein nahi + CIS ke wo case jo bundle mein nahi
+    const comb=[['Sr','Kahan se','Case No','Party','Status','Slot / Jagah','Detail','Tag']];let n=0;
+    (R.files||[]).forEach(r=>comb.push([++n,'Bundle',r.id,r.pn,AUD_XST[r.st]||r.st,r.slot,r.st==='ok'?('Verify: '+_audDT(r.vat)):'',r.tag]));
+    (R.extras||[]).filter(e=>e.type==='untracked').forEach(e=>comb.push([++n,'Almari (tracker mein nahi)',e.id,e.pn,'MILI — TRACKER MEIN NAHI',e.slot,_audDT(e.at),e.tag]));
+    if(C&&C.rows)C.rows.filter(r=>r.cat!=='ok'&&r.cat!=='bundle').forEach(r=>comb.push([++n,'CIS',r.short,r.pn,AUD_CIS_LBL[r.cat]||r.cat,r.where,r.sec,r.tag]));
+    add('Sab (Combined)',comb,[5,22,22,28,30,26,26,14]);
+    const part=st=>[fh,...(R.files||[]).filter(r=>r.st===st).map(frow)];
+    add('Verified',part('ok'),fw);
+    add('Nahi Mili',part('miss'),fw);
+    add('Baaki (check nahi)',part('pend'),fw);
+    add('Nayi (audit ke baad)',part('new'),fw);
+    add('Galat Slot + Untracked',[['Sr','Case No','Party','Kya hua','Kahan mili','Tracker ke hisaab se jagah','Kab','Tag'],
+      ...(R.extras||[]).map((e,i)=>[i+1,e.id,e.pn,e.type==='wrong'?'GALAT SLOT':'TRACKER MEIN NAHI',e.slot,e.belongs,_audDT(e.at),e.tag])],[5,22,26,18,20,24,17,14]);
+    add('Slot-wise',[['Sr','Slot','Kul','Verified','Nahi mili','Baaki','Nayi','Haalat','Band kab'],
+      ...(R.slots||[]).map((s,i)=>[i+1,s.slot,s.n,s.ok,s.miss,s.pend,s.neu,{done:'POORA',part:'ADHOORA',miss:'NAHI MILI',todo:'SHURU NAHI'}[s.state]||s.state,_audDT(s.closed)])],[5,24,6,9,9,7,7,12,17]);
+    if(C&&C.rows){
+      const ch=['CIS Sr','CIS Case No','Case No (short)','Party (CIS)','Party (CFM)','Section','Status','Kahan / Detail','Tag'];
+      const crow=r=>[r.sr,r.cn,r.short,r.pn,r.pnh||'',r.sec,AUD_CIS_LBL[r.cat]||r.cat,r.where,r.tag];
+      const cw=[7,34,20,30,24,22,30,34,14];
+      add('CIS Sab',[ch,...C.rows.map(crow)],cw);
+      add('CIS Trace Karo',[ch,...C.rows.filter(r=>AUD_CIS_TRACE.includes(r.cat)).map(crow)],cw);
+    }
+    const tags=Object.values(_ftags||{});
+    add('Tag wali files',[['Sr','Case No','Tag','Note','Kab lagaya','Bundle mein'],...tags.map((t,i)=>{const b=bFindVisible(_unpKey(t.id));return [i+1,t.id,t.tag,t.note||'',_audDT(t.at),b?bLoc(b):'Nahi'];})],[5,22,14,26,17,24]);
+    XLSX.writeFile(wb,'Bundle_Audit_'+_localISO(new Date(R.startAt))+(R.endAt?'_poora':'_'+_localISO(new Date()))+'.xlsx');
+    showToast('✅ Audit report download ho gayi');
+  }catch(e){console.error('audDownload:',e);showToast('❌ Excel banane mein dikkat: '+(e&&e.message||e),'d');}
+}
+function audSlotDownload(){
+  if(typeof XLSX==='undefined'){showToast('❌ Excel library load nahi hui','d');return;}
+  if(!audRunning()||!_audSlot)return;
+  const sk=_audSlot,s=audCollect().slots.get(sk);
+  const rows=[['Sr','Slot','Status','Case No','Party','Verify kab','Kaise','Tag']];let n=0;
+  if(s)s.files.forEach(x=>{const v=_aud.ver[x.ck];rows.push([++n,audSKLabel(sk),AUD_XST[x.st],x.f.id,bName(x.f.id)||'',x.st==='ok'&&v?_audDT(v.at):'',x.st==='ok'&&v?(AUD_XBY[v.by]||''):'',ftagLabel(ftagFor(x.f.id))]);});
+  Object.values(_aud.extra).filter(e=>e.sk===sk).forEach(e=>rows.push([++n,audSKLabel(sk),e.type==='wrong'?'GALAT SLOT (yahan mili)':'TRACKER MEIN NAHI (yahan mili)',e.id,bName(e.id)||'',_audDT(e.at),'',ftagLabel(ftagFor(e.id))]));
+  try{
+    const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[5,22,30,22,26,17,7,14].map(x=>({wch:x}));
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Slot');
+    XLSX.writeFile(wb,'Slot_Audit_'+audSKShort(sk).replace(/[^\w]+/g,'_')+'_'+_localISO(new Date())+'.xlsx');
+    showToast('✅ Slot report download ho gayi');
   }catch(e){showToast('❌ Excel banane mein dikkat: '+e.message,'d');}
+}
+
+// ═══ CIS ALL PENDENCY — audit ke saath milaan (sirf padhna; list sirf is phone par) ═══
+let _audCis=null;     // {at,fname,rows:[{sr,cn,pn,sec}]}  (+ memory mein _short/_keys)
+let _audCisFilter='trace',_audCisShowN=100,_audCisQ='',_audCisRes=null;
+const AUD_CIS_CATS=['ok','bundle','found','tag','sent','cfm','disp','none'];
+const AUD_CIS_LBL={ok:'✅ Verified (almari mein mili)',bundle:'📦 Bundle mein — verify baaki',found:'🟡 Almari mein mili — tracker mein nahi / galat jagah',tag:'🏷 Tag lagi',sent:'📤 Bheji hui — wapas nahi aayi',cfm:'📋 CFM mein hai — bundle mein nahi',disp:'🗂 CFM mein disposed',none:'❓ CFM / bundle mein kahin nahi'};
+const AUD_CIS_TRACE=['bundle','sent','cfm','disp','none'];
+function _audCisPrep(){
+  if(!_audCis||!Array.isArray(_audCis.rows))return;
+  for(const r of _audCis.rows){
+    if(r._keys)continue;
+    const s=cispShort(r.cn);r._short=s.short;r._keys=[...s.keys];
+    r._n=String(s.short).toLowerCase().replace(/[^a-z0-9]/g,'');r._t=_sgTok(s.short);r._p=String(r.pn||'').toLowerCase();
+  }
+}
+async function audCisLoad(){
+  if(_audCis)return _audCis;
+  try{const v=await idbGM(AUD_CIS_KEY);if(v&&Array.isArray(v.rows)){_audCis=v;_audCisPrep();}}catch(e){console.warn('audCisLoad:',e);}
+  return _audCis;
+}
+function _audCisCols(aoa){
+  const find=(r,re)=>r.findIndex(x=>re.test(x));
+  for(let i=0;i<Math.min(15,aoa.length);i++){
+    const r=(aoa[i]||[]).map(x=>String(x||'').toLowerCase().trim());
+    const cn=find(r,/case\s*no|case\s*number|वाद\s*सं|वाद\s*संख्या|केस\s*नं|मुकदमा\s*सं|^case$/);
+    if(cn>=0)return {start:i+1,sr:find(r,/^(sr|s\.?\s*no|sl|क्र)/),cn,
+      pn:find(r,/party|name|पक्ष|नाम|petitioner|accused|parties/),
+      sec:find(r,/^act|act\s*\/|section|धारा|अधिनियम|u\/s/)};
+  }
+  return {start:0,sr:0,cn:1,pn:2,sec:3};   // header nahi → Sr, Case No, Party, Section
+}
+async function _audCisSave(obj){
+  await idbSM(AUD_CIS_KEY,obj);
+  const back=await idbGM(AUD_CIS_KEY);
+  if(!back||!Array.isArray(back.rows)||back.rows.length!==obj.rows.length)throw new Error('save ke baad padhne par list nahi mili');
+  _audCis=obj;_audCisPrep();_audCisRes=null;
+}
+async function audCisUpload(){
+  const st=document.getElementById('audCisStatus'),fi=document.getElementById('audCisFile'),f=fi&&fi.files[0];
+  if(!f){st.textContent='⚠️ Pehle CIS ki Excel file chuno';st.className='smsg s-err';return;}
+  if(typeof XLSX==='undefined'){st.textContent='❌ Excel library load nahi hui — net on karke page reload karo';st.className='smsg s-err';return;}
+  if(f.size>25*1024*1024){st.textContent='❌ File bahut badi hai (25MB se zyada)';st.className='smsg s-err';return;}
+  if(_tabReadOnly){st.textContent='🔒 App doosre tab mein khula hai — yahan save nahi hoga';st.className='smsg s-err';return;}
+  st.textContent='⏳ File padh rahe hain…';st.className='smsg';
+  try{
+    const aoa=await _cisReadFile(f);
+    const col=_audCisCols(aoa);
+    const cell=(r,i)=>i>=0&&r[i]!=null?String(r[i]).replace(/\s+/g,' ').trim():'';
+    const rows=[];
+    for(let i=col.start;i<aoa.length;i++){
+      const r=aoa[i]||[];const cn=cell(r,col.cn);if(!cn)continue;
+      rows.push({sr:cell(r,col.sr),cn,pn:cell(r,col.pn),sec:cell(r,col.sec)});
+    }
+    if(!rows.length){st.textContent='❌ File mein ek bhi case nahi mila — columns: Sr | Case No | Party | Section';st.className='smsg s-err';return;}
+    await _audCisSave({at:Date.now(),fname:f.name,rows});
+    st.textContent='✅ '+rows.length.toLocaleString()+' case save ho gaye (sirf is phone par)';st.className='smsg s-ok';
+    fi.value='';
+    audCisRenderInfo();
+  }catch(e){console.error('audCisUpload:',e);st.textContent='❌ SAVE FAIL — list save nahi hui: '+(e&&e.message||e)+'. Purani list (agar thi) waisi hi hai.';st.className='smsg s-err';}
+}
+async function audCisFromFir(){
+  const st=document.getElementById('audCisStatus');
+  await cispLoad();
+  if(!_cisp||!_cisp.rows||!_cisp.rows.length){st.textContent='⚠️ FIR Khojo mein koi list upload nahi hai';st.className='smsg s-err';return;}
+  if(_tabReadOnly){st.textContent='🔒 App doosre tab mein khula hai — yahan save nahi hoga';st.className='smsg s-err';return;}
+  try{
+    const rows=_cisp.rows.map(r=>({sr:r.sr||'',cn:r.cn,pn:r.pn||'',sec:r.act||''}));
+    await _audCisSave({at:_cisp.at||Date.now(),fname:(_cisp.fname||'FIR Khojo list'),rows});
+    st.textContent='✅ FIR Khojo wali list li — '+rows.length.toLocaleString()+' case';st.className='smsg s-ok';
+    audCisRenderInfo();
+  }catch(e){st.textContent='❌ SAVE FAIL: '+(e&&e.message||e);st.className='smsg s-err';}
+}
+async function audCisClear(){
+  if(!confirm('Audit wali CIS list is phone se hatayein?\n\n(FIR Khojo wali list par koi asar nahi.)'))return;
+  try{await idbDM(AUD_CIS_KEY);_audCis=null;_audCisRes=null;audCisRenderInfo();showToast('🗑 CIS list hata di');}
+  catch(e){showToast('❌ Hata nahi paaye: '+(e&&e.message||e),'d');}
+}
+// CFM (active + archive) — har case ka sabse naya record (sirf padhna)
+let _audLatestCache=null,_audLatestAt=0,_audLatestSrc=null;
+async function _audCfmLatest(){
+  const all=await getAllDatesData();
+  if(_audLatestCache&&_audLatestSrc===all&&(Date.now()-_audLatestAt)<60000)return _audLatestCache;
+  const m=new Map();
+  const put=(k,arr)=>{
+    if(!Array.isArray(arr))return;
+    const d=String(k).split('_')[0],v=parseInt(String(k).split('_')[1],10)||0;
+    for(const r of arr){const ck=_unpKey(String(r.caseno||'').trim());if(ck==='|')continue;
+      const ex=m.get(ck);if(!ex||d>ex.d||(d===ex.d&&v>=ex.v))m.set(ck,{d,v,r});}
+  };
+  try{
+    const ark=(await idbAARK()).filter(k=>/^\d{4}-\d{2}-\d{2}_\d+$/.test(k)&&!all[k]);
+    const bulk=ark.length?await idbBulkGet(SAR,ark):{};
+    for(const k of ark)put(k,bulk[k]&&bulk[k].value);
+  }catch(e){console.warn('_audCfmLatest archive:',e);}
+  for(const k in all)put(k,all[k]);
+  _audLatestCache=m;_audLatestSrc=all;_audLatestAt=Date.now();
+  return m;
+}
+async function audCisAnalyze(){
+  await audCisLoad();
+  if(!_audCis)return null;
+  const latest=await _audCfmLatest();
+  const sum={total:_audCis.rows.length,trace:0};AUD_CIS_CATS.forEach(k=>sum[k]=0);
+  const rows=[];
+  for(const r of _audCis.rows){
+    const keys=r._keys||[];
+    let f=null,fk='';for(const k of keys){f=bFindVisible(k);if(f){fk=k;break;}}
+    const tg=ftagForKeys(keys);
+    let ex=null;if(_aud)for(const k of keys){if(_aud.extra[k]){ex=_aud.extra[k];break;}}
+    let cat,where='',sub='';
+    if(f){
+      const st=_aud?audFileSt(f,_unpKey(f.id)):'pend';
+      if(st==='ok'){cat='ok';where=bLoc(f);}
+      else{cat='bundle';sub=st;where=bLoc(f)+' · '+(AUD_ST_LBL[st]||'');}
+    }else if(ex){cat='found';where=audSKLabel(ex.sk)+(ex.type==='wrong'?' (galat slot)':' (tracker mein nahi)');}
+    else if(tg){cat='tag';where=ftagLabel(tg);}
+    else{
+      let L=null;for(const k of keys){const x=latest.get(k);if(x&&(!L||x.d>L.d||(x.d===L.d&&x.v>L.v)))L=x;}
+      if(!L){cat='none';where='CFM / bundle mein koi record nahi';}
+      else if(L.r._disposed){cat='disp';where='Disposed — '+fmtD(L.d);}
+      else if(L.r.sent==='Sent'&&L.r.received!=='Received'){cat='sent';where='Sent '+fmtD(L.r.sentdate||L.d)+' — wapas received nahi';}
+      else{cat='cfm';where='CFM aakhri: '+fmtD(L.d)+(L.r.received==='Received'?' (Received)':'')+(L.r.nextdate?' · agli '+fmtD(L.r.nextdate):'')+' — bundle mein nahi';}
+    }
+    sum[cat]++;if(AUD_CIS_TRACE.includes(cat))sum.trace++;
+    rows.push({sr:r.sr,cn:r.cn,short:r._short||r.cn,pn:r.pn,pnh:bName(r._short||r.cn)||'',sec:r.sec,cat,sub,where,tag:ftagLabel(tg),keys,bid:f?f.id:''});
+  }
+  return {fname:_audCis.fname,at:_audCis.at,sum,rows};
+}
+async function audCisRenderInfo(){
+  const el=document.getElementById('audCisInfo');if(!el)return;
+  await audCisLoad();
+  if(!_audCis){
+    el.innerHTML='<span style="color:#b45309;font-weight:700">⚠️ CIS list abhi nahi — neeche upload karo</span>';
+    const r=document.getElementById('audCisRes');if(r)r.innerHTML='';
+    return;
+  }
+  const days=Math.floor((Date.now()-_audCis.at)/86400000);
+  el.innerHTML='📋 <b>'+_audCis.rows.length.toLocaleString()+'</b> case · '+esc(_audCis.fname||'')+' · '+esc(fmtD(_localISO(new Date(_audCis.at))))
+    +(days?' <span style="color:var(--mu)">('+days+' din pehle)</span>':'')
+    +' <button class="smb" onclick="audCisClear()" style="background:#fff;color:var(--red);border:1px solid #fecaca;margin-left:4px">🗑</button>';
+}
+async function audCisRun(){
+  const res=document.getElementById('audCisRes');if(!res)return;
+  res.innerHTML='<div style="text-align:center;padding:16px;color:var(--mu);font-size:13px">🔍 Milaan ho raha hai…</div>';
+  try{
+    const C=await audCisAnalyze();
+    if(!C){res.innerHTML='<div class="bempty">Pehle CIS list upload karo.</div>';return;}
+    _audCisRes=C;_audCisShowN=100;
+    audCisRenderList();
+  }catch(e){console.error('audCisRun:',e);res.innerHTML='<div class="bempty">❌ Milaan mein dikkat: '+esc(e&&e.message||e)+'</div>';}
+}
+function audCisSetFilter(f){_audCisFilter=f;_audCisShowN=100;audCisRenderList();}
+function audCisSearch(v){_audCisQ=String(v||'').trim().toLowerCase();_audCisShowN=100;audCisRenderList();}
+function audCisRenderList(){
+  const res=document.getElementById('audCisRes');if(!res||!_audCisRes)return;
+  const C=_audCisRes,S=C.sum;
+  const fb=(k,l,n,c)=>'<button class="aud-cf'+(_audCisFilter===k?' on':'')+'" onclick="audCisSetFilter(\''+k+'\')" style="--c:'+c+'"><b>'+n+'</b><span>'+l+'</span></button>';
+  let h='<div class="aud-cfg">'
+    +fb('trace','Trace karo',S.trace,'#b91c1c')+fb('ok','Verified',S.ok,'#15803d')+fb('bundle','Bundle — baaki',S.bundle,'#0e7490')
+    +fb('found','Mili, tracker nahi',S.found,'#b45309')+fb('tag','Tag lagi',S.tag,'#7e22ce')+fb('sent','Bheji hui',S.sent,'#1d4ed8')
+    +fb('cfm','CFM, bundle nahi',S.cfm,'#9a3412')+fb('disp','Disposed',S.disp,'#6b7280')+fb('none','Kahin nahi',S.none,'#991b1b')
+    +fb('all','Sab',S.total,'#334155')+'</div>';
+  if(!audRunning()&&!(_aud&&_aud.endAt))h+='<div style="font-size:11px;color:#b45309;margin:6px 0">ℹ️ Audit shuru nahi hua — abhi "verified" kuch nahi gina jayega.</div>';
+  h+='<input type="text" placeholder="Is list mein dhoondo — case no / naam…" value="'+esc(_audCisQ)+'" oninput="clearTimeout(window._acqT);window._acqT=setTimeout(()=>audCisSearch(this.value),250)" style="margin:8px 0">';
+  let list=C.rows.filter(r=>_audCisFilter==='all'||(_audCisFilter==='trace'?AUD_CIS_TRACE.includes(r.cat):r.cat===_audCisFilter));
+  // Trace list: sabse zaroori pehle — kahin nahi → CFM mein (bundle nahi) → disposed → bheji hui → bundle mein (verify baaki)
+  if(_audCisFilter==='trace'){const pr={none:0,cfm:1,disp:2,sent:3,bundle:4};list=list.map((r,i)=>[r,i]).sort((a,b)=>(pr[a[0].cat]-pr[b[0].cat])||(a[1]-b[1])).map(x=>x[0]);}
+  if(_audCisQ){const q=_audCisQ,qn=q.replace(/[^a-z0-9]/g,'');list=list.filter(r=>(qn&&String(r.short).toLowerCase().replace(/[^a-z0-9]/g,'').includes(qn))||String(r.cn).toLowerCase().includes(q)||String(r.pn||'').toLowerCase().includes(q)||String(r.pnh||'').includes(_audCisQ));}
+  h+='<div style="font-size:11px;color:var(--mu);margin-bottom:6px">'+list.length.toLocaleString()+' case</div>';
+  const colr={ok:'#16a34a',bundle:'#0891b2',found:'#d97706',tag:'#9333ea',sent:'#2563eb',cfm:'#c2410c',disp:'#6b7280',none:'#dc2626'};
+  list.slice(0,_audCisShowN).forEach(r=>{
+    h+='<div class="aud-cr" style="border-left-color:'+(colr[r.cat]||'#94a3b8')+'">'
+      +'<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><div style="min-width:0">'
+      +'<div style="font-size:13.5px;font-weight:800;color:var(--navy)">'+(r.sr?'<span style="color:var(--mu);font-weight:600;font-size:11px">#'+esc(r.sr)+'</span> ':'')+esc(r.short)+(r.tag?' <span class="ftag">🏷 '+esc(r.tag)+'</span>':'')+'</div>'
+      +(r.short!==r.cn?'<div style="font-size:10.5px;color:var(--mu)">'+esc(r.cn)+'</div>':'')
+      +((r.pnh||r.pn)?'<div style="font-size:12px;color:var(--txt);margin-top:1px">👤 '+esc(r.pnh||r.pn)+'</div>':'')
+      +(r.sec?'<div style="font-size:11px;color:var(--mu)">'+esc(r.sec)+'</div>':'')
+      +'</div></div>'
+      +'<div style="font-size:11.5px;font-weight:600;color:'+(colr[r.cat]||'var(--navy)')+';margin-top:4px">'+esc(AUD_CIS_LBL[r.cat]||r.cat)+(r.where&&r.cat!=='tag'?' — <span style="color:var(--navy);font-weight:500">'+esc(r.where)+'</span>':'')+'</div>'
+      +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
+      +'<button class="smb" data-id="'+esc(r.bid||r.short)+'" data-k="'+esc((r.keys||[]).join(','))+'" onclick="ftagOpen(_decId(this.dataset.id),this.dataset.k)" style="background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff">🏷 '+(r.tag?'Tag badlo':'Remark / Tag')+'</button>'
+      +'<button class="smb" data-id="'+esc(r.bid||r.short)+'" onclick="openTimeline(_decId(this.dataset.id))" style="background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr)">🕘 Kahani</button>'
+      +'</div></div>';
+  });
+  if(list.length>_audCisShowN)h+='<button class="btn neutral" onclick="_audCisShowN+=100;audCisRenderList()" style="font-size:12px">…aur '+(list.length-_audCisShowN)+' dikhao</button>';
+  if(!list.length)h+='<div class="bempty">Is chhanni mein koi case nahi.</div>';
+  res.innerHTML=h;
+}
+
+// ═══ FILE TAG — FR, SF, Committal… (sirf phone par + backup mein; Firebase par nahi) ═══
+const FTAG_OPTS=['FR','SF','Committal','Jail','Old','Nakal','Stay','Spl Dir','Verification','173','Stool','Computer','Challan','WM','Others'];
+let _ftags={};          // {ck:{id,tag,note,at,keys:[...]}}
+let _ftagIdx=new Map(); // har key (alt bhi) → entry
+let _ftagN=0;
+function _ftagReindex(){
+  _ftagIdx=new Map();
+  for(const ck in _ftags){const t=_ftags[ck];if(!t)continue;_ftagIdx.set(ck,t);(t.keys||[]).forEach(k=>{if(!_ftagIdx.has(k))_ftagIdx.set(k,t);});}
+  _ftagN=_ftagIdx.size;
+}
+async function ftagLoad(){
+  try{const v=await idbGM(FTAG_KEY);if(v&&typeof v==='object')_ftags=v;}catch(e){console.warn('ftagLoad:',e);}
+  _ftagReindex();
+}
+function ftagFor(cn){
+  if(!_ftagN)return null;
+  const ck=_unpKey(String(cn==null?'':cn).trim());
+  return ck!=='|'?(_ftagIdx.get(ck)||null):null;
+}
+function ftagForKeys(keys){if(!_ftagN||!keys)return null;for(const k of keys){const t=_ftagIdx.get(k);if(t)return t;}return null;}
+function ftagLabel(t){if(!t)return '';return t.tag==='Others'?(t.note||'Others'):(t.tag+(t.note?' · '+t.note:''));}
+function ftagBadge(cn){const t=ftagFor(cn);return t?'<span class="ftag" title="Tag">🏷 '+esc(ftagLabel(t))+'</span>':'';}
+let _ftagCtx=null,_ftagSel='';
+function ftagOpen(id,keysCsv){
+  const cid=String(id||'').trim().toUpperCase();if(!cid)return;
+  const keys=String(keysCsv||'').split(',').filter(Boolean);
+  const ck=_unpKey(cid);if(ck!=='|'&&!keys.includes(ck))keys.unshift(ck);
+  const cur=ftagForKeys(keys);
+  _ftagCtx={id:cid,ck,keys,cur};_ftagSel=cur?cur.tag:'';
+  document.getElementById('ftgId').textContent=cid+(bName(cid)?' — '+bName(cid):'');
+  document.getElementById('ftgNote').value=cur?(cur.note||''):'';
+  document.getElementById('ftgDel').style.display=cur?'':'none';
+  ftagRenderOpts();
+  document.getElementById('ftagModal').classList.add('on');
+}
+function ftagRenderOpts(){
+  const el=document.getElementById('ftgOpts');if(!el)return;
+  el.innerHTML=FTAG_OPTS.map(o=>'<button class="ftg-o'+(_ftagSel===o?' on':'')+'" data-o="'+esc(o)+'" onclick="_ftagSel=this.dataset.o;ftagRenderOpts()">'+esc(o)+'</button>').join('');
+  const n=document.getElementById('ftgNote');if(n)n.placeholder=_ftagSel==='Others'?'Type karo — kya hai (zaroori)':'Note (optional)';
+}
+function ftagClose(){document.getElementById('ftagModal').classList.remove('on');_ftagCtx=null;}
+async function _ftagPersist(prev){
+  try{
+    await idbSM(FTAG_KEY,_ftags);
+    _ftagReindex();
+    return true;
+  }catch(e){
+    console.error('ftag save:',e);_ftags=prev;_ftagReindex();
+    showToast(/READONLY/.test(e&&e.message||'')?'🔒 App doosre tab mein khula hai — tag yahan save nahi hoga':'❌ TAG SAVE FAIL — tag nahi laga. Dobara karo.','d');
+    return false;
+  }
+}
+async function ftagSave(){
+  if(!_ftagCtx)return;
+  const note=document.getElementById('ftgNote').value.replace(/\s+/g,' ').trim();
+  if(!_ftagSel){showToast('⚠️ Pehle koi remark chuno','w');return;}
+  if(_ftagSel==='Others'&&!note){showToast('⚠️ Others ke liye type karo — kya hai','w');try{document.getElementById('ftgNote').focus();}catch(e){}return;}
+  const prev=JSON.parse(JSON.stringify(_ftags));
+  const c=_ftagCtx;
+  // purani entry (kisi bhi key par) hatao, nayi primary key par
+  if(c.cur)for(const k in _ftags){if(_ftags[k]===c.cur||(_ftags[k]&&_ftags[k].id===c.cur.id&&_ftags[k].at===c.cur.at))delete _ftags[k];}
+  _ftags[c.ck]={id:c.id,tag:_ftagSel,note:note.slice(0,80),at:Date.now(),keys:c.keys.filter(k=>k!==c.ck)};
+  if(!(await _ftagPersist(prev)))return;
+  showToast('🏷 Tag laga — '+c.id+': '+ftagLabel(_ftags[c.ck]));
+  ftagClose();ftagAfterChange();
+}
+async function ftagRemove(){
+  if(!_ftagCtx||!_ftagCtx.cur)return;
+  if(!confirm('"'+_ftagCtx.id+'" ka tag hatayein?'))return;
+  const prev=JSON.parse(JSON.stringify(_ftags));const cur=_ftagCtx.cur;
+  for(const k in _ftags){if(_ftags[k]&&_ftags[k].id===cur.id&&_ftags[k].at===cur.at)delete _ftags[k];}
+  if(!(await _ftagPersist(prev)))return;
+  showToast('🏷 Tag hata diya');ftagClose();ftagAfterChange();
+}
+function ftagAfterChange(){
+  try{if(_audCisRes)audCisRun();}catch(e){}
+  try{audRenderAll();}catch(e){}
+  try{bRenderSearch();}catch(e){}
+  try{if(bSlot)bRenderSlot();}catch(e){}
+  try{if(typeof cData!=="undefined"&&cData&&cData.length)drawTable(getFiltered());}catch(e){}
+}
+
+// ═══ AUDIT SUGGESTION — bundle (is slot pehle) + CIS + CFM ═══
+let _audSgB=null,_audSgBSrc=null;
+function _audSgItem(cn,pn,sec,lbl,sk){const c=String(cn||'').trim();return {cn:c,pn:pn||'',sec:sec||'',lbl,sk:sk||'',n:c.toLowerCase().replace(/[^a-z0-9]/g,''),t:_sgTok(c),p:String(pn||'').toLowerCase()};}
+function audSuggest(q,limit){
+  q=String(q||'').trim();if(!q)return [];
+  const ql=q.toLowerCase(),qn=ql.replace(/[^a-z0-9]/g,''),qt=_sgTok(q);if(!qn)return [];
+  const tokOk=(rt,t)=>rt.some(x=>x===t||x.startsWith(t)||(/^\d{2}$/.test(t)&&/^(19|20)\d{2}$/.test(x)&&x.endsWith(t)));
+  const score=r=>{if(r.n===qn)return 100;if(r.n.startsWith(qn))return 80;if(qt.length&&qt.every(t=>tokOk(r.t,t)))return 60;if(qn.length>=2&&r.n.includes(qn))return 40;if(ql.length>=2&&r.p&&r.p.includes(ql))return 30;return -1;};
+  const idx=_bIdx();
+  if(!_audSgB||_audSgBSrc!==idx){
+    _audSgB=[];for(const id in bFiles){const f=bFiles[id];if(!f||f.hidden)continue;const sk=audSK(f);_audSgB.push(_audSgItem(f.id,bName(f.id),'','',sk));}
+    _audSgBSrc=idx;
+  }
+  const out=[],seen=new Set();
+  const add=(r,b)=>{const s=score(r);if(s<0)return;const k=_unpKey(r.cn);if(seen.has(k))return;seen.add(k);out.push([s+b,r]);};
+  const cand=[];
+  for(const r of _audSgB){const s=score(r);if(s<0)continue;const inS=_audSlot&&r.sk===_audSlot;cand.push([s+(inS?60:30),{...r,lbl:inS?'📍 Is slot':audSKShort(r.sk)}]);}
+  cand.sort((a,b)=>b[0]-a[0]);cand.slice(0,30).forEach(([s,r])=>{const k=_unpKey(r.cn);if(!seen.has(k)){seen.add(k);out.push([s,r]);}});
+  if(_audCis)for(const r of _audCis.rows){if(!r._n)continue;const it={cn:r._short,pn:r.pn,sec:r.sec,lbl:'CIS',n:r._n,t:r._t,p:r._p};add(it,10);if(out.length>200)break;}
+  try{for(const r of caseSuggest(q,15))add(r,0);}catch(e){}
+  out.sort((a,b)=>b[0]-a[0]);
+  return out.slice(0,limit||15).map(x=>x[1]);
 }
 
 
@@ -7234,7 +8031,8 @@ function closeAnyModal(id){
   try{
     const special={
       scanModal:'closeScan', bmModal:'closeBundleMove', ndModal:'closeNDModal',
-      mmModal:'closeMismatch', courtModal:null
+      mmModal:'closeMismatch', courtModal:null,
+      apwModal:'apwCancel', ftagModal:'ftagClose'
     };
     const fnName=special[id];
     if(fnName&&typeof window!=='undefined'&&typeof globalThis[fnName]==='function'){globalThis[fnName]();return;}
@@ -7246,6 +8044,7 @@ function closeAnyModal(id){
 }
 
 function bRenderGrid(){
+  try{audRefreshSoon();}catch(e){}   // audit khula ho to us par bhi naya haal
   if(_subdateView){bRenderSubdateView();return;} // sub-date view ON hai to wahi dikhao
   const gc=document.getElementById('bgc');
   const wdVal=document.getElementById('workDate')?.value||_localISO(new Date());
@@ -7476,7 +8275,7 @@ function bRenderSlot(){
   const sub_el=document.getElementById('bsd-s');
   if(bSlot.cat){
     // Category slot
-    arr=Object.values(bFiles).filter(f=>!f.hidden&&f.cat===bSlot.cat);
+    arr=Object.values(bFiles).filter(f=>!f.hidden&&f.cat===bSlot.cat).sort((a,b)=>((a.md||99)-(b.md||99))||String(a.id).localeCompare(String(b.id)));
     if(title_el)title_el.textContent=(CAT_LABELS[bSlot.cat]||bSlot.cat);
   } else {
     arr=(bSM()[bSK(bSlot.md,bSlot.sd,bSlot.col,null)]||[]);
@@ -7495,14 +8294,15 @@ function bClearSD(){bASD=null;document.getElementById('b-sds').innerHTML='<butto
 function bUpdateSP(){
   const slotKey=bActiveCat?bSK(0,null,bAC,bActiveCat):bSK(bAMD,bASD,bAC,null);
   const ex=(bSM()[slotKey]||[]);
-  const slotLabel=bActiveCat?(CAT_LABELS[bActiveCat]+' — Col '+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+' — Col '+dispCol(bAC));
+  const slotLabel=bActiveCat?(CAT_LABELS[bActiveCat]+bCatDateTxt()+' — Col '+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+' — Col '+dispCol(bAC));
   document.getElementById('b-sp-t').textContent=slotLabel;
   document.getElementById('b-sp-c').textContent=`(${ex.length} files)`;
+  try{const w=document.getElementById('b-mixw');if(w){const mx=bActiveCat?null:bSlotMix(bAMD,bASD,bAC);w.style.display=mx?'block':'none';w.textContent=mx?bMixMsg(bAMD,mx):'';}}catch(e){}
   const eb=document.getElementById('b-exbox'),et=document.getElementById('b-extags');
   if(ex.length){eb.style.display='block';et.innerHTML=ex.map(f=>`<span class="etag${f.st==='missing'?' miss':''}">${esc(f.id)}${bName(f.id)?' <span style="opacity:.7;font-weight:500">· '+esc(bName(f.id))+'</span>':''}${f.st==='missing'?' ⚠':''}</span>`).join('');}
   else eb.style.display='none';
 }
-function bUpdateST(){const el=document.getElementById('scan-ml');if(el&&(scanCtx==='bundle'||scanCtx==='bundlefree'))el.textContent=(scanCtx==='bundlefree'?'🆓 Free ':'📷 ')+`Bundle → Date ${bAMD}${bASD!=null?'/'+bASD:''} ${dispCol(bAC)}`;}
+function bUpdateST(){const el=document.getElementById('scan-ml');if(el&&(scanCtx==='bundle'||scanCtx==='bundlefree'))el.textContent=(scanCtx==='bundlefree'?'🆓 Free ':'📷 ')+`Bundle → ${bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()):('Date '+bAMD+(bASD!=null?'/'+bASD:''))} ${dispCol(bAC)}`;}
 // ═══ BUNDLE SAVE — fail ho to jhootha kaam memory mein na rahe ═══
 // Pehle har bundle kaam pehle memory (bFiles) badalta tha, phir save. Save fail
 // (phone ki storage bhari) → error, par file memory mein "rakhi" dikhti rahti aur
@@ -7543,7 +8343,7 @@ async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return fa
     if(bFiles[id]&&!bFiles[id].hidden&&bFiles[id]._autoCat){/* override — aage badho */}
     else if(bFiles[id]&&!bFiles[id].hidden){
       const ex=bFiles[id];
-      const exLoc=ex.cat?(CAT_LABELS[ex.cat]||ex.cat)+' — '+dispCol(ex.col):'Date '+ex.md+(ex.sd!=null?'/'+ex.sd:'')+' — Col '+dispCol(ex.col);
+      const exLoc=bLoc(ex);
       const msg=`⚠ "${id}" pehle se bundle mein hai\n📍 ${exLoc}`;
       if(fromScan){showSC(msg,'#dc2626');haptic('mismatch');redFlash();}else{showToast(msg,'d');}
       // Jagah bhi bolo — scan karte waqt phone dekhe bina pata chal jaye ki
@@ -7552,17 +8352,20 @@ async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return fa
                       :(ex.md+(ex.sd!=null?', सब '+ex.sd:'')+', '+spellCol(ex.col));
     speak('Pehle se bundle mein hai. '+exSpk,'hi-IN');haptic('error');return false;
     }
-    const obj={id,md:bActiveCat?0:bAMD,sd:bActiveCat?null:bASD,col:bAC,cat:bActiveCat||null,at:Date.now(),st:'placed',hidden:false,_freeAdd:true};actLog('bundleAdd');
+    // SLOT MIX GUARD — is khaane mein doosri date ki files hain to yahan nahi
+    if(!bActiveCat){const mx=bSlotMix(bAMD,bASD,bAC,new Set([id]));
+      if(mx){const m=bMixMsg(bAMD,mx);if(fromScan){showSC(m,'#dc2626');redFlash();}else showToast(m,'d');try{speak('Mix ho jayengi. Doosra column chuno','hi-IN');haptic('error');}catch(e){}return false;}}
+    const obj={id,md:bActiveCat?(bACatDate||0):bAMD,sd:bActiveCat?null:bASD,col:bAC,cat:bActiveCat||null,at:Date.now(),st:'placed',hidden:false,_freeAdd:true};actLog('bundleAdd');
     bFiles[id]=obj;invalidateBundleIdx();if(!(await bSave(obj))){if(fromScan){try{showSC('❌ SAVE FAIL — '+id+' bundle mein save nahi hui','#dc2626');}catch(_){}}return false;}scheduleBundlePush();
     if(bActiveCat&&CAT_REMARK_WORD[bActiveCat]){await addCategoryWordToRemark(id,CAT_REMARK_WORD[bActiveCat]);}
     _lastColForDate[bColKey()]=bAC;saveLastCols();
-    const slotLabel=bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+'-'+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+'-'+dispCol(bAC));
+    const slotLabel=bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()+'-'+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+'-'+dispCol(bAC));
     if(fromScan){
-      showSC('✅ '+id+' → '+slotLabel+' (Free Add)','#16a34a');
+      showSC('✅ '+id+' → '+slotLabel+' (Free Add)'+bTagSfx(id),'#16a34a');
       const colLetter=spellCol(bAC);   // Devanagari uchcharan — saaf sunai de
-      const spk=bActiveCat?(spellCat(bActiveCat)+', '+colLetter):(bAMD+(bASD!=null?', सब '+bASD:'')+', '+colLetter);
+      const spk=bActiveCat?(spellCat(bActiveCat)+(bACatDate?', '+bACatDate:'')+', '+colLetter):(bAMD+(bASD!=null?', सब '+bASD:'')+', '+colLetter);
       speak(spk,'hi-IN');haptic('scan');
-    }else{showToast('✅ '+id+' → '+slotLabel+' (Free Add)');haptic('success');}
+    }else{showToast('✅ '+id+' → '+slotLabel+' (Free Add)'+bTagSfx(id));haptic('success');}
     bUpdateSP();bRenderGrid();return true;
   }
   // CFM check — file exist karni chahiye (SAARI dates mein dhundo, sirf current nahi)
@@ -7600,7 +8403,7 @@ async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return fa
   if(bFiles[id]&&!bFiles[id].hidden&&bFiles[id]._autoCat){/* override — aage badho */}
   else if(bFiles[id]&&!bFiles[id].hidden){
     const ex=bFiles[id];
-    const exLoc=ex.cat?(CAT_LABELS[ex.cat]||ex.cat)+' — '+dispCol(ex.col):'Date '+ex.md+(ex.sd!=null?'/'+ex.sd:'')+' — Col '+dispCol(ex.col);
+    const exLoc=bLoc(ex);
     const nextDateStr=cfmRec&&cfmRec.nextdate?(' | Next Date: '+fmtD(cfmRec.nextdate)):'';
     const sentStr=cfmRec&&cfmRec.sentdate?(' | Last Sent: '+fmtD(cfmRec.sentdate)):'';
     const msg=`⚠ "${id}" pehle se bundle mein hai\n📍 ${exLoc}${sentStr}${nextDateStr}`;
@@ -7642,7 +8445,10 @@ async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return fa
   }
   // _autoCat NAHI lagta — ye aapka apna faisla hai, isliye auto-category
     // system ise kabhi nahi hataayega ya badlega.
-    const obj={id,md:bActiveCat?0:bAMD,sd:bActiveCat?null:bASD,col:bAC,cat:bActiveCat||null,at:Date.now(),st:'placed',hidden:false};actLog('bundleAdd');
+    // SLOT MIX GUARD — is khaane mein doosri date ki files hain to yahan nahi
+    if(!bActiveCat){const mx=bSlotMix(bAMD,bASD,bAC,new Set([id]));
+      if(mx){const m=bMixMsg(bAMD,mx);if(fromScan){showSC(m,'#dc2626');redFlash();}else showToast(m,'d');try{speak('Mix ho jayengi. Doosra column chuno','hi-IN');haptic('error');}catch(e){}return false;}}
+    const obj={id,md:bActiveCat?(bACatDate||0):bAMD,sd:bActiveCat?null:bASD,col:bAC,cat:bActiveCat||null,at:Date.now(),st:'placed',hidden:false};actLog('bundleAdd');
   bFiles[id]=obj;invalidateBundleIdx();if(!(await bSave(obj))){if(fromScan){try{showSC('❌ SAVE FAIL — '+id+' bundle mein save nahi hui','#dc2626');}catch(_){}}return false;}scheduleBundlePush();
   // Agar file kisi CATEGORY (old/stay/committal etc) mein add hui, to us category ka word
   // CFM remark mein automatically add karo (taaki CFM mein tag dikhe, sent/received ke baad bhi rahe)
@@ -7651,18 +8457,18 @@ async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return fa
   }
   // Is date/category ka last-used column yaad rakho (dobara add pe auto-select hoga)
   _lastColForDate[bColKey()]=bAC;saveLastCols();
-  const slotLabel=bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+'-'+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+'-'+dispCol(bAC));
+  const slotLabel=bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()+'-'+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+'-'+dispCol(bAC));
   if(fromScan){
-    showSC('✅ '+id+' → '+slotLabel,'#16a34a');
+    showSC('✅ '+id+' → '+slotLabel+bTagSfx(id),'#16a34a');
     // Bolo: date+column — column ka Devanagari uchcharan taaki E/A na ghulein
     const colLetter=spellCol(bAC);
     const spk=bActiveCat
-      ?(spellCat(bActiveCat)+', '+colLetter)
+      ?(spellCat(bActiveCat)+(bACatDate?', '+bACatDate:'')+', '+colLetter)
       :(bAMD+(bASD!=null?', सब '+bASD:'')+', '+colLetter);
     speak(spk,'hi-IN');
     haptic('scan');
   }
-  else{showToast('✅ '+id+' → '+slotLabel);haptic('success');}
+  else{showToast('✅ '+id+' → '+slotLabel+bTagSfx(id));haptic('success');}
   bUpdateSP();bRenderGrid();return true;
 }
 function bMKey(e){if(e.key==='Enter'){e.preventDefault();bMAdd();}}
@@ -7673,8 +8479,8 @@ function bMAdd(){bMAddList(document.getElementById('b-mi').value);}
 // usi slot pe continuous (dobara popup nahi jab tak slot phir na badle).
 let _confirmedSlot=null;   // jis slot ko user ne confirm kiya (string key)
 let _slotConfirmQueue=[];  // popup ke baad add karne wali files
-function bCurSlotKey(){return bActiveCat?('cat:'+bActiveCat+':'+bAC):('d:'+bAMD+':'+(bASD!=null?bASD:'-')+':'+bAC);}
-function bCurSlotLabel(){return bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+' — '+dispCol(bAC)):(bAMD+(bASD!=null?'/'+bASD:'')+' — '+dispCol(bAC));}
+function bCurSlotKey(){return bActiveCat?('cat:'+bActiveCat+':'+(bACatDate||0)+':'+bAC):('d:'+bAMD+':'+(bASD!=null?bASD:'-')+':'+bAC);}
+function bCurSlotLabel(){return bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()+' — '+dispCol(bAC)):(bAMD+(bASD!=null?'/'+bASD:'')+' — '+dispCol(bAC));}
 function bResetSlotConfirm(){_confirmedSlot=null;} // slot badla → dobara confirm chahiye
 function bMAddList(val){
   const files=(val||'').split(/[\n,]+/).map(s=>s.trim().toUpperCase()).filter(Boolean);
@@ -7717,7 +8523,7 @@ function bFreeShowNextConfirm(){
   if(!_freeConfirmQueue.length){document.getElementById('freeConfirmModal').classList.remove('on');return;}
   const id=_freeConfirmQueue[0];
   const slot=bActiveCat
-    ?((CAT_LABELS[bActiveCat]||bActiveCat)+'-'+dispCol(bAC))
+    ?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()+'-'+dispCol(bAC))
     :(bAMD+(bASD!=null?'/'+bASD:'')+'-'+dispCol(bAC));
   document.getElementById('fcFileId').textContent=id;
   document.getElementById('fcSlot').textContent=slot;
@@ -7757,6 +8563,11 @@ function handleBundleFreeScan(dec){
 }
 function startBundleScan(){bUpdateST();openScan('bundle',`📷 Bundle → Date ${bAMD}${bASD!=null?'/'+bASD:''} ${dispCol(bAC)}`,false);}
 async function handleBundleScan(dec){await bAddFile(dec,true);if(scanActive)bUpdateST();}
+function mmMixShow(){
+  const w=document.getElementById('mm-mixw');if(!w)return;
+  const mx=(mmSD!=null&&mmPending&&mmPending.cfmDay)?bSlotMix(mmPending.cfmDay,mmSD,bAC,new Set([mmPending.id])):null;
+  w.style.display=mx?'block':'none';w.textContent=mx?bMixMsg(mmPending.cfmDay,mx):'';
+}
 function openMismatchModal(id,cfmDay){
   mmPending={id,cfmDay};mmSD=null; // koi overflow date select nahi initially
   document.getElementById('mm-title').textContent=`File: ${id}`;
@@ -7764,9 +8575,9 @@ function openMismatchModal(id,cfmDay){
   document.getElementById('mm-correct-date').textContent='Date '+cfmDay;
   // Overflow date grid — koi select nahi, user choose karega (clear highlight)
   function rebuildMMSDG(){
-    bBDG('mm-sdg',mmSD,d=>{mmSD=d;document.getElementById('mm-prev').textContent='Date '+cfmDay+'/'+d+' — '+dispCol(bAC);rebuildMMSDG();});
+    bBDG('mm-sdg',mmSD,d=>{mmSD=d;document.getElementById('mm-prev').textContent='Date '+cfmDay+'/'+d+' — '+dispCol(bAC);mmMixShow();rebuildMMSDG();});
   }
-  rebuildMMSDG();
+  rebuildMMSDG();mmMixShow();
   document.getElementById('mm-prev').textContent='Overflow date choose karo...';
   document.getElementById('mmModal').classList.add('on');
 }
@@ -7776,6 +8587,8 @@ async function confirmMismatch(){
     showToast('⚠️ Pehle overflow date choose karo (jahan space hai)','w');
     return;
   }
+  {const mx=bSlotMix(cfmDay,mmSD,bAC,new Set([id]));
+   if(mx){showToast(bMixMsg(cfmDay,mx),'d');try{speak('Mix ho jayengi. Doosri date ya column chuno','hi-IN');haptic('error');}catch(e){}mmMixShow();return;}}
   // Main date = CFM ki SAHI date (cfmDay), sub-date = overflow (jahan space hai)
   try{
     const obj={id,md:cfmDay,sd:mmSD,col:bAC,cat:bActiveCat||null,at:Date.now(),st:'placed',hidden:false};
@@ -7797,7 +8610,7 @@ function bOpenMove(id){bMoveId=id;const f=bFiles[id];
   // remove) aur user purana button daba de, to f undefined hota tha aur
   // f.md par crash ho jaata tha. Ab saaf message, crash nahi.
   if(!f){showToast('⚠️ Ye file ab bundle mein nahi hai — grid refresh karo','w');bMoveId=null;return;}
-  bMMD=f.md;bMSD=f.sd!=null?f.sd:null;bMC=f.col;bMCat=f.cat||null;document.getElementById('bm-fid').textContent=id;bmApplyMode(bMCat?'cat':'date');bRenderMoveForm();document.getElementById('bmModal').classList.add('on');}
+  bMMD=f.md;bMSD=f.sd!=null?f.sd:null;bMC=f.col;bMCat=f.cat||null;bMCatDate=(f.cat&&f.md>0)?f.md:null;document.getElementById('bm-fid').textContent=id;bmApplyMode(bMCat?'cat':'date');bRenderMoveForm();document.getElementById('bmModal').classList.add('on');}
 function bmSetMode(mode){
   if(mode==='cat'&&!bMCat)bMCat=BUNDLE_CATS[0]; // default pehli category
   if(mode==='date')bMCat=null;
@@ -7812,7 +8625,7 @@ function bmApplyMode(mode){
   if(catSec)catSec.style.display=isCat?'block':'none';
   if(dBtn){dBtn.style.background=isCat?'#fff':'var(--blue)';dBtn.style.color=isCat?'var(--txt)':'#fff';dBtn.style.borderColor=isCat?'var(--bdr)':'var(--blue)';}
   if(cBtn){cBtn.style.background=isCat?'var(--blue)':'#fff';cBtn.style.color=isCat?'#fff':'var(--txt)';cBtn.style.borderColor=isCat?'var(--blue)':'var(--bdr)';}
-  if(isCat)bmRenderCatBtns();
+  if(isCat){bmRenderCatBtns();bmRenderCatDate();}
 }
 function bmRenderCatBtns(){
   const wrap=document.getElementById('bm-cat-btns');if(!wrap)return;
@@ -7853,18 +8666,23 @@ function bRenderMoveForm(){
 }
 function bmEnableSD(){bMSD=1;document.getElementById('bm-sds').innerHTML='<div class="dgrid" id="bm-sdg"></div>';document.getElementById('bm-sdc').style.display='inline-block';bBDG('bm-sdg',bMSD,d=>{bMSD=d;bRenderMoveForm();});bUpdateMP();}
 function bmClearSD(){bMSD=null;document.getElementById('bm-sds').innerHTML='<button class="sdadd" onclick="bmEnableSD()">+ Sub-Date add karo</button>';document.getElementById('bm-sdc').style.display='none';bUpdateMP();}
-function bUpdateMP(){document.getElementById('bm-prev').textContent=bMCat?`${CAT_LABELS[bMCat]||bMCat} — ${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''} — ${dispCol(bMC)}`;}
+function bUpdateMP(){try{const w=document.getElementById('bm-mixw');if(w){const mx=bMCat?null:bSlotMix(bMMD,bMSD,bMC,bMoveSkip());w.style.display=mx?'block':'none';w.textContent=mx?bMixMsg(bMMD,mx):'';}}catch(e){}document.getElementById('bm-prev').textContent=bMCat?`${CAT_LABELS[bMCat]||bMCat}${bMCatDate?' · Date '+bMCatDate:''} — ${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''} — ${dispCol(bMC)}`;}
 async function doBundleMove(){if(secondaryBlock()){return;}
   try{actLog("bundleMove");}catch(e){}
   // Category mode: md=0, sd=null, cat set. Date mode: cat=null.
   const applyTarget=(fileObj)=>{
-    if(bMCat){fileObj.md=0;fileObj.sd=null;fileObj.col=bMC;fileObj.cat=bMCat;}
+    if(bMCat){
+      // Date chuni → wahi. Bulk mein na chuni → category file ki apni date rahe. Warna 0.
+      const keepMd=(bMCatDate==null&&_bulkMoveMode&&fileObj.cat&&fileObj.md>0)?fileObj.md:0;
+      fileObj.md=(bMCatDate!=null)?bMCatDate:keepMd;fileObj.sd=null;fileObj.col=bMC;fileObj.cat=bMCat;}
     else{fileObj.md=bMMD;fileObj.sd=bMSD;fileObj.col=bMC;fileObj.cat=null;}
     // Aapne KHUD jagah chuni — ab auto-category system ise nahi chhedega
     delete fileObj._autoCat;
     invalidateBundleIdx();   // jagah badli — index reset
   };
-  const targetLabel=bMCat?`${CAT_LABELS[bMCat]||bMCat}-${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''}-${dispCol(bMC)}`;
+  const targetLabel=bMCat?`${CAT_LABELS[bMCat]||bMCat}${bMCatDate?' · Date '+bMCatDate:''}-${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''}-${dispCol(bMC)}`;
+  // SLOT MIX GUARD — nayi jagah par doosri date ki files hain to move nahi (popup khula rahe)
+  if(!bMCat){const mx=bSlotMix(bMMD,bMSD,bMC,bMoveSkip());if(mx){showToast(bMixMsg(bMMD,mx),'d');try{haptic('error');}catch(e){}bUpdateMP();return;}}
   if(_bulkMoveMode&&_ddSel.size>0){
     for(const rawId of _ddSel){if(!bFiles[rawId])continue;applyTarget(bFiles[rawId]);if(!(await bSave(bFiles[rawId])))return;}
     scheduleBundlePush();
@@ -7884,8 +8702,22 @@ let _bSearchT=null;
 // ═══ APP VERSION + KYA NAYA HAI ═══
 // Har nayi file par upar ek entry jodo — Health mein dikhta hai, taaki pata rahe
 // phone par kaunsa version chal raha hai aur kya badla (purani file wapas lagani ho to).
-const APP_BUILD='v16.8 · 25-11-2026';
+const APP_BUILD='v16.10 · 02-12-2026';
 const APP_CHANGELOG=[
+  {v:'v16.10',d:'02-12-2026',items:[
+    '⛔ Sub-date mix rok: jis khaane (jaise 1-A) mein doosri date ki files padi hain wahan file nahi rakhi jaati — khaali ho to rakh sakte ho (Add, Move, galat-date popup, drag-drop sab mein)',
+    'Column button par laal nishaan + us date ka number, jahan rakhne se mix hoti',
+    '📷 Bundle → Find mein scan karke file dhundo'
+  ]},
+  {v:'v16.9',d:'28-11-2026',items:[
+    '📋 Bundle Audit naya: audit date se shuru, kai din chale, sab phone mein save; Reset / Naya audit sirf app password se',
+    'Slot-slot verify: file hari, poora slot hara; verify ke baad nayi file rakhi ya file hili to slot apne aap adhoora',
+    'Sub-date wali file apni asli (physical) almari mein gini jaati hai; Galat slot / Tracker mein nahi turant pakda',
+    'CIS All Pendency se milaan — kaunse case abhi verify nahi hue, kahan ho sakte hain (list sirf phone par)',
+    '🏷 Remark / Tag (FR, SF, Committal, Jail, Old, Nakal, Stay, Spl Dir, Verification, 173, Stool, Computer, Challan, WM, Others) — Bundle, Find, CFM list, FIR Khojo mein dikhta hai',
+    'Audit mein type karte hi suggestion (is slot ki file pehle); poori Excel report — alag-alag sheet + combined',
+    'Special Category mein file rakhte waqt date bhi chun sakte ho (Add aur Move dono mein)'
+  ]},
   {v:'v16.8',d:'25-11-2026',items:[
     '🔍 FIR se Case Khojo: Police Station + FIR No + Saal → Pending hai ya nahi, case no, party, last working date, fix date, bundle mein jagah',
     'CIS pendency list phone mein save (Firebase / backup mein nahi); CIS ke lambe case-type CFM ke chhote roop se jode jaate hain (WSC, CRI, WC…)'
@@ -7970,8 +8802,13 @@ async function runSelfTest(){
     add(!badSlot.length,'Har bundle file ki jagah sahi',badSlot.length?badSlot.slice(0,5).join(', '):'');
     add(Object.keys(bFiles||{}).length===arr.length,'Bundle: yaaddasht = phone ('+Object.keys(bFiles||{}).length+'/'+arr.length+')');
   }catch(e){add(false,'Bundle jaanch nahi ho payi',e&&e.message);}
+  // 6b. Bundle Audit ka record padh sakte hain?
+  try{
+    const a=_audNorm(await idbGM(AUD_KEY));
+    if(a){const bad=Object.values(a.ver).filter(v=>!v||!v.id||!v.sk).length;add(!bad,'Bundle audit ('+fmtD(_localISO(new Date(a.startAt)))+(a.endAt?', poora':', chal raha')+') — '+Object.keys(a.ver).length+' verify nishaan',bad?bad+' nishaan adhoore':'');}
+  }catch(e){add(false,'Bundle audit padh nahi paaye',e&&e.message);}
   // 7. Zaroori functions maujood?
-  const need=['saveLocal','writeDate','flushCmPush','fbPushAll','deepVerify','buildBackupData','importBackup','tgSendBackup','bAddFile','doBundleMove','getAllOverdueFiles','disposeCaseEverywhere','openTimeline','cisRun'];
+  const need=['saveLocal','writeDate','flushCmPush','fbPushAll','deepVerify','buildBackupData','importBackup','tgSendBackup','bAddFile','doBundleMove','getAllOverdueFiles','disposeCaseEverywhere','openTimeline','cisRun','audStart','audCheckId','audCisAnalyze','audDownload','ftagSave'];
   const miss=need.filter(n=>{try{return typeof window[n]!=='function';}catch(e){return true;}});
   add(!miss.length,'App ke '+need.length+' zaroori hisse maujood',miss.length?'Gayab: '+miss.join(', '):'');
   add(!_tabReadOnly,_tabReadOnly?'Ye tab sirf-dekhne wala hai (app doosre tab mein khula)':'Sirf yahi tab data likh raha hai');
@@ -8231,7 +9068,8 @@ async function cispRenderForm(){
 async function _cispCfmInfo(cn){
   const {short,keys}=cispShort(cn);
   const today=_localISO(new Date());
-  const out={found:false,short,cfmCn:'',pn:'',last:'',lastWhat:'',next:'',disp:false,bundle:''};
+  const out={found:false,short,cfmCn:'',pn:'',last:'',lastWhat:'',next:'',disp:false,bundle:'',tag:''};
+  try{out.tag=ftagLabel(ftagForKeys([...keys]));}catch(e){}
   try{
     const recs=await _recsForKeys(keys);
     if(recs.length)out.cfmCn=recs[recs.length-1].r.caseno;
@@ -8254,7 +9092,7 @@ async function _cispCfmInfo(cn){
   try{
     const f=Object.values(bFiles||{}).find(x=>x&&!x.hidden&&keys.has(_unpKey(String(x.id).trim())));
     if(f&&!out.cfmCn)out.cfmCn=f.id;
-    if(f)out.bundle=(f.cat?((CAT_LABELS[f.cat]||f.cat)):'Date '+f.md+(f.sd!=null?'/'+f.sd:''))+' — Col '+dispCol(f.col)+(f.st==='missing'?' ⚠️ Missing':'');
+    if(f)out.bundle=bLoc(f)+(f.st==='missing'?' ⚠️ Missing':'');
     if(!out.pn)out.pn=bName(short)||'';
   }catch(e){}
   // Exact case CFM/bundle mein nahi → isi NUMBER/SAAL par alag type ka case hai?
@@ -8316,6 +9154,7 @@ async function cispSearch(){
         :'<div style="color:#b45309;font-weight:700">⚠️ CFM mein is case ka koi record nahi</div>'
           +(c.maybe&&c.maybe.length?'<div style="font-size:12px;color:#92400e;line-height:1.5;margin:2px 0 4px">Isi number/saal par CFM mein: '+c.maybe.slice(0,3).map(x=>'<b data-cn="'+esc(x)+'" onclick="openTimeline(this.dataset.cn)" style="text-decoration:underline;cursor:pointer">'+esc(x)+'</b>').join(', ')+' — <i>type alag hai, khud check karo</i></div>':''))
       +'<div>📦 <b>Bundle:</b> '+(c.bundle?'<b style="color:#0e7490">'+esc(c.bundle)+'</b>':'<span style="color:var(--mu)">bundle mein nahi</span>')+'</div>'
+      +(c.tag?'<div>🏷 <b>Tag:</b> <span class="ftag" style="font-size:11px">'+esc(c.tag)+'</span></div>':'')
       +'</div></div>';
   }
   if(hits.length>20)h+='<div style="font-size:12px;color:var(--mu)">…aur '+(hits.length-20)+' — saal bhar ke chhota karo</div>';
@@ -8486,7 +9325,7 @@ async function _cisCompare(rows){
   // ── Bundle (bFiles) — sirf padhna ──
   const bun=new Map();
   Object.values(bFiles||{}).forEach(f=>{if(!f||!f.id||f.hidden)return;const ck=_unpKey(String(f.id).trim());if(ck!=='|')bun.set(ck,f);});
-  const slotTxt=f=>f.cat?((typeof CAT_LABELS!=='undefined'&&CAT_LABELS[f.cat])||f.cat)+' — '+dispCol(f.col):'Date '+f.md+(f.sd!=null?'/'+f.sd:'')+' — Col '+dispCol(f.col);
+  const slotTxt=f=>bLoc(f);
   const statusTxt=e=>!e?'':e.disp?'Disposed (app)':e.rcv?'Received':e.sent?'SENT (court mein)':'—';
   const R={notInApp:[],archOnly:[],dateDiff:[],wrongBundle:[],notInBundle:[],past:[],sunday:[],noDate:[],dispConflict:[],bundleNotCis:[],appNotCis:[],perDate:{}};
   const cisSet=new Set();
@@ -8667,7 +9506,7 @@ function sgUpdate(inp,cfg){
   _sgInp=inp;_sgCfg=cfg;
   const tok=_sgToken(inp,cfg).trim();
   if(!tok){sgClose();return;}
-  _sgItems=caseSuggest(tok,15);_sgHi=-1;
+  _sgItems=(cfg.source?cfg.source(tok,15):caseSuggest(tok,15));_sgHi=-1;
   if(!_sgItems.length){sgClose();return;}
   // Poora case no likh diya (bilkul mel) → dropdown band, taaki neeche ke
   // SENT/RECEIVED / Add button na dhake
@@ -8675,9 +9514,9 @@ function sgUpdate(inp,cfg){
   if(_sgItems.some(r=>r.n===tn)&&_sgItems.filter(r=>r.n.startsWith(tn)).length===1){sgClose();return;}
   const box=_sgEnsureBox();
   box.innerHTML=_sgItems.map((r,i)=>{
-    const tag=r.src==='today'?'<span class="sg-tag sg-today">Aaj ki list</span>':r.src==='archive'?'<span class="sg-tag">Archive</span>':'<span class="sg-tag">'+esc(fmtD(r.src))+'</span>';
+    const tag=r.lbl?'<span class="sg-tag">'+esc(r.lbl)+'</span>':!r.src?'':r.src==='today'?'<span class="sg-tag sg-today">Aaj ki list</span>':r.src==='archive'?'<span class="sg-tag">Archive</span>':'<span class="sg-tag">'+esc(fmtD(r.src))+'</span>';
     return '<div class="sg-i" data-i="'+i+'"><div class="sg-cn">'+esc(r.cn)+' '+tag+'</div>'
-      +((r.pn||r.sec)?'<div class="sg-pt">'+esc(r.pn||'')+(r.sec?(r.pn?' · ':'')+esc(r.sec):'')+'</div>':'')+'</div>';
+      +((r.pn||r.sec)?'<div class="sg-pt">'+esc(r.pn||'')+(r.sec?(r.pn?' · ':'')+esc(r.sec):'')+'</div>':'')+(ftagFor(r.cn)?'<div class="sg-pt">'+ftagBadge(r.cn)+'</div>':'')+'</div>';
   }).join('');
   box.querySelectorAll('.sg-i').forEach(el=>el.addEventListener('click',()=>sgPick(parseInt(el.dataset.i,10))));
   box.style.display='block';_sgPlace();
@@ -8718,6 +9557,8 @@ function initCaseSuggest(){
   attachCaseSuggest('b-mi',{multi:true});
   attachCaseSuggest('b-fmi',{multi:true});
   attachCaseSuggest('urg-cn',{});
+  attachCaseSuggest('audInput',{source:audSuggest,onPick:()=>audSubmit()});
+  attachCaseSuggest('auAnyInput',{source:audSuggest,onPick:()=>auAnySubmit()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCaseSuggest);else setTimeout(initCaseSuggest,0);
 
@@ -8784,6 +9625,16 @@ function bSearchDebounced(){
   clearTimeout(_bSearchT);
   _bSearchT=setTimeout(()=>bRenderSearch(),160);
 }
+// Find mein: tag wali files jo abhi bundle mein NAHI (CIS/audit se tag lagi)
+function bSearchTagHTML(q,r){
+  try{
+    if(!_ftagN||!q)return '';
+    const seen=new Set((r||[]).map(f=>_unpKey(f.id)));
+    const tm=Object.values(_ftags).filter(t=>t&&t.id&&!seen.has(_unpKey(t.id))&&!bFindVisible(_unpKey(t.id))&&(t.id.toLowerCase().includes(q)||(q.length>=2&&ftagLabel(t).toLowerCase().includes(q))));
+    if(!tm.length)return '';
+    return '<div style="font-size:11.5px;font-weight:800;color:#7e22ce;margin:12px 0 6px">🏷 Tag wali — bundle mein nahi ('+tm.length+')</div>'+tm.slice(0,60).map(t=>'<div class="bfc" style="border-left:3px solid #9333ea"><div class="bfch"><span class="bfid">'+esc(t.id)+'</span><span class="ftag">🏷 '+esc(ftagLabel(t))+'</span></div>'+(bName(t.id)?'<div class="bfname-row">👤 '+esc(bName(t.id))+'</div>':'')+'<div class="bact"><button class="smb" style="background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff" data-id="'+esc(t.id)+'" onclick="ftagOpen(_decId(this.dataset.id))">🏷 Tag badlo</button><button class="smb" style="background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr)" data-id="'+esc(t.id)+'" onclick="openTimeline(_decId(this.dataset.id))">🕘 Kahani</button></div></div>').join('');
+  }catch(e){return '';}
+}
 function bRenderSearch(){
   const siEl=document.getElementById('b-si');
   const q=siEl?siEl.value.trim().toLowerCase():'';
@@ -8794,7 +9645,7 @@ function bRenderSearch(){
   // advance-sent file, jo A/B/C/D har column mein alag copy ki tarah dikhti thi jab tak
   // ki wo sach mein alag-alag columns mein add hi na hui ho. Ab sent files search mein
   // nahi aatin, chahe unka caseno match kare.
-  if(q){const r=allV.filter(f=>!f.hidden&&(f.id.toLowerCase().includes(q)||(q.length>=2&&bName(f.id).toLowerCase().includes(q))));res.innerHTML=r.length?r.map(f=>bFCHTML(f,true)).join(''):'<div class="nores">❌ "'+esc(q)+'" nahi mili (agar SENT ho chuki hai to yahan nahi dikhegi)</div>';return;}
+  if(q){const r=allV.filter(f=>!f.hidden&&(f.id.toLowerCase().includes(q)||(q.length>=2&&bName(f.id).toLowerCase().includes(q))||(q.length>=2&&ftagFor(f.id)&&ftagLabel(ftagFor(f.id)).toLowerCase().includes(q))));const _tgh=bSearchTagHTML(q,r);res.innerHTML=((r.length||!_tgh)?r.length?r.map(f=>bFCHTML(f,true)).join(''):'<div class="nores">❌ "'+esc(q)+'" nahi mili (agar SENT ho chuki hai to yahan nahi dikhegi)</div>':'')+_tgh;return;}
   if(miss.length){res.innerHTML='<div style="color:var(--red);font-weight:700;margin-bottom:10px">⚠ Missing Files ('+miss.length+')</div>'+miss.map(f=>bFCHTML(f,true)).join('');return;}
   res.innerHTML=tot?'<div style="color:var(--green);font-size:13px;text-align:center;margin-top:30px;font-weight:600">✅ Koi missing nahi</div>':'<div class="bempty">Koi file add nahi ki abhi.</div>';
 }
@@ -8813,7 +9664,8 @@ function bFCHTML(f,showLoc,inSlot=false){
       </div>
     </div>
     ${bName(rawId)?`<div class="bfname-row">👤 ${esc(bName(rawId))}</div>`:''}
-    ${showLoc?`<div class="bloc">📍 Date ${f.md}${f.sd!=null?'/'+f.sd:''} — Col <strong>${dispCol(f.col)}</strong>${isHidden?' <em style="color:var(--green);font-size:11px">(SENT)</em>':''}</div>`:''}
+    ${ftagBadge(rawId)?`<div class="bfname-row">${ftagBadge(rawId)}</div>`:''}
+    ${showLoc?`<div class="bloc">📍 ${esc(bLoc(f))}${isHidden?' <em style="color:var(--green);font-size:11px">(SENT)</em>':''}</div>`:''}
     <div class="bact">
       ${isHidden?`<button class="smb" style="background:#eef2ff;color:var(--blue);border:1px solid rgba(26,86,219,.25)" data-fileid="${id}" onclick="bUnhide(_decId(this.dataset.fileid))">👁 Wapas Dikhao</button>`:f.st!=='missing'?`<button class="smb" style="background:rgba(217,119,6,.1);color:var(--amber);border:1px solid rgba(217,119,6,.25)" data-fileid="${id}" onclick="bSetStatus(_decId(this.dataset.fileid),'missing')">Missing</button>`:`<button class="smb" style="background:rgba(22,163,74,.1);color:var(--green);border:1px solid rgba(22,163,74,.25)" data-fileid="${id}" onclick="bSetStatus(_decId(this.dataset.fileid),'placed')">Wapas Mili</button>`}
       ${!isHidden?`<button class="smb" style="background:rgba(8,145,178,.1);color:var(--teal);border:1px solid rgba(8,145,178,.25)" data-fileid="${id}" onclick="bOpenMove(_decId(this.dataset.fileid))">⇄ Move</button>`:''}
@@ -8845,7 +9697,7 @@ function selectAllInSlot(){
   else{ids.forEach(id=>_ddSel.add(id));}
   updateBulkBar();bRenderSlot();
 }
-async function bulkMoveSelected(){if(secondaryBlock()){return;}if(!_ddSel.size)return;_bulkMoveMode=true;const first=[..._ddSel][0];const f=bFiles[first];if(f){bMMD=f.md;bMSD=f.sd!=null?f.sd:null;bMC=f.col;bMCat=f.cat||null;}document.getElementById('bm-fid').textContent=_ddSel.size+' files selected';bmApplyMode(bMCat?'cat':'date');bRenderMoveForm();document.getElementById('bmModal').classList.add('on');}
+async function bulkMoveSelected(){if(secondaryBlock()){return;}if(!_ddSel.size)return;_bulkMoveMode=true;const first=[..._ddSel][0];const f=bFiles[first];if(f){bMMD=f.md;bMSD=f.sd!=null?f.sd:null;bMC=f.col;bMCat=f.cat||null;}bMCatDate=null;document.getElementById('bm-fid').textContent=_ddSel.size+' files selected';bmApplyMode(bMCat?'cat':'date');bRenderMoveForm();document.getElementById('bmModal').classList.add('on');}
 function onFileDragStart(e,el){const rawId=_decId(el.dataset.fileid||'');if(_ddSelMode&&_ddSel.size>0&&_ddSel.has(rawId)){_ddDragIds=[..._ddSel];}else{_ddDragIds=[rawId];}e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',JSON.stringify(_ddDragIds));setTimeout(()=>{_ddDragIds.forEach(fid=>{const card=document.querySelector(`.bfc[data-fileid="${esc(fid)}"]`);if(card)card.classList.add('dragging');});},0);}
 function onFileDragEnd(e){document.querySelectorAll('.bfc.dragging').forEach(el=>el.classList.remove('dragging'));}
 function onSlotDragOver(e,btn){e.preventDefault();e.dataTransfer.dropEffect='move';btn.classList.add('drop-over');}
@@ -8854,6 +9706,7 @@ async function onSlotDrop(e,md,sd,col,btn){
   e.preventDefault();btn.classList.remove('drop-over');let ids=[];
   try{ids=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(err){return;}
   if(!ids.length)return;let moved=0;
+  {const mx=bSlotMix(md,sd,col,new Set(ids));if(mx){showToast(bMixMsg(md,mx),'d');try{haptic('error');}catch(e){}return;}}
   for(const rawId of ids){if(!bFiles[rawId])continue;bFiles[rawId].md=md;bFiles[rawId].sd=sd;bFiles[rawId].col=col;if(!(await bSave(bFiles[rawId])))return;moved++;}
   if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Date ${md}${sd!=null?'/'+sd:''}-${dispCol(col)}`);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(md);bRenderSearch();}
 }
@@ -11750,6 +12603,7 @@ async function runBundleCheck(){
     <div style="font-weight:700;font-size:13px;color:var(--navy)">🗂 Galat Date Check — ${todayDay}.${todayMon}</div>
     <div style="font-size:11px;color:var(--mu);margin-top:2px">Bundle mein jo files hain unki CFM next date se compare</div>
   </div>`;
+  h+=bMixSlotsHTML();   // ⛔ mix khaane (ek khaane mein do dates)
 
   if(!wrongDate.length){
     h+=`<div style="color:var(--green);font-weight:700;font-size:14px;text-align:center;padding:20px 0">✅ Sab files sahi date pe rakhi hain!</div>`;
