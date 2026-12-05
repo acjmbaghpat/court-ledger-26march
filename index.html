@@ -102,7 +102,12 @@ button{cursor:pointer}
 .hdr-actions{display:flex;align-items:center;gap:8px}
 .hdr-btn{width:38px;height:38px;border-radius:var(--r8);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .15s;cursor:pointer}
 .hdr-btn:active{background:rgba(255,255,255,.2)}
-.hdr-btn-urg{width:38px;height:38px;border-radius:var(--r8);background:rgba(239,68,68,.3);border:1px solid rgba(239,68,68,.6);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .15s;cursor:pointer}
+.hdr-btn-urg{height:40px;padding:0 13px 0 10px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#dc2626);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:4px;transition:background .15s,transform .1s;cursor:pointer;box-shadow:0 2px 10px rgba(239,68,68,.45)}
+.hdr-btn-urg .urg-ic{font-size:22px;line-height:1}
+.hdr-btn-urg:active{transform:scale(.96)}
+.hdr-btn-st{width:38px;height:38px;border-radius:var(--r8);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;padding:0}
+.hdr-btn-st small{font-size:7.5px;font-weight:700;letter-spacing:.2px;margin-top:2px;opacity:.85}
+@media(max-width:419px){.hdr-btn-urg .urg-tx{display:none}.hdr-btn-urg{width:50px;padding:0}.hdr-btn-urg .urg-ic{font-size:24px}.hdr-actions{gap:6px}}
 .hdr-btn-urg:active{background:rgba(239,68,68,.5)}
 /* urgent log */
 .ulog-row{background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:10px 12px;margin-bottom:7px}
@@ -264,6 +269,10 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .td-meta{font-size:11.5px;color:var(--mu);font-weight:500}
 .td-badge-sent{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#fef9c3;color:#a16207;letter-spacing:.3px}
 .td-badge-recv{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#dcfce7;color:#15803d;letter-spacing:.3px}
+.pg-mk{display:block;width:max-content;margin:3px 0 0;padding:1px 7px;border-radius:7px;font-size:9.5px;font-weight:800;letter-spacing:.5px}
+.pg-mk.rp{background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}
+.pg-mk.sp{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;margin:0 0 3px}
+.rmk-chip{display:inline-block;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:9px;font-weight:600;padding:1px 6px;border-radius:7px;margin-left:3px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .td-badge-dispose{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#f3f4f6;color:#6b7280;letter-spacing:.3px;border:1px solid #e5e7eb}
 
 /* ═══════════════ FLOATING ACTION ═══════════════ */
@@ -369,6 +378,12 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .bnav::-webkit-scrollbar{display:none}
 .bnb{background:none;color:var(--mu);font-size:13px;padding:13px 14px;border-bottom:2.5px solid transparent;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
 .bnb.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
+.bsubt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px 0}
+.bsubt button{flex-shrink:0;white-space:nowrap;padding:8px 12px;border-radius:20px;border:1.5px solid var(--bdr);background:var(--sur);color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
+.bsubt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#bview-add[data-am=files] .am-cat,#bview-add[data-am=files] .am-man,#bview-add[data-am=files] .am-free,#bview-add[data-am=files] .am-both{display:none}
+#bview-add[data-am=cat] .am-date,#bview-add[data-am=cat] .am-sd,#bview-add[data-am=cat] .am-man,#bview-add[data-am=cat] .am-free,#bview-add[data-am=cat] .am-both{display:none}
+#bview-add[data-am=manual] .am-free,#bview-add[data-am=free] .am-man{display:none}
 .blbl{display:block;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;margin-top:14px}
 .blbl.mt0{margin-top:0}
 .dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:4px}
@@ -1499,14 +1514,11 @@ input:focus,select:focus,textarea:focus{
       </div>
     </div>
     <div class="hdr-actions">
-      <button onclick="openStatusModal()" title="File Status Check"
-        style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;letter-spacing:.2px">
-        📋 Status
-      </button>
+      <button class="hdr-btn-st" onclick="openStatusModal()" title="File Status Check">📋<small>Status</small></button>
       <!-- Hidden legacy sync elements — referenced by setSyncDot -->
       <span id="syncDot" style="display:none"></span>
       <span id="syncLbl" style="display:none"></span>
-      <button class="hdr-btn-urg" onclick="openUrgentModal()" title="⚡ Urgent Scan">⚡</button>
+      <button class="hdr-btn-urg" onclick="openUrgentModal()" title="⚡ Urgent Scan"><span class="urg-ic">⚡</span><span class="urg-tx">Urgent</span></button>
       <button class="hdr-btn" onclick="openDrawer()" title="Tools & Settings">⚙️</button>
     </div>
   </div>
@@ -1598,16 +1610,25 @@ input:focus,select:focus,textarea:focus{
 <div class="cnt" style="padding-top:14px">
 
   <!-- ADD VIEW -->
-  <div class="bview on" id="bview-add">
+  <div class="bview on" id="bview-add" data-am="files">
+    <div class="bsubt" id="b-addsub">
+      <button data-am="files"  class="on" onclick="bAddMode('files')">📥 Files Add (Sub-date)</button>
+      <button data-am="cat"    onclick="bAddMode('cat')">📂 Special Category</button>
+      <button data-am="manual" onclick="bAddMode('manual')">✏️ Manually</button>
+      <button data-am="free"   onclick="bAddMode('free')">🆓 Free Add</button>
+    </div>
     <div class="sec">
       <div class="sec-hd">
         <div class="ico blue">📥</div>
-        <div><div class="lbl">Files Add Karo</div><div class="sub">Date + Column select karo, phir scan ya type</div></div>
+        <div><div class="lbl" id="b-am-ttl">Files Add Karo</div><div class="sub" id="b-am-sub">Date + Column select karo, phir 📷 scan karo</div></div>
       </div>
+      <div class="am-date">
       <span class="blbl mt0">Main Date (1–31) — file ki CFM wali date</span>
       <div style="font-size:11px;color:var(--mu);font-weight:500;margin:-2px 0 6px">⚠️ File ki asli date (CFM next date ka din) — yahi check hogi</div>
       <div class="dgrid" id="b-mdg"></div>
-      <span class="blbl" style="margin-top:10px">Ya Special Category</span>
+      </div>
+      <div class="am-cat">
+      <span class="blbl" style="margin-top:10px"><span class="am-both">Ya </span>Special Category</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px" id="b-catg">
         <button class="cb" id="bcat-OLD"       onclick="bSetCat('OLD')"       style="font-size:12px;padding:7px 11px">📂 Old</button>
         <button class="cb" id="bcat-COMMITTAL" onclick="bSetCat('COMMITTAL')" style="font-size:12px;padding:7px 11px">⛓ Committal</button>
@@ -1627,34 +1648,36 @@ input:focus,select:focus,textarea:focus{
         <div style="font-size:11px;color:var(--mu);margin:2px 0 6px">Category ki file par date bhi likhni ho to chuno — warna chhod do</div>
         <div class="dgrid" id="b-catdg"></div>
       </div>
-      <p style="font-size:11px;color:var(--mu);font-weight:500;margin-bottom:10px">Date ya Category chuno — Category ke saath date bhi de sakte ho</p>
+      </div>
+      <p class="am-both" style="font-size:11px;color:var(--mu);font-weight:500;margin-bottom:10px">Date ya Category chuno — Category ke saath date bhi de sakte ho</p>
+      <div class="am-sd">
       <div style="display:flex;align-items:center;margin-top:12px">
         <span class="blbl" style="margin:0">Sub-Date <span style="font-weight:400;text-transform:none">(optional) — jahan rakhi (overflow)</span></span>
         <button class="clrbtn" id="b-sdc" onclick="bClearSD()" style="display:none">✕ Clear</button>
       </div>
       <div style="font-size:11px;color:var(--mu);font-weight:500;margin:2px 0 4px">Main date ki almari full ho to → yahan physical jagah daalo</div>
       <div id="b-sds"><button class="sdadd" onclick="bEnableSD()">+ Sub-Date add karo (overflow)</button></div>
+      </div>
       <span class="blbl">Column</span>
       <div id="b-cr-wrap"></div>
       <div class="sprev">Slot → <strong id="b-sp-t">—</strong> <span id="b-sp-c" style="font-size:12px;color:var(--mu)"></span></div>
       <div class="mixw" id="b-mixw"></div>
+      <div id="b-exbox" style="display:none;margin-top:14px">
+        <span class="blbl">Is slot mein pehle se:</span>
+        <div id="b-extags" class="etags"></div>
+      </div>
     </div>
-    <div class="sec">
+    <div class="sec am-man">
       <div class="sec-hd">
         <div class="ico amber">✏️</div>
         <div><div class="lbl">Manually Type Karo</div><div class="sub">No validation — Enter ya comma se multiple</div></div>
       </div>
       <input type="text" id="b-mi" placeholder="File number, Enter dabao..." onkeydown="bMKey(event)">
       <button class="btn primary" onclick="bMAdd()" style="margin-top:8px">✓ Add Karo</button>
-      <div id="b-exbox" style="display:none;margin-top:14px">
-        <span class="blbl">Is slot mein pehle se:</span>
-        <div id="b-extags" class="etags"></div>
-      </div>
     </div>
 
     <!-- FREE ADD — bina CFM check -->
-    <!-- FREE ADD — bina CFM check -->
-    <div class="sec" style="border:1.5px dashed #0891b2">
+    <div class="sec am-free" style="border:1.5px dashed #0891b2">
       <div class="sec-hd">
         <div class="ico teal">🆓</div>
         <div><div class="lbl">Free Add (bina CFM check)</div><div class="sub">Selected date/column pe seedha add — koi objection nahi. Type ya QR scan.</div></div>
@@ -1692,7 +1715,11 @@ input:focus,select:focus,textarea:focus{
         <div style="color:var(--mu);font-size:12px;font-weight:500">Date tap karo → files dekho</div>
         <button class="rtog" id="rbtn" onclick="toggleRM()">⇄ Rearrange</button>
       </div>
-      <button id="sdvBtn" onclick="toggleSubdateView()" style="width:100%;padding:9px;margin-bottom:10px;border-radius:9px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font-size:12px;font-weight:700;cursor:pointer">📐 Sub-Date View — kaunsi file kis sub-date pe rakhi hai</button>
+      <div class="bsubt" id="b-gridsub">
+        <button data-gm="date" class="on" onclick="bGridMode('date')">📅 Date-wise</button>
+        <button data-gm="sub"  onclick="bGridMode('sub')">📐 Sub-date View</button>
+        <button data-gm="cat"  onclick="bGridMode('cat')">📂 Special Category</button>
+      </div>
       <div class="legend">
         <span><span class="ld" style="background:var(--amber)"></span>Half (25–39)</span>
         <span><span class="ld" style="background:var(--red)"></span>Full (40+)</span>
@@ -2269,9 +2296,13 @@ input:focus,select:focus,textarea:focus{
 
 // ════ GLOBAL ERROR SAFETY NET ════
 // Unexpected error aaye to app silently toot na jaye — user ko pata chale + console mein detail
+// v16.15: Health ke liye — app khulne ke baad kitni JS galtiyan aayi (asli ginti)
+window._errLog=[];
+function _errPush(m){try{window._errLog.push({t:Date.now(),m:String(m).slice(0,160)});if(window._errLog.length>30)window._errLog.shift();}catch(e){}}
 window.addEventListener('error',function(ev){
   try{
     const msg=(ev&&ev.error&&ev.error.message)||ev.message||'Unknown error';
+    if(!(ev&&ev.target&&ev.target!==window&&ev.target.tagName))_errPush(msg);   // script/img load fail nahi ginte
     // Storage-full error ko special handle karo (data-loss risk)
     if(/quota|QuotaExceeded|storage/i.test(String(msg))){
       if(typeof showToast==='function')showToast('⚠️ Storage full ho gaya! Purana data delete karo ya backup le lo.','d');
@@ -2282,6 +2313,7 @@ window.addEventListener('error',function(ev){
 window.addEventListener('unhandledrejection',function(ev){
   try{
     const reason=(ev&&ev.reason&&ev.reason.message)||String(ev&&ev.reason||'');
+    _errPush('Promise: '+reason);
     if(/quota|QuotaExceeded/i.test(reason)){
       if(typeof showToast==='function')showToast('⚠️ Storage full — backup le lo aur purana data delete karo.','d');
     }
@@ -2575,9 +2607,27 @@ function showToast(msg,type){
   t.style.background=type==='w'?'#d97706':type==='d'?'#dc2626':'#16a34a';
   t.style.display='block';clearTimeout(toastT);
   toastT=setTimeout(()=>t.style.display='none',2800);
+  // v16.16: har natije par halka kampan — kaam hua ya nahi, bina dekhe pata chale
+  // (jahan function ne khud haptic diya hai wahan dobara nahi)
+  try{
+    const h0=_hapAt,m=String(msg||'');
+    // thoda ruk ke: agar function ne turant khud haptic diya to ye wala nahi (ek hi saaf kampan)
+    setTimeout(()=>{try{if(_hapAt!==h0||Date.now()-_hapAt<=450)return;
+      if(type==='d'||/^\s*(❌|⛔|🔴)/.test(m))haptic('error');
+      else if(type==='w'||/^\s*(⚠️|🔒)/.test(m))haptic('warn');
+      else haptic('done');
+    }catch(e){}},0);
+  }catch(e){}
 }
 function speak(msg,lang){
   try{const u=new SpeechSynthesisUtterance(msg);u.lang=lang||'en-IN';u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  // v16.16: jahan awaaz, wahan kampan bhi (agar function ne abhi-abhi khud nahi diya)
+  try{
+    const h0=_hapAt,m=String(msg||'');
+    setTimeout(()=>{try{if(_hapAt!==h0||Date.now()-_hapAt<=450)return;
+      haptic(/fail|not |nahi|galat|mix|pehle se|already|ravivaar|secondary/i.test(m)?'warn':'done');
+    }catch(e){}},0);
+  }catch(e){}
 }
 
 // Hindi mein date bolne ka function
@@ -2591,10 +2641,15 @@ function speakNextDate(isoDate){
     speak("Next date "+day+" "+monthHi);
   }catch(e){}
 }
+let _hapAt=0;   // aakhri "natija" kampan kab hua (button-tap wala nahi ginta)
 function haptic(type){
   try{
     if(!navigator.vibrate)return;
+    _hapAt=Date.now();
+    if(type==='ok')type='success';        // purane code mein 'ok'/'light' likha tha — wo chalte hi nahi the
+    else if(type==='light')type='tap';
     if(type==='success')navigator.vibrate(55);
+    else if(type==='done')navigator.vibrate(35);   // kaam ho gaya — halka
     else if(type==='scan')navigator.vibrate(30);
     else if(type==='tap')navigator.vibrate(12); // subtle UI feedback
     else if(type==='error')navigator.vibrate([100,50,100,50,100]); // strong triple pulse
@@ -2602,6 +2657,17 @@ function haptic(type){
     else if(type==='warn')navigator.vibrate(120);
   }catch(e){}
 }
+// v16.16: har button/action dabane par bahut halka kampan (8ms) — "dab gaya" mehsoos ho.
+// Natija (ho gaya / galti) wala kampan alag se toast/speak/haptic deta hai.
+document.addEventListener('click',function(ev){
+  try{
+    if(!navigator.vibrate)return;
+    const el=ev.target&&ev.target.closest&&ev.target.closest('button,[onclick],a[href],label,.db,.bnb,.chip,[role="button"],input[type="checkbox"],input[type="radio"]');
+    if(!el||el.disabled)return;
+    if(Date.now()-_hapAt<120)return;
+    navigator.vibrate(8);
+  }catch(e){}
+},true);
 // Red flash overlay — screen red flash for critical errors
 function redFlash(){
   let el=document.getElementById('_redFlash');
@@ -3369,7 +3435,7 @@ function unplacedRender(){
         <span style="font-size:13px;font-weight:800;color:var(--navy)">${esc(f.caseno)}</span>
         <span style="background:#16a34a;color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px">✓ Received ${fmtD(f.recvDate)}</span>
       </div>
-      ${f.partyname?`<div style="font-size:11px;color:var(--mu);font-weight:600;margin-bottom:6px">👤 ${esc(f.partyname)}${f.section?' · '+esc(f.section):''}${f.ps?' · '+esc(f.ps):''}</div>`:''}
+      ${f.partyname?`<div style="font-size:11px;color:var(--mu);font-weight:600;margin-bottom:6px">👤 ${esc(f.partyname)}${f.section?' · '+esc(secShort(f.section)):''}${f.ps?' · '+esc(f.ps):''}</div>`:''}
       <input type="text" value="${esc(f.remark)}" placeholder="Remark likho..."
         oninput="unplacedSetRemark('${kj}',this.value)"
         style="width:100%;padding:7px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12px;font-family:inherit;box-sizing:border-box">
@@ -3915,7 +3981,7 @@ async function openPgAudit(){
       h+='<div style="background:var(--sur);border:1px solid var(--bdr);border-left:3px solid '+COL[r.type]+';border-radius:9px;padding:10px 12px;margin-bottom:7px">'
         +'<div style="font-size:14px;font-weight:700;color:var(--navy)">'+esc(r.caseno)+'</div>'
         +(r.partyname?'<div style="font-size:12px;color:var(--txt);margin-top:2px">'+esc(r.partyname)+'</div>':'')
-        +(r.section||r.ps?'<div style="font-size:11px;color:var(--mu);margin-top:2px">'+esc([r.section,r.ps].filter(Boolean).join(' · '))+'</div>':'')
+        +(r.section||r.ps?'<div style="font-size:11px;color:var(--mu);margin-top:2px">'+esc([secShort(r.section),r.ps].filter(Boolean).join(' · '))+'</div>':'')
         +'<div style="font-size:11.5px;font-weight:700;color:'+COL[r.type]+';margin-top:6px">'+esc(r.label)+'</div>'
         +'<div style="font-size:11.5px;color:var(--mu);margin-top:3px">📍 '+esc(r.where)+'</div>'
         +'</div>';
@@ -4003,7 +4069,34 @@ function getPgToOfficeList(){
   });
   return list;
 }
+// ═══ RP / SP (v16.15) — Peshgar ka haal CFM table mein ═══
+// RP = Received by Peshgar (CFM se Sent hui file Peshgar ne le li)  → "✓ Sent" ke neeche
+// SP = Sent by Peshgar (Peshgar ne file office ko bhej di)          → "✓ Recv." ke upar
+// Peshgar ka data wahi jo "Peshgar Miss" padhta hai (peshgar/{date}) — kuch likha nahi jaata.
+function pgRecFor(r){
+  try{
+    const cn=String(r&&r.caseno||'').toUpperCase().trim();if(!cn)return null;
+    let x=_pgData&&_pgData[cn];
+    // Pichli date se pending file — uski bhejne wali date ka Peshgar record
+    if(!x&&r._pendingPrev&&r._pendingPrev.workDate&&_pgAllCache){const m=_pgAllCache[r._pendingPrev.workDate];x=m&&m[cn];}
+    return x||null;
+  }catch(e){return null;}
+}
+let _pgMarkSig='';
+function pgMarksRefresh(){
+  try{
+    if(typeof cData==='undefined'||!cData||!cData.length)return;
+    const sig=cData.map(r=>{const p=pgRecFor(r);return p?((p.received?'R':'')+(p.sentToOffice?'S':'')):'';}).join('|');
+    if(sig===_pgMarkSig)return;
+    // Remark type ho raha ho to table dobara mat banao (focus/likha hua na toote) — thodi der baad
+    const ae=document.activeElement;
+    if(ae&&ae.closest&&ae.closest('#cfmTable')&&/INPUT|TEXTAREA/.test(ae.tagName)){clearTimeout(pgMarksRefresh._t);pgMarksRefresh._t=setTimeout(pgMarksRefresh,2000);return;}
+    _pgMarkSig=sig;
+    drawTable(getFiltered());
+  }catch(e){}
+}
 function updatePgMiss(){
+  try{setTimeout(pgMarksRefresh,0);}catch(e){}
   const el=document.getElementById('pgMissCount');if(!el)return;
   const card=document.getElementById('pgMissCard');
   const normal=getPgMissList();
@@ -4698,7 +4791,7 @@ const TR_CASE_MAP={
   "arbitration":"ARB","assesement appeal":"AssA","assessment appeal":"AssA",
   "bail application":"BA","ba":"BA","ceiling appeal":"CA","civil appeal":"CivA",
   "civil reivision":"CR","civil revision":"CR","claim petition":"CP","cp":"CP",
-  "complaint cases":"CC","cc":"CC","contempt":"CONT",
+  "complaint cases":"CC","complaint case":"CC","cc":"CC","contempt":"CONT",
   "cri. case":"CRI","cri case":"CRI","cri":"CRI","criminal case":"CRI",
   "criminal appeal":"CrA","criminal bail cancellation":"CBC",
   "criminal misc.":"CM","criminal misc":"CM","cm":"CM",
@@ -4761,7 +4854,7 @@ const TR_SEC_MAP=[
   ["limitation act","LA"],["indian contract act","ICA"],["contract act","CA"],
   ["companies act","CoA"],["partition act","PA"],
   ["benami transactions (prohibition) act","BTA"],["consumer protection act","CPA"],
-  ["negotiable instruments act","NIA"],["motor vehicles act","MVA"],["motor vehicle act","MVA"],
+  ["negotiable instruments act","NI Act"],["motor vehicles act","MVA"],["motor vehicle act","MVA"],
   ["hindu marriage act","HMA"],["hindu succession act","HSA"],
   ["hindu minority and guardianship act","HMGA"],
   ["guardians and wards act","GWA"],["guardian and wards act","GWA"],
@@ -4801,6 +4894,75 @@ const TR_SEC_MAP=[
   ["ipc","IPC"],["crpc","CrPC"],["cpc","CPC"],
   ["ndps","NDPS"],["pocso","POCSO"],["uapa","UAPA"],["pmla","PMLA"],["fema","FEMA"],["mva","MVA"],
 ];
+// ═══ ACT SHORT FORM (v16.15) — Section mein lambe act ke naam chhote ═══
+// 1) Jaani-pehchaani list (Translate wali TR_SEC_MAP + ye extra) — EK section mein
+//    jitne bhi act hon, SAB chhote (pehle sirf pehla hota tha).
+// 2) List mein nahi → har shabd ka pehla akshar: "Negotiable Instrument Act" → "NI Act",
+//    "Indian Penal Code" → "IPC", "Bharatiya Nyaya Sanhita" → "BNS".
+//    Act wale naam par " Act" bana rehta hai; Code/Sanhita/Adhiniyam ka akshar judta hai.
+// Sirf DIKHANE ke liye — asli data (Excel, Firebase, backup) nahi badalta.
+const SEC_EXTRA_MAP=[
+  ["negotiable instruments act","NI Act"],["negotiable instrument act","NI Act"],["n.i. act","NI Act"],["n.i.act","NI Act"],["niact","NI Act"],
+  ["central excises act","EX"],["prevention of food adultration act","PF"],["prevention of food adulteration act","PF"],
+  ["uttar pradesh control of goondas act","Goonda"],["uttar pradesh control of gundas act","Goonda"],["u.p. control of goondas act","Goonda"],["up control of goondas act","Goonda"],
+  ["prevention of damage to public property act","PDPP Act"],["prevention of damage of public property act","PDPP Act"],["damage of public property act","PDPP Act"],
+  ["damage to public property act","PDPP Act"],["public property detecement act","PDPP Act"],["prevention of public property act","PDPP Act"],
+  ["n.d.p.s.act","NDPS"],["n.d.p.s. act","NDPS"],["ndps act","NDPS"],
+  ["norcotic drugs and pslychotropic substance a ct","NDPS"],["narcotic drugs and psychotropic substance act","NDPS"],
+  ["indian arms act","Arms Act"],["code of criminal procedure","CrPC"],["indian penal code","IPC"],
+  ["u.p. gangsters and anti-social activities (prevention) act","Gang"],["up gangsters and anti-social activities (prevention) act","Gang"],
+  ["u.p. gangsters and anti social activities (prevention) act","Gang"],
+  ["gangsters and anti-social activities (prevention) act","Gang"],["gangsters and anti social activities (prevention) act","Gang"],
+  ["gangsters and anti-social activities prevention act","Gang"],
+];
+const SEC_SKIP=new Set(['of','the','and','or','for','a','an','in','to','at','by','with','under','on','from','&','vis','a-vis']);
+let _secRes=null;const _secCache=new Map();
+function _secCompile(){
+  if(_secRes)return _secRes;
+  const all=SEC_EXTRA_MAP.concat(typeof TR_SEC_MAP!=='undefined'?TR_SEC_MAP:[]);
+  _secRes=all.map(([from,to])=>[new RegExp('(^|[^a-z])('+String(from).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s*')+')(?![a-z])','gi'),to]);
+  return _secRes;
+}
+// Pehle se chhota naam (IPC, CrPC, BNS, NDPS) — 2-4 akshar, 2+ capital
+function _secIsAbbr(t){return /^[A-Z][A-Za-z]{1,3}$/.test(t)&&(t.match(/[A-Z]/g)||[]).length>=2;}
+function _secInitials(phrase,kw){
+  const toks=phrase.replace(/[()]/g,' ').split(/\s+/).filter(Boolean);
+  // Shuru ke pehle se chhote (IPC, CrPC, BNS) ya "and/of" jaise shabd — act ke naam ka hissa nahi
+  while(toks.length&&(SEC_SKIP.has(toks[0].toLowerCase())||_secIsAbbr(toks[0])))toks.shift();
+  const sig=toks.filter(w=>!SEC_SKIP.has(w.toLowerCase().replace(/[.,]/g,'')));
+  if(sig.length<2)return null;
+  const ini=sig.map(w=>{const c=w.replace(/[^A-Za-z]/g,'');if(!c)return '';return (/^[A-Z]{2,4}$/.test(c))?c:c[0].toUpperCase();}).join('');
+  if(!ini)return null;
+  const k=kw.toLowerCase();
+  return k==='act'?ini+' Act':ini+kw[0].toUpperCase();
+}
+function secShort(text){
+  if(text==null)return '';
+  const src=String(text);
+  if(!src.trim()||!/[A-Za-z]{4,}/.test(src))return src;
+  const c=_secCache.get(src);if(c!==undefined)return c;
+  let s=src;
+  for(const [re,to] of _secCompile()){re.lastIndex=0;if(re.test(s)){re.lastIndex=0;s=s.replace(re,(m,pre)=>pre+to);}}
+  // List mein nahi — pehle akshar (sirf jahan 2+ asli shabd + Act/Code/Sanhita/Adhiniyam)
+  s=s.replace(/(^|[^A-Za-z.)])((?:[A-Za-z][A-Za-z.'\-]*\s*(?:\([^()]{0,60}\)\s*)?){2,12}?)(Act|Code|Sanhita|Adhiniyam)(?![A-Za-z])/gi,(m,pre,phrase,kw)=>{
+    const ini=_secInitials(phrase,kw);
+    if(!ini)return m;
+    // shuru ke chhote token (jaise "IPC and") wapas rakho
+    const toks=phrase.trim().split(/\s+/);const lead=[];
+    while(toks.length&&(SEC_SKIP.has(toks[0].toLowerCase())||_secIsAbbr(toks[0])))lead.push(toks.shift());
+    const keep=lead.filter(t=>t.toLowerCase()!=='the');   // 'THE' act ka hissa — chhodo; 'IPC and' jaise rakho
+    return pre+(keep.length?keep.join(' ')+' ':'')+ini;
+  });
+  s=s.replace(/\s{2,}/g,' ').trim();
+  // CIS se kabhi section do baar chipka aata hai ("IPC--323,504IPC--323,504") — dikhane mein ek baar
+  if(s.length>=8&&s.length%2===0&&s.slice(0,s.length/2)===s.slice(s.length/2))s=s.slice(0,s.length/2);
+  // Chipke hue act alag dikhen: "BNSS--125(2)BNS--281" → "BNSS--125(2) BNS--281"
+  s=s.replace(/([0-9)\]])(?=[A-Z][A-Za-z.]{1,12}(?: Act)?\s*--)/g,'$1 ');
+  if(_secCache.size>5000)_secCache.clear();
+  _secCache.set(src,s);
+  return s;
+}
+
 
 let _trData=[]; // processed translated data
 
@@ -4843,6 +5005,8 @@ function trAutoAbbrev(text){
 }
 function trShortenSection(text){
   if(!text)return text;
+  // v16.15: ek hi niyam — secShort (saare act, list + pehle akshar)
+  try{const r=secShort(text);if(r!==String(text))return r;}catch(e){}
   let s=String(text).trim();
 
   // Extract trailing numbers/sections first (e.g. "302", "35/3", "302/34 IPC")
@@ -4896,18 +5060,40 @@ function trShortenHindi(text){
   return s.trim();
 }
 const _trSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const _data_rows=d=>Math.max(0,(d||[]).length-1);   // header chhod ke
+// v16.15: fail hone par ab chup-chaap English nahi — _trFail ginti hoti hai (aakhir mein saaf batate hain).
+// Ek hi naam (jaise "State vs ...") dobara aaye to cache se — tez + Google par kam bojh.
+let _trFail=0;const _trCache=new Map();
 async function trTranslate(text,retries=5){
+  const key=String(text).trim();
+  if(_trCache.has(key))return _trCache.get(key);
   for(let i=0;i<=retries;i++){
     try{
       const res=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(text)}`);
       if(!res.ok)throw new Error('HTTP '+res.status);
       const data=await res.json();
-      return data[0].map(d=>d[0]).join('');
+      const out=data[0].map(d=>d[0]).join('');
+      if(_trCache.size>3000)_trCache.clear();
+      _trCache.set(key,out);
+      return out;
     }catch(err){
-      if(i<retries){await _trSleep(800*(i+1));}
-      else return text;
+      // Net hi band ho to 5 baar ruk-ruk ke try karne ka fayda nahi (har row par ~12 sec jaate the)
+      if(i<retries&&navigator.onLine!==false){await _trSleep(800*(i+1));}
+      else{_trFail++;return text;}
     }
   }
+}
+// Header se column pehchano (Case No / Party / Section) — na mile to purana kram 1,2,3
+function trFindCols(hdr){
+  const n=v=>String(v||'').toLowerCase().replace(/[^a-z]/g,'');
+  const h=(hdr||[]).map(n);
+  const f=(keys)=>h.findIndex(x=>x&&keys.some(k=>x===k||x.includes(k)));
+  let c=f(['caseno','casenumber','casenum','caseid','filingno','regno']);
+  let p=f(['partyname','party','parties','petitioner','accused']);
+  let sct=f(['section','actsection','acts','underact','offence']);
+  if(c<0)c=1;if(p<0)p=2;if(sct<0)sct=3;
+  if(new Set([c,p,sct]).size<3){c=1;p=2;sct=3;}
+  return {c,p,s:sct};
 }
 
 async function trProcess(){
@@ -4928,23 +5114,33 @@ async function trProcess(){
       const rows=rawRows.filter((r,i)=>i===0||r.some(cell=>String(cell||'').trim()!==''));
       trSetStatus(`📊 ${rows.length-1} actual rows mili (blank rows hata di)`);
       const maxCols=rows.reduce((m,r)=>Math.max(m,r.length),0);
+      const C=trFindCols(rows[0]);
+      _trFail=0;let _hits=0;const _t0=Date.now();
       for(let i=0;i<rows.length;i++){
         const row=[...rows[i]];
         while(row.length<maxCols)row.push('');
         if(i===0){_trData.push(row);continue;}
-        if(row[1]!==null&&row[1]!==''&&row[1]!==undefined)row[1]=trShortenCaseNo(row[1]);
-        if(row[2]!==null&&row[2]!==''&&row[2]!==undefined){
-          trSetStatus(`🔤 Row ${i}/${rows.length-1} — "${String(row[2]).substring(0,35)}"`);
-          const hindi=await trTranslate(String(row[2]));
-          row[2]=trShortenHindi(hindi);
-          await _trSleep(100);
+        if(row[C.c]!==null&&row[C.c]!==''&&row[C.c]!==undefined)row[C.c]=trShortenCaseNo(row[C.c]);
+        if(row[C.p]!==null&&row[C.p]!==''&&row[C.p]!==undefined){
+          trSetStatus(`🔤 Row ${i}/${rows.length-1} — "${String(row[C.p]).substring(0,35)}"`);
+          const _cached=_trCache.has(String(row[C.p]).trim());
+          const hindi=await trTranslate(String(row[C.p]));
+          row[C.p]=trShortenHindi(hindi);
+          if(_cached)_hits++;else await _trSleep(100);
         }
-        if(row[3]!==null&&row[3]!==''&&row[3]!==undefined)row[3]=trShortenSection(row[3]);
+        if(row[C.s]!==null&&row[C.s]!==''&&row[C.s]!==undefined)row[C.s]=trShortenSection(row[C.s]);
         _trData.push(row);
         trSetProgress(Math.round(i/rows.length*100));
       }
       trSetProgress(100);
-      trSetStatus(`✅ Complete! ${_trData.length} rows process hui. View/Download/Upload karein.`);
+      const _sec=Math.round((Date.now()-_t0)/1000);
+      if(_trFail>0){
+        // Jhoothi safalta nahi — kitne naam English hi reh gaye, saaf batao
+        trSetStatus(`⚠️ ${_data_rows(_trData)} rows process hui, par ${_trFail} naam translate NAHI hue (English hi rahe — net/Google dikkat). Dobara Process karo. (${_sec}s)`);
+        showToast(`⚠️ ${_trFail} naam Hindi mein nahi badle — dobara try karo`,'w');
+      }else{
+        trSetStatus(`✅ Complete! ${_data_rows(_trData)} rows process hui${_hits?` (${_hits} naam dobara aaye — cache se)`:''} · ${_sec}s. View/Download/Upload karein.`);
+      }
       trSetBtns('done');
     }catch(err){trSetStatus('❌ Error: '+err.message);trSetBtns('idle');}
   };
@@ -5472,8 +5668,13 @@ function getRemarkTags(remark){
 }
 function renderRemarkTags(remark){
   const tags=getRemarkTags(remark);
-  if(!tags.length)return '';
-  return tags.map(t=>'<span style="display:inline-block;background:'+t.color+';color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:7px;margin-left:3px;letter-spacing:.3px" title="Remark mein \''+t.word+'\' hai">'+t.label+'</span>').join('');
+  // v16.15: khaas shabd (Jail/Old…) ke alawa jo bhi likha ho — wo bhi case no ke saath dikhe
+  let rest=String(remark||'');
+  tags.forEach(t=>{rest=rest.replace(new RegExp('\\b'+t.word+'\\b','ig'),' ');});
+  rest=rest.replace(/[\s,;.\-–|/]+/g,' ').trim();
+  const restHtml=rest?'<span class="rmk-chip" title="Remark mein: '+esc(String(remark))+'">📝 '+esc(rest.length>40?rest.slice(0,40)+'…':rest)+'</span>':'';
+  if(!tags.length)return restHtml;
+  return tags.map(t=>'<span style="display:inline-block;background:'+t.color+';color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:7px;margin-left:3px;letter-spacing:.3px" title="Remark mein \''+t.word+'\' hai">'+t.label+'</span>').join('')+restHtml;
 }
 
 
@@ -5581,7 +5782,11 @@ function drawTable(data){
         row+=`<td><span class="td-caseno" onclick="openCaseDetail('${cj}')">${esc(r.caseno)}</span>${ppBadge}${upBadge}${renderRemarkTags(r.remark)}${bundleLocBadge(r)}${ftagBadge(r.caseno)}</td>`;
       }else if(k==="partyname"){
         row+=`<td><span class="td-party">${esc(r[k]||"")}</span></td>`;
-      }else if(k==="section"||k==="ps"){
+      }else if(k==="section"){
+        // Act ke lambe naam chhote dikhao (NI Act, IPC…) — poora naam tap/hover par
+        const _sv=String(r[k]||""),_ss=secShort(_sv);
+        row+=`<td><span class="td-meta"${_ss!==_sv?` title="${esc(_sv)}"`:''}>${esc(_ss)}</span></td>`;
+      }else if(k==="ps"){
         row+=`<td><span class="td-meta">${esc(r[k]||"")}</span></td>`;
       }else if(k==="remark"){
         const ca=String(r.caseno).replace(/"/g,'&quot;'),cj=String(r.caseno).replace(/\\/g,'\\\\').replace(/'/g,"\\'"),va=String(r[k]||"").replace(/"/g,'&quot;');
@@ -5594,9 +5799,11 @@ function drawTable(data){
         const nd=r.nextdate||'';
         row+=`<td><input type="date" value="${nd}" style="border:none;background:transparent;font-size:12px;color:${nd?'var(--txt)':'var(--mu)'};width:115px;cursor:pointer;padding:3px 2px;font-family:inherit" onchange="updateNextDate('${cj}',this.value)" ${r._disposed?'disabled':''} title="${r._disposed?'Disposed file':'Click karke date change karo'}"></td>`;
       }else if(k==="sent"&&r.sent==="Sent"){
-        row+='<td><span class="td-badge-sent">✓ Sent</span></td>';
-      }else if(k==="received"&&r.received==="Received"){
-        row+='<td><span class="td-badge-recv">✓ Recv.</span></td>';
+        const _pg=pgRecFor(r);
+        row+='<td><span class="td-badge-sent">✓ Sent</span>'+(_pg&&_pg.received?'<span class="pg-mk rp" title="Received by Peshgar — Peshgar ne ye file le li">RP</span>':'')+'</td>';
+      }else if(k==="received"&&(r.received==="Received"||(pgRecFor(r)||{}).sentToOffice)){
+        const _pg=pgRecFor(r);
+        row+='<td>'+(_pg&&_pg.sentToOffice?'<span class="pg-mk sp" title="Sent by Peshgar — Peshgar ne office ko bhej di">SP</span>':'')+(r.received==="Received"?'<span class="td-badge-recv">✓ Recv.</span>':'')+'</td>';
       }else{
         row+=`<td><span class="td-meta">${esc(r[k]||"")}</span></td>`;
       }
@@ -5747,7 +5954,7 @@ async function openCaseDetail(cn){
 
   const rows=[
     ['Party',r.partyname||'—'],
-    ['Section',r.section||'—'],
+    ['Section',r.section?(secShort(r.section)!==r.section?secShort(r.section)+'  ('+r.section+')':r.section):'—'],
     ['PS',r.ps||'—'],
     ['Sent',r.sent==='Sent'?'✅ Sent ('+fmtD(r.sentdate)+')':'⏳ Pending'],
     ['Received',r.received==='Received'?'✅ Received ('+fmtD(r.receiveddate)+')':'⏳ Pending'],
@@ -6799,6 +7006,68 @@ async function bInit(){
   bRenderAdd();
   function rebuildMoveMDG(){bBDG('bm-mdg',bMMD,d=>{bMMD=d;bUpdateMP();bBuildMoveCR();rebuildMoveMDG();});}
   rebuildMoveMDG();bBuildMoveCR();bUpdateSP();bUpdateMP();bUpdateST();
+  // Sub-tabs ki pichli pasand wapas (Add + Grid)
+  try{bAddMode(_bAddMode);}catch(e){}
+  try{document.querySelectorAll('#b-gridsub button').forEach(b=>b.classList.toggle('on',b.dataset.gm===_gridMode));_subdateView=(_gridMode==='sub');const rb=document.getElementById('rbtn');if(rb)rb.style.visibility=(_gridMode==='date')?'visible':'hidden';}catch(e){}
+}
+// ═══ BUNDLE SUB-TABS (v16.15) ═══
+// Add Files → Files (sub-date) | Special Category | Manually | Free Add
+// Grid View → Date-wise | Sub-date View | Special Category
+let _bAddMode='files';
+try{const m=localStorage.getItem('cm_bAddMode');if(['files','cat','manual','free'].includes(m))_bAddMode=m;}catch(e){}
+const _BAM_TXT={files:['Files Add Karo','Date + Column chuno (zaroorat ho to Sub-date), phir 📷 Bundle Scan'],
+  cat:['Special Category','Category + Column chuno (date chahiye to wo bhi), phir 📷 Bundle Scan'],
+  manual:['Manually Add','Date ya Category + Column chuno, neeche number type karo'],
+  free:['Free Add','Date ya Category + Column chuno — bina CFM check seedha add']};
+function bAddMode(m,silent){
+  if(!_BAM_TXT[m])m='files';
+  const prev=_bAddMode;_bAddMode=m;
+  try{localStorage.setItem('cm_bAddMode',m);}catch(e){}
+  const v=document.getElementById('bview-add');if(v)v.dataset.am=m;
+  document.querySelectorAll('#b-addsub button').forEach(b=>b.classList.toggle('on',b.dataset.am===m));
+  const t=document.getElementById('b-am-ttl'),u=document.getElementById('b-am-sub');
+  if(t)t.textContent=_BAM_TXT[m][0];if(u)u.textContent=_BAM_TXT[m][1];
+  // Files tab mein category ka koi matlab nahi — chuni ho to hata do (date wapas dikhegi)
+  if(m==='files'&&bActiveCat){bClearCat();try{applyLastColForSlot();}catch(e){}}
+  // Category tab: chhupi date/sub-date par kuch na jaaye — sub-date hata do
+  if(m==='cat'&&bASD!==null){try{bClearSD();}catch(e){}}
+  if(silent)return;
+  try{bResetSlotConfirm();}catch(e){}
+  try{bRenderColButtons();}catch(e){}
+  try{bRenderAdd();}catch(e){}
+  try{if(bActiveCat)document.querySelectorAll('#b-mdg .db').forEach(b=>b.classList.remove('on'));}catch(e){}
+  try{bRenderCatDate();bUpdateSP();bUpdateST();}catch(e){}
+  if(m==='manual')setTimeout(()=>{const i=document.getElementById('b-mi');if(i)i.focus();},80);
+  if(m==='free')setTimeout(()=>{const i=document.getElementById('b-fmi');if(i)i.focus();},80);
+}
+let _gridMode='date';
+try{const g=localStorage.getItem('cm_bGridMode');if(['date','sub','cat'].includes(g))_gridMode=g;}catch(e){}
+function bGridMode(m){
+  if(!['date','sub','cat'].includes(m))m='date';
+  _gridMode=m;_subdateView=(m==='sub');
+  try{localStorage.setItem('cm_bGridMode',m);}catch(e){}
+  document.querySelectorAll('#b-gridsub button').forEach(b=>b.classList.toggle('on',b.dataset.gm===m));
+  const rb=document.getElementById('rbtn');if(rb)rb.style.visibility=(m==='date')?'visible':'hidden';
+  bRenderGrid();
+}
+function bRenderCatGrid(){
+  const gc=document.getElementById('bgc');if(!gc)return;
+  const byCat={};
+  Object.values(bFiles).forEach(f=>{if(f&&!f.hidden&&f.cat)(byCat[f.cat]=byCat[f.cat]||[]).push(f);});
+  const tot=Object.values(byCat).reduce((s,a)=>s+a.length,0);
+  let h=`<div style="background:#eef2ff;border-radius:10px;padding:9px 13px;margin-bottom:12px;font-size:12px;font-weight:600;color:var(--blue)">📂 Special Categories — kul ${tot} file${tot!==1?'s':''}</div>`;
+  BUNDLE_CATS.forEach(cat=>{
+    const arr=byCat[cat]||[];
+    const miss=arr.filter(f=>f.st==='missing').length;
+    // column-wise ginti (A-3 · B-5)
+    const byCol={};arr.forEach(f=>{byCol[f.col]=(byCol[f.col]||0)+1;});
+    const pills=Object.keys(byCol).sort((a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true})).map(c=>`<span style="background:#e8f0fe;color:var(--blue);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700">${esc(dispCol(c))}-${byCol[c]}</span>`).join('');
+    h+=`<div style="background:${arr.length?'var(--sur)':'var(--sur2)'};border:1.5px solid ${miss?'#fca5a5':'var(--bdr)'};border-radius:var(--r12);padding:11px 14px;margin-bottom:8px;cursor:pointer;${arr.length?'':'opacity:.5'}" onclick="bOSlotCat('${cat}')">`
+      +`<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:14px;font-weight:700;color:var(--navy)">${CAT_LABELS[cat]||cat}${miss?` <span style="color:var(--red);font-size:11px">⚠ ${miss} missing</span>`:''}</span>`
+      +`<span style="background:#e8f0fe;color:var(--blue);font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700">${arr.length} files</span></div>`
+      +(pills?`<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${pills}</div>`:'')+`</div>`;
+  });
+  gc.innerHTML=h;
 }
 function swBV(v){
   if(v==='audit'){try{audRenderAll();}catch(e){}}
@@ -7713,7 +7982,7 @@ function audCisRenderList(){
       +'<div style="font-size:13.5px;font-weight:800;color:var(--navy)">'+(r.sr?'<span style="color:var(--mu);font-weight:600;font-size:11px">#'+esc(r.sr)+'</span> ':'')+esc(r.short)+(r.tag?' <span class="ftag">🏷 '+esc(r.tag)+'</span>':'')+'</div>'
       +(r.short!==r.cn?'<div style="font-size:10.5px;color:var(--mu)">'+esc(r.cn)+'</div>':'')
       +((r.pnh||r.pn)?'<div style="font-size:12px;color:var(--txt);margin-top:1px">👤 '+esc(r.pnh||r.pn)+'</div>':'')
-      +(r.sec?'<div style="font-size:11px;color:var(--mu)">'+esc(r.sec)+'</div>':'')
+      +(r.sec?'<div style="font-size:11px;color:var(--mu)">'+esc(secShort(r.sec))+'</div>':'')
       +'</div></div>'
       +'<div style="font-size:11.5px;font-weight:600;color:'+(colr[r.cat]||'var(--navy)')+';margin-top:4px">'+esc(AUD_CIS_LBL[r.cat]||r.cat)+(r.where&&r.cat!=='tag'?' — <span style="color:var(--navy);font-weight:500">'+esc(r.where)+'</span>':'')+'</div>'
       +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
@@ -7887,6 +8156,7 @@ async function raStart(){
   _ra={md:raMD,sd:raSD,col:raCol,startAt:Date.now(),items:[]};_raUndo=[];_raLast=null;_raResult=null;
   if(!(await _raSaveSess())){_ra=null;return;}
   try{actLog('bundleReAdd');}catch(e){}
+  try{speak('Re add shuru, '+raMD+(raSD!=null?', सब '+raSD:'')+', '+spellCol(raCol),'hi-IN');haptic('success');}catch(e){}
   raRender();
   setTimeout(()=>{const el=document.getElementById('raInput');if(el)el.focus();},150);
 }
@@ -7896,6 +8166,7 @@ async function raCancel(){
   const prev=_ra;_ra=null;
   if(!(await _raSaveSess())){_ra=prev;return;}
   _raUndo=[];_raLast=null;raRender();
+  try{speak('Cancel','en-IN');haptic('warn');}catch(e){}
 }
 
 // ── Scan / type ──
@@ -7910,7 +8181,7 @@ async function raCheckId(raw,by){
   const id=String(raw==null?'':raw).trim().toUpperCase();if(!id)return;
   const ck=_unpKey(id);
   if(ck==='|'){showToast('⚠️ Ye file number samajh nahi aaya','w');try{haptic('error');}catch(e){}return;}
-  if(_ra.items.some(x=>x.ck===ck)){_raLast={id,st:'dup'};raRender();try{haptic('tap');}catch(e){}return;}
+  if(_ra.items.some(x=>x.ck===ck)){_raLast={id,st:'dup'};raRender();try{speak('Pehle se scan','hi-IN');haptic('warn');}catch(e){}return;}
   let rec=null;
   try{if(!by||by==='type'||!_bAddCacheFreshAt||(Date.now()-_bAddCacheFreshAt)>3000){invalidateAllDatesCache();_bAddCacheFreshAt=Date.now();}rec=await getCFMRecordAllDates(id);}catch(e){rec=null;}
   let cfmDay=null;
@@ -7930,7 +8201,12 @@ async function raCheckId(raw,by){
   _raLast={id:fid,st:it.st,it};
   try{
     if(it.st==='wrong'){speak('Galat date. Sahi date '+cfmDay,'hi-IN');haptic('mismatch');redFlash();}
-    else haptic('ok');
+    else{
+      // Sahi file: kya hua + ab tak kitni (khaana bharte waqt ginti sunai de)
+      const n=_ra.items.filter(x=>x.incl).length;
+      const w={here:'ठीक',move:'दूसरी जगह से',back:'वापस',new:'नई'}[it.st]||'ठीक';
+      speak(w+', '+n,'hi-IN');haptic('success');
+    }
   }catch(e){}
   raRender();
 }
@@ -7939,13 +8215,13 @@ async function raToggleIncl(ck){
   if(it.st==='wrong'&&!it.incl&&!confirm('"'+it.id+'" ki CFM date '+it.cfmDay+' hai, aap Date '+_ra.md+' ka khaana bana rahe ho.\n\nFir bhi ise isi khaane mein Date '+_ra.md+' par rakhein?'))return;
   it.incl=!it.incl;
   if(!(await _raSaveSess())){it.incl=!it.incl;return;}
-  _raUndo.push({k:'incl',ck});raRender();
+  _raUndo.push({k:'incl',ck});raRender();try{haptic('done');}catch(e){}
 }
 async function raRemoveItem(ck){
   if(!_ra)return;const i=_ra.items.findIndex(x=>x.ck===ck);if(i<0)return;
   const [it]=_ra.items.splice(i,1);
   if(!(await _raSaveSess())){_ra.items.splice(i,0,it);return;}
-  _raUndo.push({k:'del',it,i});raRender();
+  _raUndo.push({k:'del',it,i});raRender();try{haptic('done');}catch(e){}
 }
 async function raUndo(){
   if(!_ra||!_raUndo.length){showToast('⚠️ Undo karne ko kuch nahi','w');return;}
@@ -7953,7 +8229,8 @@ async function raUndo(){
   if(u.k==='add'){const i=_ra.items.findIndex(x=>x.ck===u.ck);if(i>=0)_ra.items.splice(i,1);}
   else if(u.k==='incl'){const it=_ra.items.find(x=>x.ck===u.ck);if(it)it.incl=!it.incl;}
   else if(u.k==='del'){_ra.items.splice(Math.min(u.i,_ra.items.length),0,u.it);}
-  await _raSaveSess();_raLast=null;raRender();
+  const ok=await _raSaveSess();_raLast=null;raRender();
+  try{if(ok){speak('Undo','en-IN');haptic('done');}}catch(e){}
 }
 
 // ── Save: khaana naya ──
@@ -8016,6 +8293,7 @@ async function raCommit(){
     for(const id in prev)bFiles[id]=prev[id];
     invalidateBundleIdx();
     showToast('❌ SAVE FAIL — bundle mein KUCH nahi badla. Scan ki list waisi hi hai, dobara Save karo.','d');
+    try{speak('Save fail','en-IN');haptic('error');redFlash();}catch(e){}
     raRender();return;
   }
   try{scheduleBundlePush();}catch(e){}
@@ -8034,6 +8312,7 @@ async function raCommit(){
   _ra=null;await _raSaveSess();_raUndo=[];_raLast=null;
   _raResult=log;
   showToast('✅ '+log.label+' — khaana naya: '+pl.incl.length+' file(s)'+(log.removed.length?' · '+log.removed.length+' hati':''));
+  try{speak('Khaana save, '+pl.incl.length+' files','hi-IN');haptic('success');}catch(e){}
   raRender();
 }
 // Pichle Re-Add se hati file wapas purani jagah
@@ -8051,6 +8330,7 @@ async function raRestore(li,id){
   r.restored=1;try{await idbSM(RA_LOG_KEY,_raLog);}catch(e){}
   try{scheduleBundlePush();bRenderGrid();}catch(e){}
   showToast('↩️ '+id+' wapas: '+bLoc(rec));raRender();
+  try{speak('Wapas rakhi','hi-IN');haptic('success');}catch(e){}
 }
 
 // ── Suggestion: is khaane ki files sabse upar ──
@@ -8449,7 +8729,8 @@ function closeAnyModal(id){
 
 function bRenderGrid(){
   try{audRefreshSoon();}catch(e){}   // audit khula ho to us par bhi naya haal
-  if(_subdateView){bRenderSubdateView();return;} // sub-date view ON hai to wahi dikhao
+  if(_gridMode==='cat'){bRenderCatGrid();return;}
+  if(_subdateView||_gridMode==='sub'){bRenderSubdateView();return;} // sub-date view ON hai to wahi dikhao
   const gc=document.getElementById('bgc');
   const wdVal=document.getElementById('workDate')?.value||_localISO(new Date());
   const todayDay=parseInt(wdVal.split('-')[2]||new Date().getDate(),10);
@@ -8494,7 +8775,12 @@ function bRenderGrid(){
   </div>`;
   // Categories — group se
   const catUsed=BUNDLE_CATS.filter(cat=>byCat[cat]&&byCat[cat].length);
+  // v16.15: categories ab alag tab ("📂 Special Category") mein — yahan sirf ek line (file gum na lage)
   if(catUsed.length){
+    const _ct=catUsed.reduce((s,cat)=>s+byCat[cat].length,0),_cm=catUsed.reduce((s,cat)=>s+byCat[cat].filter(f=>f.st==='missing').length,0);
+    h+=`<button type="button" class="catToggle" onclick="bGridMode('cat')"><span class="ct-l">📂 Special Categories${_cm>0?` <span style="color:var(--red);font-size:10px;font-weight:700">⚠ ${_cm}</span>`:''}</span><span class="ct-c">${catUsed.length} · ${_ct} files ›</span></button>`;
+  }
+  if(false){
     // COLLAPSIBLE: pehle saari categories khuli hui dikhti thi aur date-wise
     // grid ko neeche dhakel deti thi. Ab ek header — us pe tap karke hi
     // khulti hain. Total count aur missing-warning header pe hi dikh jaate
@@ -8608,6 +8894,8 @@ function toggleRM(){bRM=!bRM;const b=document.getElementById('rbtn');b.textConte
 // "25 date ki file 13 sub-date pe D column mein rakhi hai" (overflow tracking).
 let _subdateView=false;
 function toggleSubdateView(){
+  // purana button ab sub-tab hai — compat ke liye
+  if(document.getElementById('b-gridsub')){bGridMode(_gridMode==='sub'?'date':'sub');return;}
   _subdateView=!_subdateView;
   const b=document.getElementById('sdvBtn');
   if(b){b.textContent=_subdateView?'✕ Normal Grid pe wapas':'📐 Sub-Date View — kaunsi file kis sub-date pe rakhi hai';b.style.background=_subdateView?'var(--teal)':'#fff';b.style.color=_subdateView?'#fff':'var(--teal)';}
@@ -8752,6 +9040,13 @@ function bRenderAdd(){
 function bEnableSD(){bASD=1;document.getElementById('b-sds').innerHTML='<div class="dgrid" id="b-sdg"></div>';document.getElementById('b-sdc').style.display='inline-block';bBDG('b-sdg',bASD,d=>{bASD=d;bResetSlotConfirm();bRenderColButtons();bRenderAdd();});bResetSlotConfirm();bRenderColButtons();bUpdateSP();bUpdateST();}
 function bClearSD(){bASD=null;document.getElementById('b-sds').innerHTML='<button class="sdadd" onclick="bEnableSD()">+ Sub-Date add karo (overflow)</button>';document.getElementById('b-sdc').style.display='none';bResetSlotConfirm();bRenderColButtons();bUpdateSP();bUpdateST();}
 function bUpdateSP(){
+  if(typeof _bAddMode!=='undefined'&&_bAddMode==='cat'&&!bActiveCat){
+    const t=document.getElementById('b-sp-t'),c=document.getElementById('b-sp-c');
+    if(t)t.textContent='— upar Category chuno —';if(c)c.textContent='';
+    const ex=document.getElementById('b-exbox');if(ex)ex.style.display='none';
+    const w=document.getElementById('b-mixw');if(w)w.style.display='none';
+    return;
+  }
   const slotKey=bActiveCat?bSK(0,null,bAC,bActiveCat):bSK(bAMD,bASD,bAC,null);
   const ex=(bSM()[slotKey]||[]);
   const slotLabel=bActiveCat?(CAT_LABELS[bActiveCat]+bCatDateTxt()+' — Col '+dispCol(bAC)):('Date '+bAMD+(bASD!=null?'/'+bASD:'')+' — Col '+dispCol(bAC));
@@ -8793,6 +9088,8 @@ async function _bSaveFailed(e){
 }
 
 async function bAddFile(rawId,fromScan){if(secondaryBlock(!!fromScan)){return false;}
+  // v16.15: "Special Category" tab mein category chuni hi nahi — chhupi date par galti se na jaaye
+  if(_bAddMode==='cat'&&!bActiveCat){showToast('⚠️ Pehle Special Category chuno','w');try{haptic('error');}catch(e){}return false;}
   // NULL/UNDEFINED GUARD: scanner ya koi caller kabhi null/undefined de de to
   // rawId.trim() par crash ho jaata tha. Ab chup-chaap false return.
   const id=String(rawId==null?'':rawId).trim().toUpperCase();if(!id)return false;
@@ -9025,7 +9322,9 @@ function handleBundleFreeScan(dec){
   _freeConfirmQueue=[id];
   bFreeShowNextConfirm();
 }
-function startBundleScan(){bUpdateST();openScan('bundle',`📷 Bundle → Date ${bAMD}${bASD!=null?'/'+bASD:''} ${dispCol(bAC)}`,false);}
+function startBundleScan(){
+  if(_bAddMode==='cat'&&!bActiveCat){showToast('⚠️ Pehle Special Category chuno','w');haptic('error');return;}
+  bUpdateST();openScan('bundle',`📷 Bundle → ${bActiveCat?((CAT_LABELS[bActiveCat]||bActiveCat)+bCatDateTxt()):('Date '+bAMD+(bASD!=null?'/'+bASD:''))} ${dispCol(bAC)}`,false);}
 async function handleBundleScan(dec){await bAddFile(dec,true);if(scanActive)bUpdateST();}
 function mmMixShow(){
   const w=document.getElementById('mm-mixw');if(!w)return;
@@ -9136,6 +9435,14 @@ function bRenderMoveForm(){
 function bmEnableSD(){bMSD=1;document.getElementById('bm-sds').innerHTML='<div class="dgrid" id="bm-sdg"></div>';document.getElementById('bm-sdc').style.display='inline-block';bBDG('bm-sdg',bMSD,d=>{bMSD=d;bRenderMoveForm();});bUpdateMP();}
 function bmClearSD(){bMSD=null;document.getElementById('bm-sds').innerHTML='<button class="sdadd" onclick="bmEnableSD()">+ Sub-Date add karo</button>';document.getElementById('bm-sdc').style.display='none';bUpdateMP();}
 function bUpdateMP(){try{const w=document.getElementById('bm-mixw');if(w){const mx=bMCat?null:bSlotMix(bMMD,bMSD,bMC,bMoveSkip());w.style.display=mx?'block':'none';w.textContent=mx?(bMixMsg(bMMD,mx)+'\n'+bFreeColsTxt(bMMD,bMSD,bMoveSkip())):'';w.style.whiteSpace='pre-line';}}catch(e){}document.getElementById('bm-prev').textContent=bMCat?`${CAT_LABELS[bMCat]||bMCat}${bMCatDate?' · Date '+bMCatDate:''} — ${dispCol(bMC)}`:`Date ${bMMD}${bMSD!=null?'/'+bMSD:''} — ${dispCol(bMC)}`;}
+// Move hone par bolke batao kahan gayi — "Moved, 5, बी" / "Moved, जेल, बी"
+function bSpeakMoved(n,md,sd,col,cat,catDate){
+  try{
+    const where=cat?(spellCat(cat)+(catDate?', '+catDate:'')):(md+(sd!=null?', सब '+sd:''));
+    speak((n>1?n+' files moved, ':'Moved, ')+where+', '+spellCol(col),'hi-IN');
+    haptic('success');
+  }catch(e){}
+}
 async function doBundleMove(){if(secondaryBlock()){return;}
   try{actLog("bundleMove");}catch(e){}
   // Category mode: md=0, sd=null, cat set. Date mode: cat=null.
@@ -9156,6 +9463,7 @@ async function doBundleMove(){if(secondaryBlock()){return;}
     for(const rawId of _ddSel){if(!bFiles[rawId])continue;applyTarget(bFiles[rawId]);if(!(await bSave(bFiles[rawId])))return;}
     scheduleBundlePush();
     showToast(`✅ ${_ddSel.size} files moved → ${targetLabel}`);
+    bSpeakMoved(_ddSel.size,bMMD,bMSD,bMC,bMCat,bMCatDate);
     _ddSel.clear();_bulkMoveMode=false;_ddSelMode=false;
     const btn=document.getElementById('bsd-sel-btn');if(btn){btn.textContent='☑ Select';btn.classList.remove('on');}
     document.getElementById('bsd-bulk-bar').style.display='none';
@@ -9165,14 +9473,31 @@ async function doBundleMove(){if(secondaryBlock()){return;}
   applyTarget(bFiles[bMoveId]);if(!(await bSave(bFiles[bMoveId])))return;
   scheduleBundlePush();
   showToast(`✅ Moved → ${targetLabel}`);
+  bSpeakMoved(1,bMMD,bMSD,bMC,bMCat,bMCatDate);
   closeBMModal();bRenderGrid();if(bSlot){bSlot=null;swBV('grid');}bRenderSearch();
 }
 let _bSearchT=null;
 // ═══ APP VERSION + KYA NAYA HAI ═══
 // Har nayi file par upar ek entry jodo — Health mein dikhta hai, taaki pata rahe
 // phone par kaunsa version chal raha hai aur kya badla (purani file wapas lagani ho to).
-const APP_BUILD='v16.14 · 03-12-2026';
+const APP_BUILD='v16.16 · 05-12-2026';
 const APP_CHANGELOG=[
+  {v:'v16.16',d:'05-12-2026',items:[
+    '🔁 Re-Add mein awaaz + kampan: shuru, har scan ("ठीक / नई / दूसरी जगह से / वापस" + ab tak ginti), pehle se scan, galat date, undo, cancel, save / save fail',
+    '📦 File move hone par bolta hai kahan gayi — "Moved, 5, बी" (Move button, bulk move, drag-drop sab mein)',
+    '📳 Jahan awaaz, wahan kampan · har button dabane par bahut halka kampan · har natija (✅ / ⚠️ / ❌) par alag kampan — bina dekhe pata chale kaam hua ya nahi',
+    '🐞 Kuch jagah kampan chalta hi nahi tha (galat naam "ok"/"light") — theek',
+  ]},
+  {v:'v16.15',d:'04-12-2026',items:[
+    '⚖️ Act ke lambe naam apne aap chhote: Negotiable Instrument Act → NI Act, Indian Penal Code → IPC, naya act → har shabd ka pehla akshar (list, case detail, miss card, audit, FIR — poora naam tap/hover par; Excel/backup mein asli)',
+    '📗 CFM table: "✓ Sent" ke neeche RP (Peshgar ne receive ki), "✓ Recv." ke upar SP (Peshgar ne office bheji) — Peshgar ka live data',
+    '📝 Remark mein jo bhi likho, case no ke neeche chip mein dikhe (Jail/Old jaise)',
+    '⚡ Header: Status chhota, Urgent bada · Urgent log: dobara bheji file ka naya chakkar (purana history mein), save fail ho to saaf error',
+    '🗂 Bundle → Add Files ke andar tab: Files (Sub-date) · Special Category · Manually · Free Add · Grid ke andar: Date-wise · Sub-date · Special Category',
+    '🌐 Translate: column header se pehchaan, fail hue naam ginti ke saath batata hai (jhootha ✅ nahi), dobara aaye naam cache se',
+    '🩺 Health: "Asli test" — bolna, QR scanner (asli QR bana ke padhta hai), camera, storage speed, list/grid/search speed, Firebase, translate — sab is phone par naap ke',
+    '🧾 Peshgar app (alag file): Sr.No aur kram ab CFM jaisa hi + act short form',
+  ]},
   {v:'v16.14',d:'03-12-2026',items:[
     '🗂 Grid ab ALMARI ke hisaab se: date kholo to us almari ke saare column kram se (khaali bhi) — har khaane mein kis date ki kitni files, mix ho to ⛔',
     'Khaana tap karo → usme rakhi SAARI files (sub-date wali bhi); is date ki jo files doosri almari mein hain wo alag dikhti hain',
@@ -9633,7 +9958,7 @@ async function cispSearch(){
       +'<button class="smb" style="background:#f1f5f9;color:var(--navy);border:1px solid var(--bdr);flex:0 0 auto" data-cn="'+esc(tl)+'" onclick="openTimeline(this.dataset.cn)">🕘 Kahani</button></div>'
       +(c.pn?'<div style="font-size:13.5px;font-weight:700;color:var(--txt);margin-top:4px">👤 '+esc(c.pn)+'</div>':'')
       +(r.pn&&r.pn!==c.pn?'<div style="font-size:12px;color:var(--mu)">'+esc(r.pn)+'</div>':'')
-      +'<div style="font-size:11.5px;color:var(--mu);margin-top:3px;line-height:1.4">'+(r.act?esc(r.act)+'<br>':'')+esc(r.ps||'')+' · FIR '+esc(r.fir)+(r.yr?'/'+esc(r.yr):'')+'</div>'
+      +'<div style="font-size:11.5px;color:var(--mu);margin-top:3px;line-height:1.4">'+(r.act?esc(secShort(r.act))+'<br>':'')+esc(r.ps||'')+' · FIR '+esc(r.fir)+(r.yr?'/'+esc(r.yr):'')+'</div>'
       +'<div style="margin-top:9px;font-size:13px;line-height:1.8;background:#f8fafc;border-radius:9px;padding:8px 11px">'
       +(c.found
         ?'<div>🗓 <b>Last working date:</b> '+(c.last?esc(fmtD(c.last))+' <span style="color:var(--mu);font-size:11.5px">('+esc(c.lastWhat)+')</span>':'—')+'</div>'
@@ -10003,7 +10328,7 @@ function sgUpdate(inp,cfg){
   box.innerHTML=_sgItems.map((r,i)=>{
     const tag=r.lbl?'<span class="sg-tag">'+esc(r.lbl)+'</span>':!r.src?'':r.src==='today'?'<span class="sg-tag sg-today">Aaj ki list</span>':r.src==='archive'?'<span class="sg-tag">Archive</span>':'<span class="sg-tag">'+esc(fmtD(r.src))+'</span>';
     return '<div class="sg-i" data-i="'+i+'"><div class="sg-cn">'+esc(r.cn)+' '+tag+'</div>'
-      +((r.pn||r.sec)?'<div class="sg-pt">'+esc(r.pn||'')+(r.sec?(r.pn?' · ':'')+esc(r.sec):'')+'</div>':'')+(ftagFor(r.cn)?'<div class="sg-pt">'+ftagBadge(r.cn)+'</div>':'')+'</div>';
+      +((r.pn||r.sec)?'<div class="sg-pt">'+esc(r.pn||'')+(r.sec?(r.pn?' · ':'')+esc(secShort(r.sec)):'')+'</div>':'')+(ftagFor(r.cn)?'<div class="sg-pt">'+ftagBadge(r.cn)+'</div>':'')+'</div>';
   }).join('');
   box.querySelectorAll('.sg-i').forEach(el=>el.addEventListener('click',()=>sgPick(parseInt(el.dataset.i,10))));
   box.style.display='block';_sgPlace();
@@ -10231,12 +10556,12 @@ async function onSlotDrop(e,md,sd,col,btn){
     const m0=mds[0],s0=(m0===P?null:P);
     {const mx=bSlotMix(m0,s0,col,new Set(ids));if(mx){showToast(bMixMsg(m0,mx),'d');try{haptic('error');}catch(e){}return;}}
     for(const f of fl){f.md=m0;f.sd=s0;f.col=col;invalidateBundleIdx();if(!(await bSave(f)))return;moved++;}
-    if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Almari ${P}-${dispCol(col)} (Date ${m0}${s0!=null?' / sub '+s0:''})`);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(P);bRenderSearch();}
+    if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Almari ${P}-${dispCol(col)} (Date ${m0}${s0!=null?' / sub '+s0:''})`);bSpeakMoved(moved,m0,s0,col,null,null);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(P);bRenderSearch();}
     return;
   }
   {const mx=bSlotMix(md,sd,col,new Set(ids));if(mx){showToast(bMixMsg(md,mx),'d');try{haptic('error');}catch(e){}return;}}
   for(const rawId of ids){if(!bFiles[rawId])continue;bFiles[rawId].md=md;bFiles[rawId].sd=sd;bFiles[rawId].col=col;if(!(await bSave(bFiles[rawId])))return;moved++;}
-  if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Date ${md}${sd!=null?'/'+sd:''}-${dispCol(col)}`);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(md);bRenderSearch();}
+  if(moved){scheduleBundlePush();showToast(`✅ ${moved} file(s) → Date ${md}${sd!=null?'/'+sd:''}-${dispCol(col)}`);bSpeakMoved(moved,md,sd,col,null,null);if(_ddSelMode){_ddSel.clear();_ddSelMode=false;updateBulkBar();}bOpenDate(md);bRenderSearch();}
 }
 
 // ════ LOGIN ════
@@ -12220,6 +12545,14 @@ async function openHealth(){
       }
     }catch(e){console.error('health missed:',e);}
 
+    // ── 2c-0. APP + DEVICE KI ASLI JAANCH (v16.15) — sab kuch is phone par naap ke ──
+    h+='<div style="font-size:10.5px;font-weight:800;color:var(--mu);letter-spacing:.5px;margin-bottom:8px">⚙️ APP KI SEHAT (asli maap)</div>'
+     +'<div style="background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:11px 13px;margin-bottom:14px">'
+     +'<div style="font-size:11.5px;color:var(--mu);line-height:1.45;margin-bottom:8px">Bolna (speech), QR scanner, camera, storage ki speed, list/grid/search ki speed — sab isi phone par chala ke naapta hai. Jo number dikhenge wo asli hain. Aapka data nahi badalta.</div>'
+     +'<button class="btn" onclick="hcRunDevice(this)" style="margin-top:0;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff">▶️ Asli test chalao</button>'
+     +'<div id="hcDevBox" style="margin-top:9px"></div>'
+     +'</div>';
+
     // ── 2d. Self-test + version ──
     h+='<div style="font-size:10.5px;font-weight:800;color:var(--mu);letter-spacing:.5px;margin-bottom:8px">🧪 SELF-TEST</div>'
      +'<div style="background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:11px 13px;margin-bottom:14px">'
@@ -12297,6 +12630,155 @@ async function openHealth(){
   el.innerHTML=h;
 }
 
+// ═══ APP KI SEHAT — ASLI MAAP (v16.15) ═══
+// Har test sach mein chalta hai aur jo hua wahi dikhata hai — andaaza/fake number nahi.
+// Jo cheez is device par jaanchi hi nahi ja sakti, wahan "jaanch nahi ho saki" likhte hain.
+async function hcRunDevice(btn){
+  const box=document.getElementById('hcDevBox');if(!box)return;
+  if(btn){btn.disabled=true;btn.textContent='⏳ Test chal raha hai…';}
+  const rows=[];   // {g:'ok'|'warn'|'bad'|'na', k, v}
+  const add=(g,k,v)=>rows.push({g,k,v});
+  const now=()=>performance.now();
+  const ms=x=>x<10?x.toFixed(1)+' ms':Math.round(x)+' ms';
+  const draw=(done)=>{
+    const ic={ok:'✅',warn:'🟡',bad:'🔴',na:'⚪'};
+    const cnt={ok:0,warn:0,bad:0,na:0};rows.forEach(r=>cnt[r.g]++);
+    box.innerHTML=(done?`<div style="font-size:12px;font-weight:800;margin-bottom:6px;color:${cnt.bad?'#b91c1c':cnt.warn?'#92400e':'#15803d'}">${cnt.bad?'🔴 '+cnt.bad+' dikkat':cnt.warn?'🟡 '+cnt.warn+' dhyaan do':'✅ Sab theek'} · ${cnt.ok} theek${cnt.na?' · '+cnt.na+' jaanch nahi ho saki':''}</div>`:'<div style="font-size:11.5px;color:var(--mu);margin-bottom:6px">⏳ chal raha hai…</div>')
+      +rows.map(r=>`<div style="display:flex;gap:6px;font-size:12px;line-height:1.5;padding:3px 0;border-bottom:1px solid #eef2f7"><span>${ic[r.g]}</span><span style="font-weight:700;color:var(--navy);min-width:96px">${esc(r.k)}</span><span style="color:var(--txt);flex:1">${esc(r.v)}</span></div>`).join('');
+  };
+  const step=async(fn)=>{try{await fn();}catch(e){add('bad','Test','Galti: '+((e&&e.message)||e));}draw(false);await new Promise(r=>setTimeout(r,0));};
+  try{
+    // 1. DEVICE
+    await step(async()=>{
+      const mem=navigator.deviceMemory?navigator.deviceMemory+' GB RAM':'RAM pata nahi';
+      const cores=navigator.hardwareConcurrency?navigator.hardwareConcurrency+' core':'';
+      const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||/wv\)/.test(navigator.userAgent);
+      add(navigator.deviceMemory&&navigator.deviceMemory<2?'warn':'ok','Device',[mem,cores,standalone?'App/APK mode':'Browser mode',screen.width+'×'+screen.height].filter(Boolean).join(' · '));
+    });
+    // 2. BOLNA (Speech)
+    await step(async()=>{
+      if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance!=='function'){add('bad','Bolna (speech)','Is device/APK mein speech NAHI hai — "Sent/Received" ki awaaz nahi aayegi');return;}
+      let v=speechSynthesis.getVoices();
+      if(!v.length){await new Promise(r=>{const t=setTimeout(r,1500);try{speechSynthesis.addEventListener('voiceschanged',()=>{clearTimeout(t);r();},{once:true});}catch(e){}});v=speechSynthesis.getVoices();}
+      const enIN=v.filter(x=>/^en[-_]IN/i.test(x.lang)).length,hi=v.filter(x=>/^hi/i.test(x.lang)).length;
+      // Asli bolwa ke dekho (awaaz 0) — engine sach mein chalta hai ya nahi
+      const t0=now();
+      const res=await new Promise(r=>{
+        let st=null;const u=new SpeechSynthesisUtterance('test');u.lang='en-IN';u.volume=0;u.rate=2;
+        const to=setTimeout(()=>r({ok:false,why:st?'shuru hua par khatam nahi':'4 sec mein shuru nahi hua'}),4000);
+        u.onstart=()=>{st=now()-t0;};u.onend=()=>{clearTimeout(to);r({ok:true,start:st==null?now()-t0:st,end:now()-t0});};
+        u.onerror=e=>{clearTimeout(to);r({ok:false,why:(e&&e.error)||'error'});};
+        try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){clearTimeout(to);r({ok:false,why:e.message});}
+      });
+      const vtxt=v.length+' awaaz'+(enIN?' · en-IN '+enIN:'')+(hi?' · Hindi '+hi:'');
+      if(res.ok)add(res.start>1500?'warn':'ok','Bolna (speech)','Chalta hai — shuru '+ms(res.start)+' · '+vtxt+(!enIN?' (en-IN awaaz nahi — doosri awaaz mein bolega)':''));
+      else add('bad','Bolna (speech)','Nahi chala — '+res.why+' · '+vtxt);
+    });
+    // 3. VIBRATION
+    await step(async()=>{add(navigator.vibrate?'ok':'na','Vibration',navigator.vibrate?'Support hai (asli kampan phone par hi mehsoos hoga)':'Is device/browser mein nahi');});
+    // 4. QR SCANNER ENGINE — asli QR bana ke usi ko padhwao
+    await step(async()=>{
+      if(typeof BarcodeDetector!=='function'){add('bad','QR scanner','BarcodeDetector NAHI hai — scan nahi chalega (Chrome/APK update karo)');return;}
+      let fm=[];try{fm=await BarcodeDetector.getSupportedFormats();}catch(e){}
+      if(fm.length&&!fm.includes('qr_code')){add('bad','QR scanner','QR format support nahi');return;}
+      if(typeof QRCode==='undefined'){add('warn','QR scanner','Engine hai, par QR banane wali library load nahi hui — decode test nahi ho saka');return;}
+      const txt='WSC/1234/2025';const d=document.createElement('div');d.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(d);
+      try{
+        new QRCode(d,{text:txt,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+        const cv=d.querySelector('canvas');if(!cv)throw new Error('QR canvas nahi bana');
+        const det=new BarcodeDetector({formats:['qr_code']});
+        await det.detect(cv);   // pehli baar engine load hota hai — warm-up
+        const N=5;let got='',t=0;
+        for(let i=0;i<N;i++){const t0=now();const bs=await det.detect(cv);t+=now()-t0;got=bs&&bs[0]?bs[0].rawValue:'';}
+        const avg=t/N;
+        if(got===txt)add(avg>150?'warn':'ok','QR scanner','Decode sahi ("'+txt+'") · '+ms(avg)+' prati scan');
+        else add('bad','QR scanner','Decode galat/khaali: "'+got+'"');
+      }finally{d.remove();}
+    });
+    // 5. CAMERA
+    await step(async()=>{
+      if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){add('bad','Camera','mediaDevices nahi (HTTPS chahiye)');return;}
+      const ds=await navigator.mediaDevices.enumerateDevices();const n=ds.filter(x=>x.kind==='videoinput').length;
+      let perm='';try{const p=await navigator.permissions.query({name:'camera'});perm=p.state==='granted'?'permission mili hui':p.state==='denied'?'permission BAND':'permission poochega';}catch(e){perm='permission pata nahi';}
+      add(!n?'bad':(/BAND/.test(perm)?'bad':'ok'),'Camera',(n?n+' camera':'Koi camera nahi mila')+' · '+perm);
+    });
+    // 6. STORAGE — jagah + speed (asli likh-padh-mita)
+    await step(async()=>{
+      if(navigator.storage&&navigator.storage.estimate){
+        const e=await navigator.storage.estimate();const u=(e.usage||0)/1048576,q=(e.quota||0)/1048576;const pct=q?u/q*100:0;
+        let per='';try{per=(await navigator.storage.persisted())?' · pakka (persist) ✔':' · persist nahi (browser saaf kare to khatra — backup rakho)';}catch(e){}
+        add(pct>80?'bad':pct>50?'warn':'ok','Storage jagah',u.toFixed(1)+' MB use / '+(q>1024?(q/1024).toFixed(1)+' GB':q.toFixed(0)+' MB')+' ('+pct.toFixed(1)+'%)'+per);
+      }else add('na','Storage jagah','Browser nahi batata');
+      if(_tabReadOnly||!db){add('na','Storage speed','Doosre tab mein app khula — likh ke test nahi kiya');return;}
+      const probe={a:Array.from({length:500},(_,i)=>({caseno:'HC/'+i+'/2026',partyname:'Health test '+i,remark:'x'.repeat(40)}))};
+      const key='__hcProbe_'+Date.now();
+      try{
+        const t0=now();await idbSM(key,probe);const t1=now();const back=await idbGM(key);const t2=now();
+        const same=JSON.stringify(back)===JSON.stringify(probe);
+        add(!same?'bad':(t1-t0>400||t2-t1>300)?'warn':'ok','Storage speed','500 record likhe '+ms(t1-t0)+' · padhe '+ms(t2-t1)+(same?' · data bilkul sahi wapas':' · ⚠️ WAPAS ALAG AAYA'));
+      }finally{try{await idbDM(key);}catch(e){}}
+      // Asli data padhne ki speed
+      const t3=now();const all=await getAllDatesData();const t4=now();
+      const nd=Object.keys(all).length,nr=Object.values(all).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
+      add(t4-t3>2500?'warn':'ok','Saara data padhna',nd+' date · '+nr.toLocaleString()+' row → '+ms(t4-t3)+((t4-t3)<2?' (memory cache se)':''));
+    });
+    // 7. SPEED — asli functions, asli data
+    await step(async()=>{
+      const rowsNow=getFiltered();const t0=now();drawTable(rowsNow);const t=now()-t0;
+      add(t>800?'bad':t>300?'warn':'ok','List (CFM) banna',rowsNow.length+' row → '+ms(t));
+    });
+    await step(async()=>{
+      const n=Object.values(bFiles||{}).filter(x=>!x.hidden).length;if(!n){add('na','Bundle grid','Bundle khaali / load nahi');return;}
+      const t0=now();bRenderGrid();const t=now()-t0;
+      add(t>800?'bad':t>300?'warn':'ok','Bundle grid banna',n.toLocaleString()+' file → '+ms(t));
+    });
+    await step(async()=>{
+      const ids=Object.keys(bFiles||{});if(!ids.length||!cData.length){add('na','Case milana','Data kam hai');return;}
+      const t0=now();const f=caseMatcherFor(cData);let hit=0;for(const id of ids)if(f(id))hit++;const t=now()-t0;
+      add(t>1500?'bad':t>500?'warn':'ok','Case milana',ids.length.toLocaleString()+' bundle file × '+cData.length+' CFM row → '+ms(t)+' ('+hit+' mili)');
+    });
+    await step(async()=>{
+      const vis=Object.values(bFiles||{}).filter(x=>!x.hidden);if(!vis.length){add('na','Bundle search','Khaali');return;}
+      const q=String(vis[Math.floor(vis.length/2)].id).slice(0,5).toLowerCase();
+      const t0=now();let n=0;for(const x of vis){if(String(x.id).toLowerCase().includes(q)||String(x.name||'').toLowerCase().includes(q))n++;}const t=now()-t0;
+      add(t>200?'warn':'ok','Bundle search','"'+q+'" → '+n+' natije, '+ms(t));
+    });
+    await step(async()=>{
+      const secs=[...new Set(cData.map(r=>String(r.section||'')).filter(Boolean))];if(!secs.length){add('na','Act short form','Section nahi');return;}
+      _secCache.clear();const t0=now();let ch=0;secs.forEach(x=>{if(secShort(x)!==x)ch++;});const t=now()-t0;
+      add(t>300?'warn':'ok','Act short form',secs.length+' section → '+ch+' chhote, '+ms(t));
+    });
+    // 8. NET / SYNC
+    await step(async()=>{
+      const on=navigator.onLine;
+      add(on?'ok':'warn','Internet',on?'On':'Off — kaam phone mein save hoga, net aane par Main se jaayega');
+      add(_fbDb?'ok':'warn','Firebase',_fbDb?('Connect · role: '+(deviceRole||'—')):'Connect nahi');
+      if(_fbDb&&on){
+        const t0=now();
+        try{await withTimeout(_fbDb.collection('bundle').doc('main').get(),8000,'ping');add((now()-t0)>3000?'warn':'ok','Firebase speed','Ek padhai '+ms(now()-t0));}
+        catch(e){add('bad','Firebase speed','Jawab nahi aaya: '+e.message);}
+      }
+    });
+    // 9. GALTIYAN — app khulne ke baad
+    await step(async()=>{
+      const L=window._errLog||[];
+      add(L.length?'warn':'ok','App galtiyan',L.length?(L.length+' (app khulne ke baad) · aakhri: '+L[L.length-1].m):'Koi nahi (app khulne ke baad)');
+    });
+    // 10. TRANSLATE
+    await step(async()=>{
+      if(!navigator.onLine){add('na','Translate','Net off — jaanch nahi');return;}
+      const t0=now();
+      try{const r=await withTimeout(fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=Ram'),8000,'translate');
+        if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();const out=d[0].map(x=>x[0]).join('');
+        add(/[\u0900-\u097F]/.test(out)?'ok':'warn','Translate','"Ram" → "'+out+'" · '+ms(now()-t0));
+      }catch(e){add('bad','Translate','Google translate tak nahi pahuncha: '+e.message);}
+    });
+  }finally{
+    draw(true);
+    if(btn){btn.disabled=false;btn.textContent='▶️ Dobara test chalao';}
+    try{bRenderGrid();}catch(e){}
+  }
+}
 
 // ═══ NETWORK RETRY — bina baar-baar dabaye ═══
 // Firestore ki request kabhi-kabhi network ki wajah se fail ho jaati hai
@@ -12602,7 +13084,7 @@ async function openOverdueModal(){
       <div class="ov-hd">
         <div style="flex:1;min-width:0">
           <span class="ov-cn">${esc(r.caseno)}</span>
-          <div class="ov-pt" style="margin-top:2px;margin-bottom:0">👤 ${esc(r.partyname||'')}${r.section?' · '+esc(r.section):''}${r.ps?' · '+esc(r.ps):''}</div>
+          <div class="ov-pt" style="margin-top:2px;margin-bottom:0">👤 ${esc(r.partyname||'')}${r.section?' · '+esc(secShort(r.section)):''}${r.ps?' · '+esc(r.ps):''}</div>
           <div style="font-size:11px;color:var(--mu);margin-top:4px;display:flex;flex-wrap:wrap;gap:8px">
             <span>📅 Working Date: <strong style="color:var(--blue)">${wdDisplay}</strong></span>
             ${r.sentdate?`<span>📤 Sent: <strong style="color:var(--txt)">${fmtD(r.sentdate)}</strong></span>`:''}
@@ -12949,56 +13431,62 @@ async function urgAction(mode){if(secondaryBlock()){return;}
   // Fix 5: remark compulsory
   const rem=(document.getElementById('urg-rem').value||'').trim();
   if(!rem){showUrgMsg('⚠️ Remark zaroori hai — kyu gaya/aaya likho','err');haptic('error');document.getElementById('urg-rem').focus();return;}
+  // v16.15: doosre tab mein app khula ho to yahan likhna mana (seedha db.transaction guard ke bahar tha)
+  if(_tabReadOnly||!db){showUrgMsg('❌ Save nahi ho sakta — app doosre tab mein khula hai / DB band hai','err');haptic('error');return;}
 
   const now=new Date();
   const todayISO=_localISO(now);
   const timeStr=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const _put=(rec)=>new Promise((res,rej)=>{
+    const tx=db.transaction(SUL,'readwrite');
+    const r=tx.objectStore(SUL).put(rec);
+    r.onerror=()=>rej(r.error||new Error('put fail'));
+    tx.oncomplete=res;tx.onerror=()=>rej(tx.error||new Error('tx fail'));tx.onabort=()=>rej(tx.error||new Error('tx abort'));
+  });
 
-  // Fix 6: per-file log — ek file ke liye ek hi record, update hota rehta hai
-  // Find existing log entry for this caseno
-  const allLogs=await ulGetAll();
-  const existing=allLogs.find(x=>caseMatch(x.caseno,cn));
+  try{
+    // Fix 6: per-file log — ek file ke liye ek record (canonical match: CC/1 = CC/01)
+    const allLogs=await ulGetAll();
+    const existing=allLogs.find(x=>caseMatch(x.caseno,cn));
 
-  if(mode==='SENT'){
-    if(existing){
-      // Update existing record
-      existing.sentDate=todayISO;
-      existing.sentTime=timeStr;
-      existing.sentRemark=rem;
-      existing.ts=now.toISOString();
-      // Update in IDB
-      await new Promise((res,rej)=>{
-        const tx=db.transaction(SUL,'readwrite');
-        const s=tx.objectStore(SUL);
-        const r=s.put(existing);
-        r.onsuccess=res;r.onerror=rej;
-      });
-      scheduleUrgentPush(); // update bhi Firebase pe push (secondary ko dikhe)
+    if(mode==='SENT'){
+      if(existing){
+        // v16.15: pichla chakkar (gayi + wapas aayi) poora ho chuka ho to NAYA chakkar —
+        // purana 'Received' naye 'Sent' ke saath chipka rehta tha aur file "bahar" hote hue
+        // bhi wapas aayi dikhti thi. Purana chakkar hist mein (history gum nahi).
+        if(existing.receivedDate){
+          const h=Array.isArray(existing.hist)?existing.hist:[];
+          h.unshift({sentDate:existing.sentDate||'',sentTime:existing.sentTime||'',sentRemark:existing.sentRemark||'',
+                     receivedDate:existing.receivedDate||'',receivedTime:existing.receivedTime||'',receivedRemark:existing.receivedRemark||''});
+          existing.hist=h.slice(0,10);
+          existing.receivedDate='';existing.receivedTime='';existing.receivedRemark='';
+        }
+        existing.sentDate=todayISO;existing.sentTime=timeStr;existing.sentRemark=rem;existing.ts=now.toISOString();
+        await _put(existing);
+        scheduleUrgentPush(); // update bhi Firebase pe push (secondary ko dikhe)
+      } else {
+        await ulAdd({caseno:cn,sentDate:todayISO,sentTime:timeStr,sentRemark:rem,receivedDate:'',receivedTime:'',receivedRemark:'',ts:now.toISOString()});
+      }
+      showUrgMsg('📤 Urgent Sent log hua: '+cn,'ok');
     } else {
-      await ulAdd({caseno:cn,sentDate:todayISO,sentTime:timeStr,sentRemark:rem,receivedDate:'',receivedTime:'',receivedRemark:'',ts:now.toISOString()});
+      // RECEIVED
+      if(existing){
+        existing.receivedDate=todayISO;existing.receivedTime=timeStr;existing.receivedRemark=rem;existing.ts=now.toISOString();
+        await _put(existing);
+        scheduleUrgentPush();
+      } else {
+        await ulAdd({caseno:cn,sentDate:'',sentTime:'',sentRemark:'',receivedDate:todayISO,receivedTime:timeStr,receivedRemark:rem,ts:now.toISOString()});
+      }
+      showUrgMsg('📥 Urgent Received log hua: '+cn,'ok');
     }
-    showUrgMsg('📤 Urgent Sent log hua: '+cn,'ok');
-  } else {
-    // RECEIVED
-    if(existing){
-      existing.receivedDate=todayISO;
-      existing.receivedTime=timeStr;
-      existing.receivedRemark=rem;
-      existing.ts=now.toISOString();
-      await new Promise((res,rej)=>{
-        const tx=db.transaction(SUL,'readwrite');
-        const s=tx.objectStore(SUL);
-        const r=s.put(existing);
-        r.onsuccess=res;r.onerror=rej;
-      });
-      scheduleUrgentPush(); // update bhi Firebase pe push (secondary ko dikhe)
-    } else {
-      await ulAdd({caseno:cn,sentDate:'',sentTime:'',sentRemark:'',receivedDate:todayISO,receivedTime:timeStr,receivedRemark:rem,ts:now.toISOString()});
-    }
-    showUrgMsg('📥 Urgent Received log hua: '+cn,'ok');
+  }catch(e){
+    // Jhoothi safalta nahi — save fail hua to saaf batao, Case No/Remark wahin rehne do
+    console.error('urgAction save fail',e);
+    showUrgMsg('❌ Urgent log SAVE NAHI hua: '+((e&&e.message)||e)+' — dobara try karo','err');haptic('error');
+    return;
   }
 
-  await ulPurge90();
+  try{await ulPurge90();}catch(e){}
   haptic('success');speak(mode==='SENT'?'Sent':'Received');
   // Fix 4: Urgent wala normal CFM sent/received se bilkul alag hai — CFM update NAHI
   document.getElementById('urg-cn').value='';
@@ -13096,8 +13584,9 @@ async function loadUrgLog(){
         : (x.sentDate&&!x.receivedDate
             ? '<div style="font-size:10px;font-weight:800;color:#b91c1c;margin:8px 0 2px;letter-spacing:.4px">⚠️ ABHI BHI BAHAR</div>'
             : '');
+      const histN=Array.isArray(x.hist)?x.hist.length:0;
       return`<div class="ulog-row">
-        <span class="ulog-cn">${esc(x.caseno)}</span>
+        <span class="ulog-cn">${esc(x.caseno)}</span>${histN?`<span style="font-size:10px;color:var(--mu);font-weight:600;margin-left:6px" title="${esc(x.hist.map(h=>'Sent '+(h.sentDate?fmtD(h.sentDate):'—')+' → Recv '+(h.receivedDate?fmtD(h.receivedDate):'—')).join('\n'))}">· pehle ${histN} baar urgent</span>`:''}
         <div style="margin-top:6px">${sentBadge}${rcvBadge}</div>
         ${backHdr}${routine}
       </div>`;
@@ -13150,7 +13639,7 @@ async function runBundleCheck(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
           <div style="font-weight:800;font-size:14px;color:var(--navy)">${esc(f.id)}</div>
-          <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(cfmRec.partyname||'—')}${cfmRec.section?' · '+esc(cfmRec.section):''}</div>
+          <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(cfmRec.partyname||'—')}${cfmRec.section?' · '+esc(secShort(cfmRec.section)):''}</div>
           <div style="font-size:11px;margin-top:4px">
             <span style="background:#fee2e2;color:var(--red);padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700">Bundle: Date ${f.md} — ${dispCol(f.col)}</span>
           </div>
@@ -13266,7 +13755,7 @@ async function checkTodayFiles(){
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
             <div style="font-weight:800;font-size:14px;color:var(--navy)">${esc(r.caseno)}</div>
-            <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(r.partyname||'—')}${r.section?' · '+esc(r.section):''}</div>
+            <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(r.partyname||'—')}${r.section?' · '+esc(secShort(r.section)):''}</div>
             ${r.received==='Received'?`<div style="font-size:11px;color:var(--teal);margin-top:2px">↩ Recv: ${fmtD(r.receiveddate)}</div>`:''}
           </div>
           <div style="text-align:right;flex-shrink:0;margin-left:8px">
@@ -13288,7 +13777,7 @@ async function checkTodayFiles(){
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
             <div style="font-weight:800;font-size:14px;color:var(--navy)">${esc(r.caseno)}</div>
-            <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(r.partyname||'—')}${r.section?' · '+esc(r.section):''}</div>
+            <div style="font-size:12px;color:var(--mu);margin-top:2px">👤 ${esc(r.partyname||'—')}${r.section?' · '+esc(secShort(r.section)):''}</div>
             ${r.received==='Received'?`<div style="font-size:11px;color:var(--teal);margin-top:2px">↩ Recv: ${fmtD(r.receiveddate)}</div>`:''}
           </div>
           <div style="text-align:right;flex-shrink:0;margin-left:8px">
