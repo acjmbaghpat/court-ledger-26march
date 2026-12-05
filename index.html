@@ -381,6 +381,8 @@ td input:focus{background:#fff;border-color:var(--blue)}
 .bsubt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px 0}
 .bsubt button{flex-shrink:0;white-space:nowrap;padding:8px 12px;border-radius:20px;border:1.5px solid var(--bdr);background:var(--sur);color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
 .bsubt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#b-addsub{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+#b-addsub button{white-space:normal;text-align:left;padding:8px 10px;border-radius:12px}
 #bview-add[data-am=files] .am-cat,#bview-add[data-am=files] .am-man,#bview-add[data-am=files] .am-free,#bview-add[data-am=files] .am-both{display:none}
 #bview-add[data-am=cat] .am-date,#bview-add[data-am=cat] .am-sd,#bview-add[data-am=cat] .am-man,#bview-add[data-am=cat] .am-free,#bview-add[data-am=cat] .am-both{display:none}
 #bview-add[data-am=manual] .am-free,#bview-add[data-am=free] .am-man{display:none}
@@ -1486,6 +1488,23 @@ input:focus,select:focus,textarea:focus{
         <button class="btn" onclick="openPgAudit()" style="margin-top:0;background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff">🔍 Atki Files Dhundo</button>
       </div>
       <div class="dsec">
+        <div class="dsec-title">📤 Peshgar ne Office bheji — par na Received, na Bundle</div>
+        <p style="font-size:12px;color:var(--mu);line-height:1.5;margin-bottom:10px">
+          Chuni dates mein jo files Peshgar ne <b>office bheji (SP)</b>, unme se wo jo uske baad
+          <b>na CFM mein Received</b> hui, <b>na kisi date par Bundle mein rakhi</b> gayi.
+          Excel mein sent / received / next date / Peshgar / bundle — sab tareekhein.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:8px">
+          <label style="flex:1 1 140px;min-width:0;font-size:11px;font-weight:700;color:var(--mu)">Se (From)<input type="date" id="pgoFrom" style="margin-top:3px;width:100%;min-width:0;box-sizing:border-box;padding-left:6px;padding-right:4px;font-size:13px"></label>
+          <label style="flex:1 1 140px;min-width:0;font-size:11px;font-weight:700;color:var(--mu)">Tak (To)<input type="date" id="pgoTo" style="margin-top:3px;width:100%;min-width:0;box-sizing:border-box;padding-left:6px;padding-right:4px;font-size:13px"></label>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="pgoRun()" style="margin-top:0;flex:1;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff">🔍 Dekho</button>
+          <button class="btn" onclick="pgoDownload()" style="margin-top:0;flex:1;background:linear-gradient(135deg,#15803d,#166534);color:#fff">📥 Excel</button>
+        </div>
+        <div id="pgoOut" style="margin-top:9px"></div>
+      </div>
+      <div class="dsec">
         <div class="dsec-title">🔍 Overdue Farak Check</div>
         <p style="font-size:12px;color:var(--mu);line-height:1.5;margin-bottom:10px">
           Agar CFM aur Peshgar ke overdue number alag dikhein, to ye batayega ki
@@ -1612,10 +1631,10 @@ input:focus,select:focus,textarea:focus{
   <!-- ADD VIEW -->
   <div class="bview on" id="bview-add" data-am="files">
     <div class="bsubt" id="b-addsub">
-      <button data-am="files"  class="on" onclick="bAddMode('files')">📥 Files Add (Sub-date)</button>
-      <button data-am="cat"    onclick="bAddMode('cat')">📂 Special Category</button>
-      <button data-am="manual" onclick="bAddMode('manual')">✏️ Manually</button>
-      <button data-am="free"   onclick="bAddMode('free')">🆓 Free Add</button>
+      <button data-am="files"  class="on" onclick="bAddMode('files')">1. 📥 Files Add (Sub-date)</button>
+      <button data-am="manual" onclick="bAddMode('manual')">2. ✏️ Manually</button>
+      <button data-am="cat"    onclick="bAddMode('cat')">3. 📂 Spl Category</button>
+      <button data-am="free"   onclick="bAddMode('free')">4. 🆓 Free Add</button>
     </div>
     <div class="sec">
       <div class="sec-hd">
@@ -2351,6 +2370,7 @@ function switchDP(btn){
   btn.classList.add('on');
   try{btn.scrollIntoView({inline:'nearest',block:'nearest'});}catch(e){}
   document.getElementById(id).classList.add('on');
+  if(id==='dp-peshgar'){try{pgoInitDates();}catch(e){}}
   if(id==='dp-qr')qrRefreshPending();
 }
 // Shortcut: open drawer on specific panel
@@ -3816,7 +3836,9 @@ async function pgAuditScan(){
   // 2) CFM ka saara data (active + archive)
   const allData=await getAllDatesData();
   const cfmByDate={};
-  for(const k of Object.keys(allData)){
+  // v16.17: purana → naya version kram (naya version jeete). Pehle latest-first chalta tha,
+  // to us date ka PURANA version naye ko overwrite kar deta tha (received chhoot jaata).
+  for(const k of _verSortAsc(Object.keys(allData))){
     const d=k.split('_')[0];
     const m=cfmByDate[d]||(cfmByDate[d]={});
     allData[k].forEach(r=>{const cn=String(r.caseno||'').toUpperCase().trim();if(cn)m[cn]=r;});
@@ -3956,6 +3978,160 @@ async function pgAuditScan(){
   return{rows:uniq,datesScanned:dates.length};
 }
 
+// ═══ PESHGAR → OFFICE, PAR NA RECEIVED NA BUNDLE (v16.17) ═══
+// Har (date D, case) jahan Peshgar ne sentToOffice='Sent' kiya (date D ke Peshgar record mein):
+//   chakkar ki shuruaat S = CFM ne is file ko D ya usse pehle aakhri baar kab SENT kiya (na mile to D)
+//   ✅ CFM Received   = S ya uske baad kisi CFM date par received
+//   📦 Bundle         = D (subah) ke baad bundle mein rakhi gayi (abhi rakhi ho ya baad mein SENT hoke hat gayi)
+//   ❌ Atki           = dono nahi
+// Jhooth nahi: jin dates ka Peshgar data mila hi nahi, wo Summary mein alag likhi jaati hain.
+function _verSortAsc(keys){
+  return keys.slice().sort((a,b)=>{const[da,va]=a.split('_'),[db,vb]=b.split('_');return da<db?-1:da>db?1:((+va||0)-(+vb||0));});
+}
+let _pgoRes=null;
+function pgoInitDates(){
+  try{
+    const f=document.getElementById('pgoFrom'),t=document.getElementById('pgoTo');if(!f||!t)return;
+    if(!t.value)t.value=_localISO(new Date());
+    if(!f.value){const d=new Date();d.setDate(d.getDate()-30);f.value=_localISO(d);}
+  }catch(e){}
+}
+async function _pgoLoadPeshgar(){
+  // 1. Firebase (sabse taza)  2. na mile to phone ka cache (offline) — source saaf batate hain
+  if(_fbDb&&navigator.onLine!==false){
+    try{const out=await pgPrefetchAll(true);if(out&&Object.keys(out).length)return{pg:out,src:'Firebase (live)'};}catch(e){}
+  }
+  const out={};
+  try{
+    const keys=(await idbAMK()).filter(k=>/^pgcache_\d{4}-\d{2}-\d{2}$/.test(k));
+    for(const k of keys){const v=await idbGM(k);if(v&&typeof v==='object')out[k.slice(8)]=v;}
+  }catch(e){}
+  if(_pgAllCache)for(const d in _pgAllCache)if(!out[d])out[d]=_pgAllCache[d];
+  return{pg:out,src:Object.keys(out).length?'Phone cache (offline — aakhri sync tak ka)':''};
+}
+async function pgoScan(from,to){
+  const L=await _pgoLoadPeshgar();
+  if(!L.src)return{err:'Peshgar ka data nahi mila — Firebase connect karo (net on) phir dobara try karo.'};
+  const pgByDate=L.pg;
+  // CFM: active + archive, har date ka NAYA version
+  const cfmByDate={};
+  const putRows=(k,rows)=>{const d=k.split('_')[0];const m=cfmByDate[d]||(cfmByDate[d]={});
+    rows.forEach(r=>{const ck=_unpKey(String(r.caseno||''));if(ck!=='|')m[ck]=r;});};
+  const allData=await getAllDatesData(true);
+  for(const k of _verSortAsc(Object.keys(allData)))putRows(k,allData[k]);
+  try{
+    const ark=_verSortAsc((await idbAARK()).filter(k=>/^\d{4}-\d{2}-\d{2}_\d+$/.test(k)));
+    for(const k of ark){if(allData[k])continue;const d=k.split('_')[0];if(Object.keys(allData).some(x=>x.startsWith(d+'_')))continue;
+      const rows=await idbGAR(k);if(Array.isArray(rows))putRows(k,rows);}
+  }catch(e){console.error('pgoScan archive',e);}
+  const cfmDates=Object.keys(cfmByDate).sort();
+  // Case-wise CFM events
+  const ev={};   // ck -> [{d,r}]
+  for(const d of cfmDates)for(const ck in cfmByDate[d])(ev[ck]=ev[ck]||[]).push({d,r:cfmByDate[d][ck]});
+  // Peshgar events
+  const pgRecvAt={},pgOffAt={};
+  for(const d in pgByDate)for(const cn in pgByDate[d]){const r=pgByDate[d][cn];const ck=_unpKey(cn);if(ck==='|')continue;
+    if(r.received==='Received')(pgRecvAt[ck]=pgRecvAt[ck]||[]).push(d);
+    if(r.sentToOffice==='Sent')(pgOffAt[ck]=pgOffAt[ck]||[]).push(d);}
+  // Bundle: naya placement time + abhi kahan
+  const bAt={},bNow={};
+  Object.values(bFiles||{}).forEach(f=>{const ck=_unpKey(f.id);if(ck==='|')return;const t=Number(f.at)||0;
+    if(t&&(!bAt[ck]||t>bAt[ck].t))bAt[ck]={t,f};if(!f.hidden)bNow[ck]=f;});
+  // Range ki dates
+  const rangeDates=[];for(const d in pgByDate)if(d>=from&&d<=to)rangeDates.push(d);rangeDates.sort();
+  const noPg=[];{const a=new Date(from+'T00:00:00'),b=new Date(to+'T00:00:00');
+    for(let x=new Date(a);x<=b&&noPg.length<400;x.setDate(x.getDate()+1)){const iso=_localISO(x);
+      if(!pgByDate[iso]&&(cfmByDate[iso]||x.getDay()!==0))noPg.push(iso);}}
+  const all=[];   // har SP occurrence
+  for(const D of rangeDates)for(const cn in pgByDate[D]){
+    const p=pgByDate[D][cn];if(p.sentToOffice!=='Sent')continue;
+    const ck=_unpKey(cn);if(ck==='|')continue;
+    const E=ev[ck]||[];
+    const sentEv=E.filter(e=>e.d<=D&&e.r.sent==='Sent').pop()||null;
+    const S=sentEv?sentEv.d:D;
+    const recvEv=E.find(e=>e.d>=S&&e.r.received==='Received')||null;
+    const startD=new Date(D+'T00:00:00').getTime();
+    const placed=(bAt[ck]&&bAt[ck].t>=startD)?bAt[ck]:null;
+    const lastEv=E.length?E[E.length-1]:null;
+    const rec=(sentEv&&sentEv.r)||(lastEv&&lastEv.r)||{};
+    const disp=!!(lastEv&&lastEv.r._disposed);
+    const pgR=(pgRecvAt[ck]||[]).filter(x=>x<=D).sort().pop()||'';
+    const st=recvEv?'recv':placed?'bundle':disp?'disp':'stuck';
+    all.push({D,ck,cn:rec.caseno||cn,party:rec.partyname||'',section:rec.section||'',ps:rec.ps||'',
+      sentD:sentEv?sentEv.d:'',nd:rec.nextdate||'',recvD:recvEv?recvEv.d:'',
+      placedAt:placed?placed.t:0,placedLoc:placed?bLoc(placed.f):'',
+      bNow:bNow[ck]?bLoc(bNow[ck]):'',bLastAt:bAt[ck]?bAt[ck].t:0,
+      pgRecvD:pgR,pgLoc:p.location||'',lastD:lastEv?lastEv.d:'',
+      lastSt:lastEv?((lastEv.r.sent==='Sent'?'Sent':'')+(lastEv.r.received==='Received'?' + Received':'')+(lastEv.r._disposed?' · Disposed':'')).trim()||'Pending':'',
+      remark:rec.remark||'',st,allSP:(pgOffAt[ck]||[]).filter(x=>x>=from&&x<=to).sort()});
+  }
+  // Atki: har case ki SABSE NAYI SP occurrence (range mein) atki ho tabhi
+  const latest={};all.forEach(o=>{if(!latest[o.ck]||o.D>latest[o.ck].D)latest[o.ck]=o;});
+  const stuck=Object.values(latest).filter(o=>o.st==='stuck').sort((a,b)=>a.D.localeCompare(b.D)||String(a.cn).localeCompare(String(b.cn),undefined,{numeric:true}));
+  const disp=Object.values(latest).filter(o=>o.st==='disp');
+  return{from,to,src:L.src,rangeDates,noPg,all,stuck,disp,cfmDates:cfmDates.length};
+}
+async function pgoRun(){
+  pgoInitDates();
+  const f=document.getElementById('pgoFrom').value,t=document.getElementById('pgoTo').value,out=document.getElementById('pgoOut');
+  if(!f||!t){showToast('⚠️ Dono date chuno','w');return null;}
+  if(f>t){showToast('⚠️ "Se" date "Tak" se pehle honi chahiye','w');return null;}
+  out.innerHTML='<div class="bempty" style="padding:14px">🔎 Peshgar + CFM + Bundle mila rahe hain…</div>';
+  let r;try{r=await pgoScan(f,t);}catch(e){out.innerHTML='<div class="bempty">❌ '+esc(e.message||String(e))+'</div>';showToast('❌ Report nahi bani','d');return null;}
+  if(r.err){out.innerHTML='<div class="bempty">⚠️ '+esc(r.err)+'</div>';showToast('⚠️ '+r.err,'w');return null;}
+  _pgoRes=r;
+  const nRecv=r.all.filter(o=>o.st==='recv').length,nB=r.all.filter(o=>o.st==='bundle').length;
+  let h=`<div style="background:${r.stuck.length?'#fef2f2':'#f0fdf4'};border:1.5px solid ${r.stuck.length?'#fca5a5':'#86efac'};border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55">`
+    +`<div style="font-size:14px;font-weight:800;color:${r.stuck.length?'#b91c1c':'#15803d'}">${r.stuck.length?'❌ '+r.stuck.length+' file(s) atki':'✅ Koi file atki nahi'}</div>`
+    +`${fmtD(f)} se ${fmtD(t)} · Peshgar ne office bheji: ${r.all.length} · CFM Received: ${nRecv} · Bundle mein rakhi: ${nB}${r.disp.length?' · Disposed: '+r.disp.length:''}`
+    +`<div style="color:var(--mu);font-size:11px;margin-top:3px">Data: ${esc(r.src)} · Peshgar data ${r.rangeDates.length} date ka${r.noPg.length?' · <b style="color:#b45309">'+r.noPg.length+' kaam ki date ka Peshgar data nahi mila</b> (Excel Summary mein list)':''}</div></div>`;
+  r.stuck.slice(0,60).forEach(o=>{
+    h+=`<div style="background:var(--sur);border:1px solid var(--bdr);border-left:3px solid #7c3aed;border-radius:9px;padding:9px 11px;margin-top:7px">`
+      +`<div style="font-size:14px;font-weight:700;color:var(--navy)">${esc(o.cn)}</div>`
+      +(o.party?`<div style="font-size:12px">${esc(o.party)}</div>`:'')
+      +`<div style="font-size:11px;color:var(--mu);margin-top:3px">SP: ${fmtD(o.D)}${o.sentD?' · CFM Sent: '+fmtD(o.sentD):''}${o.nd?' · Next: '+fmtD(o.nd):''}${o.pgRecvD?' · RP: '+fmtD(o.pgRecvD):''}</div>`
+      +`<div style="font-size:11px;color:#7c3aed;font-weight:700;margin-top:2px">Na CFM Received · na Bundle${o.bNow?' (bundle mein purani entry: '+esc(o.bNow)+')':''}</div></div>`;
+  });
+  if(r.stuck.length>60)h+=`<div style="font-size:11.5px;color:var(--mu);margin-top:7px;text-align:center">…aur ${r.stuck.length-60} — poori list Excel mein</div>`;
+  out.innerHTML=h;
+  try{speak(r.stuck.length?r.stuck.length+' files atki':'Koi file atki nahi','hi-IN');}catch(e){}
+  return r;
+}
+async function pgoDownload(){
+  const f=(document.getElementById('pgoFrom')||{}).value,t=(document.getElementById('pgoTo')||{}).value;
+  let r=_pgoRes;
+  if(!r||r.from!==f||r.to!==t){r=await pgoRun();if(!r)return;}
+  if(typeof XLSX==='undefined'){showToast('❌ Excel library load nahi hui (net chahiye)','d');return;}
+  const dt=ms=>{if(!ms)return '';const x=new Date(ms);return fmtD(_localISO(x))+' '+x.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});};
+  const days=d=>{if(!d)return '';return Math.round((new Date(_localISO(new Date())+'T00:00:00')-new Date(d+'T00:00:00'))/86400000);};
+  const H1=['Sr','Case No','Party Name','Section','PS','Peshgar → Office (SP) date','Range mein sabhi SP dates','CFM Sent date (is chakkar)','CFM Next Date','CFM Received','Peshgar Received (RP) date','Peshgar Location','Bundle mein abhi','Bundle mein aakhri baar rakhi','CFM mein aakhri date','Aakhri date par haal','CFM Remark','SP se kitne din'];
+  const A1=[H1];
+  r.stuck.forEach((o,i)=>A1.push([i+1,o.cn,o.party,o.section,o.ps,fmtD(o.D),o.allSP.map(fmtD).join(', '),fmtD(o.sentD)||'CFM mein Sent nahi mila',fmtD(o.nd),'Nahi',fmtD(o.pgRecvD),o.pgLoc,o.bNow||'Nahi',o.bLastAt?dt(o.bLastAt)+' (SP se pehle)':'Kabhi nahi',fmtD(o.lastD),o.lastSt,o.remark,days(o.D)]));
+  const STX={recv:'✅ CFM Received',bundle:'📦 Bundle mein rakhi',disp:'⚪ Disposed',stuck:'❌ Atki'};
+  const H2=['Sr','Peshgar → Office (SP) date','Case No','Party Name','Section','PS','Haal','CFM Sent date','CFM Next Date','CFM Received date','Bundle mein rakhi (SP ke baad)','Kahan rakhi','Peshgar Received (RP)','Peshgar Location','CFM Remark'];
+  const A2=[H2];
+  r.all.slice().sort((a,b)=>a.D.localeCompare(b.D)).forEach((o,i)=>A2.push([i+1,fmtD(o.D),o.cn,o.party,o.section,o.ps,STX[o.st],fmtD(o.sentD),fmtD(o.nd),fmtD(o.recvD),dt(o.placedAt),o.placedLoc,fmtD(o.pgRecvD),o.pgLoc,o.remark]));
+  const A3=[['Peshgar → Office, par na Received na Bundle — Report'],[],
+    ['Date range',fmtD(r.from)+' se '+fmtD(r.to)],['Bani',dt(Date.now())],['Peshgar data',r.src],
+    ['Peshgar data mila (dates)',r.rangeDates.length],['Peshgar ne office bheji (kul entries)',r.all.length],
+    ['✅ CFM mein Received',r.all.filter(o=>o.st==='recv').length],['📦 Bundle mein rakhi',r.all.filter(o=>o.st==='bundle').length],
+    ['⚪ Disposed (alag)',r.disp.length],['❌ ATKI (unique files)',r.stuck.length],[],
+    ['Niyam','SP = Peshgar ne office bheji. File tab theek maani jaati hai jab CFM ne use (us chakkar mein) Received ki ho, ya SP wale din ke baad Bundle mein rakhi gayi ho.'],
+    [],['Kaam ki dates jinka Peshgar data NAHI mila (inki files is report mein nahi aa sakti):'],
+    ...(r.noPg.length?r.noPg.map(d=>['',fmtD(d)]):[['','— koi nahi —']])];
+  try{
+    const wb=XLSX.utils.book_new();
+    const w1=XLSX.utils.aoa_to_sheet(A1);w1['!cols']=[{wch:5},{wch:20},{wch:26},{wch:22},{wch:16},{wch:14},{wch:22},{wch:16},{wch:12},{wch:10},{wch:14},{wch:14},{wch:24},{wch:26},{wch:13},{wch:18},{wch:24},{wch:9}];
+    const w2=XLSX.utils.aoa_to_sheet(A2);w2['!cols']=[{wch:5},{wch:14},{wch:20},{wch:26},{wch:22},{wch:16},{wch:18},{wch:13},{wch:12},{wch:14},{wch:18},{wch:24},{wch:14},{wch:14},{wch:24}];
+    const w3=XLSX.utils.aoa_to_sheet(A3);w3['!cols']=[{wch:44},{wch:70}];
+    XLSX.utils.book_append_sheet(wb,w1,'Atki Files');
+    XLSX.utils.book_append_sheet(wb,w2,'Sabhi SP (milaan)');
+    if(r.disp.length){const A4=[['Sr','Case No','Party','SP date','CFM aakhri date','Haal']];r.disp.forEach((o,i)=>A4.push([i+1,o.cn,o.party,fmtD(o.D),fmtD(o.lastD),o.lastSt]));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A4),'Disposed');}
+    XLSX.utils.book_append_sheet(wb,w3,'Summary');
+    XLSX.writeFile(wb,'Peshgar_Office_Atki_'+r.from+'_to_'+r.to+'.xlsx');
+    showToast('✅ Excel download: '+r.stuck.length+' atki · '+r.all.length+' kul SP');
+  }catch(e){showToast('❌ Excel banane mein dikkat: '+e.message,'d');}
+}
 async function openPgAudit(){
   document.getElementById('pgAuditModal').classList.add('on');
   const el=document.getElementById('pgAuditList');
@@ -9480,8 +9656,13 @@ let _bSearchT=null;
 // ═══ APP VERSION + KYA NAYA HAI ═══
 // Har nayi file par upar ek entry jodo — Health mein dikhta hai, taaki pata rahe
 // phone par kaunsa version chal raha hai aur kya badla (purani file wapas lagani ho to).
-const APP_BUILD='v16.16 · 05-12-2026';
+const APP_BUILD='v16.17 · 05-12-2026';
 const APP_CHANGELOG=[
+  {v:'v16.17',d:'05-12-2026',items:[
+    '📤 Tools → Peshgar: date se-tak chuno → jo files Peshgar ne office bheji (SP) par uske baad na CFM mein Received hui, na Bundle mein rakhi — list + Excel (sent / next / received / RP / bundle ki saari tareekhein, sabhi SP ka milaan, summary)',
+    '🗂 Add Files tabs ka kram: 1 Files Add (Sub-date) · 2 Manually · 3 Spl Category · 4 Free Add',
+    '🐞 Peshgar "Atki Files": ek date ke do version hon to purana version naye ko dabata tha (received chhoot ke galat atki dikhti) — theek',
+  ]},
   {v:'v16.16',d:'05-12-2026',items:[
     '🔁 Re-Add mein awaaz + kampan: shuru, har scan ("ठीक / नई / दूसरी जगह से / वापस" + ab tak ginti), pehle se scan, galat date, undo, cancel, save / save fail',
     '📦 File move hone par bolta hai kahan gayi — "Moved, 5, बी" (Move button, bulk move, drag-drop sab mein)',
